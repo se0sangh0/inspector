@@ -217,7 +217,7 @@ public static class BattleHudLayout
         var text = go.GetComponent<TextMeshProUGUI>();
         text.font = template != null ? template.font : TMP_Settings.defaultFontAsset;
         text.raycastTarget = false;
-        text.enableWordWrapping = false;
+        text.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
         text.text = "";
         return text;
     }

@@ -165,7 +165,7 @@ public class CombatGuideController : MonoBehaviour
         text.fontSize = 27;
         text.color = BattleHudTheme.Text;
         text.alignment = TextAlignmentOptions.Left;
-        text.enableWordWrapping = true;
+        text.textWrappingMode = TMPro.TextWrappingModes.Normal;
         text.raycastTarget = false;
         Loc.Set(text, GuideText);
 

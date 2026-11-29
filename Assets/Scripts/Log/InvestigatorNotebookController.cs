@@ -379,7 +379,7 @@ public class InvestigatorNotebookController : MonoBehaviour
         var brt = (RectTransform)_bodyText.transform;
         brt.anchorMin = new Vector2(0, 0); brt.anchorMax = new Vector2(1, 1); brt.pivot = new Vector2(0.5f, 1);
         brt.offsetMin = new Vector2(40, 84); brt.offsetMax = new Vector2(-40, -80);
-        _bodyText.alignment = TextAlignmentOptions.TopLeft; _bodyText.enableWordWrapping = true; _bodyText.raycastTarget = false;
+        _bodyText.alignment = TextAlignmentOptions.TopLeft; _bodyText.textWrappingMode = TMPro.TextWrappingModes.Normal; _bodyText.raycastTarget = false;
 
         // 페이지 넘김 + 닫기 (하단)
         _prevButton = NewButton("Prev", pad.transform, "이전", font, new Vector2(-200, 20));

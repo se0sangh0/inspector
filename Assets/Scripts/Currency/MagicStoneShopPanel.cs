@@ -253,7 +253,7 @@ public class MagicStoneShopPanel : MonoBehaviour
         drt.offsetMin = new Vector2(16, 8); drt.offsetMax = new Vector2(0, -36);
         descT.alignment = TextAlignmentOptions.TopLeft;
         descT.color = new Color(0.82f, 0.82f, 0.88f, 1f);
-        descT.enableWordWrapping = true;
+        descT.textWrappingMode = TMPro.TextWrappingModes.Normal;
 
         // 해금 버튼 (오른쪽)
         var btn = NewButton("Buy", card.transform, Loc.Tr("해금"), font, out var label);

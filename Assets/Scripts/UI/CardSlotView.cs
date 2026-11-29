@@ -80,7 +80,7 @@ public class CardSlotView : MonoBehaviour
             jobTagText.enableAutoSizing = true;
             jobTagText.fontSizeMax = 20f;
             jobTagText.fontSizeMin = 11f;
-            jobTagText.enableWordWrapping = false;
+            jobTagText.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
             jobTagText.overflowMode = TMPro.TextOverflowModes.Ellipsis;
         }
         if (affinityTagText != null) { Loc.Set(affinityTagText, _fellow.AffinityLabel); ApplyAutoFit(affinityTagText, 15f, 9f); }
@@ -275,7 +275,7 @@ public class CardSlotView : MonoBehaviour
             if (hpScoreText != null && hpScoreText.font != null) num.font = hpScoreText.font;
             num.alignment = TextAlignmentOptions.BottomRight; num.fontSize = 17f;
             num.color = Color.white; num.fontStyle = FontStyles.Bold;
-            num.enableWordWrapping = false; num.raycastTarget = false;
+            num.textWrappingMode = TMPro.TextWrappingModes.NoWrap; num.raycastTarget = false;
 
             _statusChips.Add(new StatusChip { go = go, bg = bg, icon = iimg, num = num, trip = StatusTooltipTrigger.Ensure(go) });
         }
@@ -308,7 +308,7 @@ public class CardSlotView : MonoBehaviour
         label.enableAutoSizing  = true;
         label.fontSizeMax       = max;
         label.fontSizeMin       = min;
-        label.enableWordWrapping = false;
+        label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
         label.overflowMode      = TMPro.TextOverflowModes.Ellipsis;
     }
 
@@ -368,7 +368,7 @@ public class CardSlotView : MonoBehaviour
         if (boxImg != null) boxImg.color = Color.white;          // 프레임 그대로 표시
         if (icon != null)
         {
-            if (skill.sprite != null) { icon.enabled = true; icon.sprite = skill.sprite; icon.color = TintForSkill(skill.effectType); }
+            if (skill.sprite != null) { icon.enabled = true; icon.sprite = skill.sprite; icon.color = Color.white; }
             else icon.enabled = false;
         }
         if (nameLabel != null)

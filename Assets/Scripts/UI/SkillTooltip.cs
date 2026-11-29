@@ -181,7 +181,7 @@ public class SkillTooltipController : MonoBehaviour
         bool hasSprite = s.sprite != null;
         e.icon.sprite  = s.sprite;
         e.icon.enabled = hasSprite;
-        e.icon.color   = hasSprite ? TypeColor(s.effectType) : Color.clear;
+        e.icon.color   = hasSprite ? Color.white : Color.clear;
 
         string name = !string.IsNullOrEmpty(s.displayName) ? s.displayName : s.id;
         Loc.Bind(e.nameLine, () => $"({s.costAmount}){Loc.Tr(name)}  <size=70%><color=#{TypeHex(s.effectType)}>[{Loc.Tr(RangeLabel(s))} | {Loc.Tr(TypeLabel(s.effectType))} | {Loc.Tr(TargetLabel(s.targeting))}]</color></size>");   // '·' 는 NanumGothic 에 없어 □ 로 깨짐 → '|' 사용

@@ -257,7 +257,7 @@ public class PostBattleObservationPanel : MonoBehaviour
         bort.sizeDelta        = new Vector2(-PadX * 2f, BodyH);
         bort.anchoredPosition = new Vector2(0f, -(PadTop + TitleH + GapImgBody));
         _bodyText.alignment = TextAlignmentOptions.Top;
-        _bodyText.enableWordWrapping = true;
+        _bodyText.textWrappingMode = TMPro.TextWrappingModes.Normal;
 
         // 단일 계속 버튼 (하단 고정)
         var btnGo = new GameObject("ContinueButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -293,7 +293,7 @@ public class PostBattleObservationPanel : MonoBehaviour
         var t = go.AddComponent<TextMeshProUGUI>();
         if (font != null) t.font = font;
         t.fontSize = size; t.color = color; t.fontStyle = style;
-        t.enableWordWrapping = false;
+        t.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
         t.raycastTarget = false;
         return t;
     }

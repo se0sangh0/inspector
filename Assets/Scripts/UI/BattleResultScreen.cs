@@ -196,7 +196,7 @@ public class BattleResultScreen : MonoBehaviour
         var t = go.AddComponent<TextMeshProUGUI>();
         if (font != null) t.font = font;
         t.text = text; t.fontSize = size; t.color = color; t.fontStyle = style;
-        t.enableWordWrapping = false; t.raycastTarget = false;
+        t.textWrappingMode = TMPro.TextWrappingModes.NoWrap; t.raycastTarget = false;
         return t;
     }
     private static void Stretch(RectTransform rt)

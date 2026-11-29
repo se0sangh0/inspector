@@ -325,7 +325,7 @@ public class DebugToolPanel : MonoBehaviour
         if (font != null) _confirmText.font = font;
         _confirmText.fontSize = 20; _confirmText.color = WhiteInk;
         _confirmText.alignment = TextAlignmentOptions.Center; _confirmText.raycastTarget = false;
-        _confirmText.enableWordWrapping = true;
+        _confirmText.textWrappingMode = TMPro.TextWrappingModes.Normal;
         var msgLe = _confirmText.gameObject.AddComponent<LayoutElement>();
         msgLe.preferredHeight = 150; msgLe.flexibleHeight = 1;
 

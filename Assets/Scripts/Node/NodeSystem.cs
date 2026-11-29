@@ -769,7 +769,7 @@ public partial class NodeSystem : MonoBehaviour
         _toastText.alignment = TextAlignmentOptions.Center;
         _toastText.color = new Color(0.90f, 0.94f, 1f, 1f);
         _toastText.raycastTarget = false;
-        _toastText.enableWordWrapping = false;
+        _toastText.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
         _toastText.enableAutoSizing = true;
         _toastText.fontSizeMin = 18f; _toastText.fontSizeMax = 34f;
     }

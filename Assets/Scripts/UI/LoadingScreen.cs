@@ -121,7 +121,7 @@ public class LoadingScreen : MonoBehaviour
         _label.color = Gold;
         _label.alignment = TextAlignmentOptions.Center;
         _label.fontStyle = FontStyles.Bold;
-        _label.enableWordWrapping = false;
+        _label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
         var trt = (RectTransform)tgo.transform;
         trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
         trt.pivot = new Vector2(0.5f, 0.5f);

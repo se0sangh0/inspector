@@ -366,7 +366,7 @@ public class FellowCardView : MonoBehaviour
             var irt = icon.rectTransform; irt.sizeDelta = new Vector2(iconSize, iconSize);
             irt.anchoredPosition = new Vector2(1f, -i * lineH - (lineH - iconSize) * 0.5f);
             var s = (i < n) ? skills[i] : null;
-            if (s != null && s.sprite != null) { icon.enabled = true; icon.sprite = s.sprite; icon.color = SkillTint(s.effectType); }
+            if (s != null && s.sprite != null) { icon.enabled = true; icon.sprite = s.sprite; icon.color = Color.white; }
             else icon.enabled = false;
         }
     }

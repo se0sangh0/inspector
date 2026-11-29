@@ -259,7 +259,7 @@ public class RunReportPanel : MonoBehaviour
         _reportStage = NewUI("ReportStage", canvasGo.transform);
         Stretch((RectTransform)_reportStage.transform);
 
-        var paper = NewFolio(_reportStage.transform, .10f, .90f);
+        var paper = NewFolio(_reportStage.transform, .15f, .93f);
         _reportTitle = NewText("ReportTitle", paper.transform, "", font, 46, BattleHudTheme.Text, FontStyles.Bold);
         FieldGuideArt.Place(_reportTitle.rectTransform, .07f, .79f, .93f, .94f);
         _reportTitle.alignment = TextAlignmentOptions.MidlineLeft;

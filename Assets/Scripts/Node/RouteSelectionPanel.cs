@@ -174,11 +174,11 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         card.title = Label(At("Title", rt, 24, 429, -48, 68, true), 32, BattleHudTheme.Text);
         card.title.fontStyle = FontStyles.Bold; card.title.enableAutoSizing = true;
         card.title.fontSizeMin = 25; card.title.fontSizeMax = 32;
-        card.environment = Label(At("Environment", rt, 24, 516, -48, 72, true), 25, BattleHudTheme.SecondaryText);
-        card.omen = Label(At("Omen", rt, 24, 607, -48, 92, true), 25, BattleHudTheme.Text);
+        card.environment = Label(At("Environment", rt, 20, 516, -40, 72, true), 24, BattleHudTheme.SecondaryText);
+        card.omen = Label(At("Omen", rt, 20, 607, -40, 92, true), 24, BattleHudTheme.Text);
         card.environment.enableAutoSizing = card.omen.enableAutoSizing = true;
-        card.environment.fontSizeMin = card.omen.fontSizeMin = 21;
-        card.environment.fontSizeMax = card.omen.fontSizeMax = 25;
+        card.environment.fontSizeMin = card.omen.fontSizeMin = 20;
+        card.environment.fontSizeMax = card.omen.fontSizeMax = 24;
         _cards.Add(card);
     }
 

@@ -822,7 +822,11 @@ public partial class BattleManager
         // 거합 집중 (오펜더) — 동일 대상 연속타 +20%/스택(최대 +60%)
         if (p == MetaPassiveManager.OffenderCombo)
         {
+#if UNITY_6000_4_OR_NEWER
+            int iid = target.GetEntityId().GetHashCode();
+#else
             int iid = target.GetInstanceID();
+#endif
             if (user.comboTargetIid == iid)
                 user.comboStacks = Mathf.Min(user.comboStacks + 1, MetaPassiveManager.OffenderComboMaxStack);
             else { user.comboTargetIid = iid; user.comboStacks = 0; }

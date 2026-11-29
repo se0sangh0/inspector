@@ -323,7 +323,7 @@ public class BattleCardView : MonoBehaviour
             num.alignment = TextAlignmentOptions.BottomRight;
             num.fontSize = Mathf.Max(4f, _chipSize * 0.6f);
             num.color = Color.white; num.fontStyle = FontStyles.Bold;
-            num.enableWordWrapping = false; num.raycastTarget = false;
+            num.textWrappingMode = TMPro.TextWrappingModes.NoWrap; num.raycastTarget = false;
 
             _chips.Add(new StatusChip { go = go, bg = bg, icon = iimg, num = num, trip = StatusTooltipTrigger.Ensure(go) });
         }

@@ -397,7 +397,7 @@ public class EventPanel : PanelBase
         t.fontStyle     = style;
         t.color         = color;
         t.alignment     = align;
-        t.enableWordWrapping = true;
+        t.textWrappingMode = TMPro.TextWrappingModes.Normal;
         t.raycastTarget = false;
         return t;
     }
