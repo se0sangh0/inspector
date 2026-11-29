@@ -27,6 +27,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 // ----------------------------------------------------------
 // [StackType 열거형]
@@ -400,6 +401,7 @@ public class GameManager : Singleton<GameManager>
     /// <summary>카드 지정 시 호출 — 순서 기록 + 스택 라이브 반영.</summary>
     public void OnCardSelected(StackCardController card)
     {
+        if (GameplayInputGate.IsBlocked) return;
         if (card == null) return;
         if (!_selectedOrder.Contains(card)) _selectedOrder.Add(card);
         RecomputeStackPreview();
@@ -474,8 +476,25 @@ public class GameManager : Singleton<GameManager>
         _selectedOrder.Clear();
     }
 
+    internal void RestoreHandFocus()
+    {
+        var events = EventSystem.current;
+        if (events == null || events.alreadySelecting || myCards == null ||
+            !GameplayInputGate.SelectionNeedsFocus(events) || !GameplayInputGate.CanUseFieldControls) return;
+
+        foreach (var card in myCards)
+        {
+            if (card == null || !card.isActiveAndEnabled || card.owner == null || card.owner.isDead || card.isUsed) continue;
+            var button = card.GetComponent<Button>();
+            if (button == null || !button.IsInteractable()) continue;
+            events.SetSelectedGameObject(button.gameObject);
+            return;
+        }
+    }
+
     public void EndMyTurn()
     {
+        if (!GameplayInputGate.CanUseFieldControls) return;
         Debug.Log("[GameManager] 내 턴 종료 신호 전송.");
         BattleManager.Instance?.FinishPlayerTurn();
     }

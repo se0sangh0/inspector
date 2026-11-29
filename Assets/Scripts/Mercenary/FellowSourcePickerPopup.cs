@@ -31,6 +31,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class FellowSourcePickerPopup : PanelBase
@@ -61,12 +62,17 @@ public class FellowSourcePickerPopup : PanelBase
     private Action              _onCanceled;
     private PickerMode          _mode = PickerMode.Synthesize;
     private Coroutine           _toastRoutine;
+    private Selectable          _opener;
 
     protected override void Awake()
     {
         base.Awake();
         if (closeButton      != null) closeButton.onClick.AddListener(HandleCancel);
-        if (backgroundButton != null) backgroundButton.onClick.AddListener(HandleCancel);
+        if (backgroundButton != null)
+        {
+            backgroundButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            backgroundButton.onClick.AddListener(HandleCancel);
+        }
         HideToast();
     }
 
@@ -75,7 +81,7 @@ public class FellowSourcePickerPopup : PanelBase
     // ----------------------------------------------------------
     public void OpenForSlot(int slotIndex, HashSet<FellowData> excluded, int? lockedStar, Action<FellowData> onPicked, Action onCanceled)
     {
-        _mode       = PickerMode.Synthesize;
+        SetMode(PickerMode.Synthesize);
         _excluded   = excluded ?? new HashSet<FellowData>();
         _lockedStar = lockedStar;
         _onPicked   = onPicked;
@@ -95,7 +101,7 @@ public class FellowSourcePickerPopup : PanelBase
     // ----------------------------------------------------------
     public void OpenForRecruit(Action onClosed = null)
     {
-        _mode       = PickerMode.Recruit;
+        SetMode(PickerMode.Recruit);
         _excluded   = new HashSet<FellowData>();
         _lockedStar = null;
         _onPicked   = null;
@@ -110,7 +116,7 @@ public class FellowSourcePickerPopup : PanelBase
     // ----------------------------------------------------------
     public void OpenForSell(Action onClosed = null)
     {
-        _mode       = PickerMode.Sell;
+        SetMode(PickerMode.Sell);
         _excluded   = new HashSet<FellowData>();
         _lockedStar = null;
         _onPicked   = null;
@@ -120,11 +126,18 @@ public class FellowSourcePickerPopup : PanelBase
         // 코드에서도 비워둠 (사용자 요청 — "예비대 보기 타이틀 없애기").
         if (titleLabel != null) titleLabel.text = string.Empty;
 
-        // 파티 그리드는 Sell 모드에서 사용 안 함 — 부모 GO 비활성화.
-        if (partyGridParent != null)
-            partyGridParent.gameObject.SetActive(false);
-
         Open();
+    }
+
+    private void SetMode(PickerMode mode)
+    {
+        var selected = EventSystem.current?.currentSelectedGameObject;
+        if (selected != null && !selected.transform.IsChildOf(transform))
+            _opener = selected.GetComponent<Selectable>();
+        _mode = mode;
+        // 판매 모드에서 꺼진 파티 그리드를 다음 합성/명단 진입 때 반드시 복원한다.
+        if (partyGridParent != null)
+            partyGridParent.gameObject.SetActive(mode != PickerMode.Sell);
     }
 
     protected override void OnOpened()
@@ -138,6 +151,13 @@ public class FellowSourcePickerPopup : PanelBase
         ClearCardList(_partyCards);
         ClearCardList(_reserveCards);
         HideToast();
+        _onPicked = null;
+        _onCanceled = null;
+        var events = EventSystem.current;
+        if (events != null && !GameplayInputGate.IsBlocked && _opener != null &&
+            _opener.isActiveAndEnabled && _opener.IsInteractable() && GameplayInputGate.SelectionNeedsFocus(events))
+            events.SetSelectedGameObject(_opener.gameObject);
+        _opener = null;
     }
 
     // ----------------------------------------------------------
@@ -241,22 +261,53 @@ public class FellowSourcePickerPopup : PanelBase
     {
         if (MercenaryService.Instance == null) return;
         int refund = MercenaryService.Instance.TrySellReserve(fellow);
-        if (refund <= 0) return;
+        if (refund <= 0)
+        {
+            if (MercenaryService.Instance.IsLastAvailableReserve(fellow))
+                ShowToast(Loc.Message(MercenaryService.LastReserveNotice));
+            return;
+        }
         ShowToast(Loc.Message("+{0} 영혼석 환급", refund));
-        RebuildReserveCards();
+        RefreshReserveSelection();
     }
 
     private void HandleReserveDismiss(FellowData fellow)
     {
         if (MercenaryService.Instance == null) return;
-        if (!MercenaryService.Instance.DismissReserve(fellow)) return;
+        if (!MercenaryService.Instance.DismissReserve(fellow))
+        {
+            if (MercenaryService.Instance.IsLastAvailableReserve(fellow))
+                ShowToast(Loc.Message(MercenaryService.LastReserveNotice));
+            return;
+        }
+        RefreshReserveSelection();
+    }
+
+    private void RefreshReserveSelection()
+    {
+        var events = EventSystem.current;
+        var selected = events?.currentSelectedGameObject?.GetComponentInParent<FellowCardView>();
+        int index = selected != null ? _reserveCards.IndexOf(selected) : -1;
+        var fellow = selected != null ? selected.BoundFellow : null;
         RebuildReserveCards();
+        if (events == null || index < 0) return;
+
+        var target = _reserveCards.Find(card => card.BoundFellow == fellow);
+        if (target == null && _reserveCards.Count > 0)
+            target = _reserveCards[Mathf.Min(index, _reserveCards.Count - 1)];
+        if (target != null && GameplayInputGate.FocusFirst(target.transform)) return;
+        if (closeButton != null && closeButton.isActiveAndEnabled && closeButton.IsInteractable())
+            events.SetSelectedGameObject(closeButton.gameObject);
     }
 
     private static void ClearCardList(List<FellowCardView> list)
     {
         foreach (var c in list)
-            if (c != null) Destroy(c.gameObject);
+        {
+            if (c == null) continue;
+            c.gameObject.SetActive(false);
+            Destroy(c.gameObject);
+        }
         list.Clear();
     }
 

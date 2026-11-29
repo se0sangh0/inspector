@@ -7,14 +7,8 @@
 //   NodeSystem 이 `?`(Event) 노드 클릭 시 EventPanel.CreateUnder(canvas) 로
 //   런타임 생성 → OpenRandom() 으로 무작위 이벤트를 띄운다.
 //
-// [레이아웃] (기획자 요구)
-//   - 뒤 화면을 실시간 캡처해 블러 처리한 전체 화면 배경(모달) + 중앙 프레임.
-//   - 프레임 = 배경 이미지(panel_1) 원본 비율을 유지한 채 화면에 가득 차게(AspectRatioFitter.FitInParent).
-//   - 프레임 배경 = Resources/UI/panel_1.png.
-//   - 내용(제목/본문/선택지)은 프레임 테두리 안쪽에 인셋 배치.
-//   - 선택지 버튼 구조(첨부 사진 참조) = [더미 이미지] 위 + [선택지 설명] 아래.
-//     · 이미지는 추후 교체용 UI Image(회색 더미). 이름 "ChoiceImage".
-//     · 버튼 크기는 프레임 크기에 맞춰 커짐(레이아웃 그룹 자동 확장 + 상향된 수치).
+// 왼쪽에는 사건 삽화를, 오른쪽에는 본문과 선택지를 표시한다.
+// 선택 뒤에는 같은 삽화를 유지하고 결과와 실제 변화량을 보여 준다.
 //
 // [블러]
 //   URP 파이프라인 무관하게 동작하도록, 팝업이 보이기 직전(alpha 0) 프레임을
@@ -36,7 +30,8 @@ using UnityEngine.UI;
 public class EventPanel : PanelBase
 {
     // ── 런타임 참조 ─────────────────────────────────────────────
-    private RectTransform _choiceRow;      // 선택지 버튼들의 부모 (가로 정렬)
+    private RectTransform _choiceRow;      // 선택지 버튼들의 부모 (세로 목록)
+    private Image         _sceneImage;     // 현재 사건 장면
     private TMP_Text      _titleText;
     private TMP_Text      _bodyText;
     private Button        _confirmButton;
@@ -59,16 +54,13 @@ public class EventPanel : PanelBase
     /// <summary>"다음 층" 클릭 시 NodeSystem 이 구독해 노드맵으로 복귀시킨다. (ChurchPanel 과 동일 패턴)</summary>
     public event Action OnExit;
 
+    public bool PartyWipedOut => _choiceCompleted && EventService.WipedParty(_current);
+
     // ── 팔레트 ──────────────────────────────────────────────────
     private static readonly Color DimColor      = new Color(0f, 0f, 0f, 0.62f);        // 블러 실패 시 폴백(단색 딤)
     private static readonly Color BlurTint      = new Color(0.55f, 0.55f, 0.58f, 1f);  // 블러 텍스처 위 어둡게 곱하는 틴트
     private static readonly Color TextColor     = new Color(0.94f, 0.92f, 0.86f, 1f);
     private static readonly Color BodyColor     = new Color(0.86f, 0.84f, 0.80f, 1f);
-    private static readonly Color DummyFill     = new Color(0.28f, 0.28f, 0.30f, 1f);
-    private static readonly Color DummyBorder   = new Color(0.55f, 0.52f, 0.46f, 1f);
-    private static readonly Color ChoiceBg      = new Color(0.10f, 0.09f, 0.11f, 0.55f);
-    private static readonly Color ChoiceBgDim   = new Color(0.10f, 0.09f, 0.11f, 0.25f);
-    private static readonly Color ConfirmBg     = new Color(0.20f, 0.17f, 0.12f, 0.95f);
 
     // ============================================================
     // 생성 — NodeSystem 이 캔버스 아래에 런타임 인스턴스화
@@ -83,7 +75,9 @@ public class EventPanel : PanelBase
         var go = new GameObject("EventPopup", typeof(RectTransform), typeof(CanvasRenderer), typeof(CanvasGroup));
         go.layer = canvas.gameObject.layer;
         go.transform.SetParent(canvas, false);
-        return go.AddComponent<EventPanel>(); // Awake → BuildUI
+        var panel = go.AddComponent<EventPanel>();
+        canvas.root.GetComponentInChildren<LeftPanelToggle>(true)?.TrackBlockingPanel(go.GetComponent<CanvasGroup>());
+        return panel;
     }
 
     protected override void Awake()
@@ -111,8 +105,9 @@ public class EventPanel : PanelBase
         // 팝업이 아직 보이지 않는(alpha 0) 이 시점에 뒤 화면을 캡처→블러→표시한 뒤 페이드 인.
         if (canvasGroup != null) canvasGroup.alpha = 0f;
         if (_openRoutine != null) StopCoroutine(_openRoutine);
-        if (isActiveAndEnabled) _openRoutine = StartCoroutine(CaptureBlurThenOpen());
-        else Open(); // 비활성 폴백 (블러 없이)
+        // 배치 모드에서는 렌더 프레임을 기다리는 코루틴이 재개되지 않는다.
+        if (isActiveAndEnabled && !Application.isBatchMode) _openRoutine = StartCoroutine(CaptureBlurThenOpen());
+        else Open();
     }
 
     /// <summary>이번 프레임 렌더 후(팝업 미표시 상태) 화면을 캡처·블러해 배경에 깔고 페이드 인.</summary>
@@ -147,6 +142,8 @@ public class EventPanel : PanelBase
 
         if (_titleText != null) Loc.Set(_titleText, evt.title);
         if (_bodyText  != null) Loc.Set(_bodyText, evt.bodyText);
+        SetScene(evt.id);
+        FieldGuideArt.Place(_bodyText.rectTransform, .535f, .52f, .955f, .77f);
         _narrationText = evt.title + "\n" + evt.bodyText;
 
         // 이전 선택지 정리
@@ -177,6 +174,7 @@ public class EventPanel : PanelBase
     // ── 선택지 클릭 ─────────────────────────────────────────────
     private void OnChoiceClicked(EventChoice choice)
     {
+        if (GameplayInputGate.IsBlocked) return;
         if (choice == null || _current == null || _choiceProcessing || _choiceCompleted) return;
 
         _choiceProcessing = true;
@@ -199,9 +197,11 @@ public class EventPanel : PanelBase
 
     private void OnConfirm()
     {
+        if (GameplayInputGate.IsBlocked) return;
         if (!_choiceCompleted || _exitInvoked) return;
         StopNarration();
         _exitInvoked = true;
+        EventDiscoveryArchive.RetryPending();
         OnExit?.Invoke();
         Close();
     }
@@ -209,6 +209,7 @@ public class EventPanel : PanelBase
     /// <summary>확정 결과와 효과 요약을 현재 언어로 다시 그린다.</summary>
     private void BindResult(EventOutcome fallbackOutcome)
     {
+        FieldGuideArt.Place(_bodyText.rectTransform, .535f, .23f, .955f, .77f);
         _narrationText = fallbackOutcome != null && !string.IsNullOrEmpty(fallbackOutcome.resultText)
             ? fallbackOutcome.resultText : "변화 없음.";
         Loc.Bind(_bodyText, () =>
@@ -222,11 +223,18 @@ public class EventPanel : PanelBase
                 : "변화 없음.";
             var effects = LocalizedMessage.Join("\n", EventService.LastEffectSummary);
             string renderedEffects = effects.Render();
-            return Loc.Tr(result) + (string.IsNullOrEmpty(renderedEffects) ? "" : "\n\n" + renderedEffects);
+            string message = Loc.Tr(result) + (string.IsNullOrEmpty(renderedEffects) ? "" : "\n\n" + renderedEffects);
+            if (EventDiscoveryArchive.HasPending)
+                message += "\n\n" + Loc.Tr("도감 기록을 저장하지 못했습니다. 다음으로 넘어갈 때 다시 저장합니다.");
+            return message;
         });
 
         if (_choiceRow != null) _choiceRow.gameObject.SetActive(false);
-        if (_confirmButton != null) _confirmButton.gameObject.SetActive(true);
+        if (_confirmButton != null)
+        {
+            _confirmButton.gameObject.SetActive(true);
+            if (!GameplayInputGate.IsBlocked) GameplayInputGate.FocusFirst(_confirmButton.transform);
+        }
         if (canvasGroup != null && canvasGroup.alpha > 0f)
             NarrationPlayer.PlayText(_narrationText, this);
     }
@@ -238,13 +246,11 @@ public class EventPanel : PanelBase
         {
             if (go == null) continue;
             var button = go.GetComponent<Button>();
-            var bg = go.GetComponent<Image>();
             _choiceByButton.TryGetValue(go, out var choice);
             if (choice == null) continue;
 
             bool affordable = EventService.CanAfford(choice);
             if (button != null) button.interactable = affordable;
-            if (bg != null) bg.color = affordable ? ChoiceBg : ChoiceBgDim;
             var label = go.GetComponentInChildren<TMP_Text>(true);
             if (label != null) label.GetComponent<LocalizedLabel>()?.Refresh();
         }
@@ -265,120 +271,101 @@ public class EventPanel : PanelBase
         _blurImage.color = DimColor;      // 텍스처 없을 때: 반투명 검정 딤
         _blurImage.raycastTarget = true;  // 뒤(노드맵) 클릭 차단
 
-        // ── 중앙 프레임 = 배경 이미지 원본 비율 유지 + 화면에 가득(FitInParent) ──
         var frame = NewUI("Frame", transform);
-        var frameRt = frame.rt;
-        frameRt.anchorMin = frameRt.anchorMax = new Vector2(0.5f, 0.5f);
-        frameRt.pivot     = new Vector2(0.5f, 0.5f);
+        FieldGuideArt.Place(frame.rt, .055f, .085f, .945f, .915f);
+        FieldGuideArt.Frame(frame.go.AddComponent<Image>());
 
-        var sprite = LoadPanelSprite();
-        var frameImg = frame.go.AddComponent<Image>();
-        frameImg.sprite = sprite;
-        frameImg.type   = Image.Type.Simple;
-        frameImg.color  = sprite != null ? Color.white : new Color(0.06f, 0.05f, 0.08f, 0.98f);
-        frameImg.raycastTarget = true;
+        _titleText = NewText("Title", frame.go.transform, 52, FontStyles.Bold,
+            BattleHudTheme.Text, TextAlignmentOptions.MidlineLeft);
+        FieldGuideArt.Place(_titleText.rectTransform, .045f, .80f, .955f, .94f);
+        BattleHudTheme.SetTextStyle(_titleText, 52f);
+        var rule = NewUI("Rule", frame.go.transform);
+        FieldGuideArt.Place(rule.rt, .045f, .793f, .955f, .797f);
+        var ruleInk = rule.go.AddComponent<Image>();
+        ruleInk.color = BattleHudTheme.Bronze;
+        ruleInk.raycastTarget = false;
 
-        // 원본 비율(가로/세로)을 유지하며 부모(전체 화면)에 맞춰 최대 크기로 채운다.
-        float aspect = (sprite != null && sprite.rect.height > 0f)
-            ? sprite.rect.width / sprite.rect.height
-            : 989f / 656f; // 폴백: panel_1 원본 비율
-        var fitter = frame.go.AddComponent<AspectRatioFitter>();
-        fitter.aspectMode  = AspectRatioFitter.AspectMode.FitInParent;
-        fitter.aspectRatio = aspect;
+        var plate = NewUI("SceneFrame", frame.go.transform);
+        FieldGuideArt.Place(plate.rt, .042f, .155f, .50f, .752f);
+        var edge = plate.go.AddComponent<Image>();
+        FieldGuideArt.Frame(edge);
+        edge.raycastTarget = false;
+        _sceneImage = NewUI("Scene", plate.go.transform).go.AddComponent<Image>();
+        FieldGuideArt.Place(_sceneImage.rectTransform, .018f, .026f, .982f, .974f);
+        _sceneImage.preserveAspect = true;
+        _sceneImage.raycastTarget = false;
 
-        // ── 내용 컨테이너 — 프레임 테두리 '안쪽'에 인셋 (좌우 12% / 상하 10%) ──
-        var content = NewUI("Content", frame.go.transform);
-        Stretch(content.rt, new Vector2(0.12f, 0.10f), new Vector2(0.88f, 0.90f));
-        var vlg = content.go.AddComponent<VerticalLayoutGroup>();
-        vlg.padding          = new RectOffset(24, 24, 24, 24);
-        vlg.spacing          = 26;
-        vlg.childAlignment   = TextAnchor.UpperCenter;
-        vlg.childControlWidth  = true;  vlg.childControlHeight  = true;
-        vlg.childForceExpandWidth = true; vlg.childForceExpandHeight = false;
+        _bodyText = NewText("Body", frame.go.transform, 34, FontStyles.Normal,
+            BodyColor, TextAlignmentOptions.TopLeft);
+        _bodyText.enableAutoSizing = true;
+        _bodyText.fontSizeMin = 20;
+        _bodyText.fontSizeMax = 34;
+        _bodyText.lineSpacing = 7;
 
-        // 제목
-        _titleText = NewText("Title", content.go.transform, 50, FontStyles.Bold, TextColor, TextAlignmentOptions.Center);
-        SetLayout(_titleText.gameObject, minHeight: 72, flexibleHeight: 0);
-
-        // 본문 (상황 텍스트 / 결과 텍스트 공용) — 남는 세로 공간을 차지
-        _bodyText = NewText("Body", content.go.transform, 32, FontStyles.Normal, BodyColor, TextAlignmentOptions.Top);
-        _bodyText.enableAutoSizing = true; _bodyText.fontSizeMin = 22; _bodyText.fontSizeMax = 40;
-        SetLayout(_bodyText.gameObject, minHeight: 160, flexibleHeight: 1);
-
-        // 선택지 버튼 행 (가로 정렬)
-        var row = NewUI("ChoiceRow", content.go.transform);
+        var row = NewUI("ChoiceRow", frame.go.transform);
         _choiceRow = row.rt;
-        var hlg = row.go.AddComponent<HorizontalLayoutGroup>();
-        hlg.spacing          = 28;
-        hlg.childAlignment   = TextAnchor.LowerCenter;
-        hlg.childControlWidth  = true;  hlg.childControlHeight  = true;
-        hlg.childForceExpandWidth = true; hlg.childForceExpandHeight = true;
-        SetLayout(row.go, minHeight: 420, flexibleHeight: 0);
+        FieldGuideArt.Place(_choiceRow, .535f, .09f, .955f, .48f);
+        var choices = row.go.AddComponent<VerticalLayoutGroup>();
+        choices.spacing = 12;
+        choices.childAlignment = TextAnchor.UpperLeft;
+        choices.childControlWidth = choices.childControlHeight = true;
+        choices.childForceExpandWidth = true;
+        choices.childForceExpandHeight = false;
 
-        // 확인(다음 층) 버튼 — 선택 후 노출
-        _confirmButton = BuildConfirmButton(content.go.transform, out _confirmLabel);
+        _confirmButton = BuildConfirmButton(frame.go.transform, out _confirmLabel);
+        FieldGuideArt.Place(_confirmButton.GetComponent<RectTransform>(), .535f, .09f, .955f, .19f);
         _confirmButton.gameObject.SetActive(false);
     }
 
-    /// <summary>선택지 버튼 1개: [더미 이미지] 위 + [선택지 설명] 아래. (첨부 사진 구조)</summary>
+    /// <summary>선택지 버튼 1개를 읽기 쉬운 결정 목록 항목으로 만든다.</summary>
     private GameObject BuildChoiceButton(EventChoice choice)
     {
         bool affordable = EventService.CanAfford(choice);
 
         var btn = NewUI("ChoiceButton", _choiceRow.transform);
         var bg = btn.go.AddComponent<Image>();
-        bg.color = affordable ? ChoiceBg : ChoiceBgDim;
         var button = btn.go.AddComponent<Button>();
         button.targetGraphic = bg;
+        BattleHudTheme.ApplyButton(button);
         button.interactable = affordable;
+        var size = btn.go.AddComponent<LayoutElement>();
+        size.minHeight = 62;
+        size.preferredHeight = 91;
 
-        // 모든 선택지 버튼을 '동일 폭'으로 통일한다.
-        //   원인: HorizontalLayoutGroup(childForceExpandWidth)은 각 버튼의 preferredWidth
-        //         (= 내부 VLG 가 보고하는 라벨 폭)만큼 먼저 배분하고 '남는 폭'만 균등 분배한다.
-        //         라벨 길이가 제각각이라 버튼 폭이 달라졌다.
-        //   해결: LayoutElement 로 폭 기여를 (preferredWidth=0, flexibleWidth=1) 로 덮어써
-        //         라벨 길이와 무관하게 행 폭을 균등 분할 → 개수(1/2/3…) 상관없이 항상 균일.
-        var sizeLe = btn.go.AddComponent<LayoutElement>();
-        sizeLe.minWidth = 0; sizeLe.preferredWidth = 0; sizeLe.flexibleWidth = 1;
-
-        // 버튼 내부 세로 정렬 (이미지 → 설명). 프레임이 커진 만큼 여백/크기 상향.
-        var vlg = btn.go.AddComponent<VerticalLayoutGroup>();
-        vlg.padding        = new RectOffset(18, 18, 22, 22);
-        vlg.spacing        = 18;
-        vlg.childAlignment = TextAnchor.UpperCenter;
-        vlg.childControlWidth  = true;  vlg.childControlHeight  = true;
-        vlg.childForceExpandWidth = true; vlg.childForceExpandHeight = false;
-
-        // ① 더미 이미지 (추후 교체용 UI Image) — 회색 플레이스홀더
-        var img = NewUI("ChoiceImage", btn.go.transform);
-        var imgComp = img.go.AddComponent<Image>();
-        imgComp.color = DummyFill;                 // 더미: 스프라이트 비움
-        var outline = img.go.AddComponent<Outline>();
-        outline.effectColor = DummyBorder;
-        outline.effectDistance = new Vector2(2f, 2f);
-        var imgLe = img.go.AddComponent<LayoutElement>();
-        imgLe.minHeight = 200; imgLe.preferredHeight = 220; imgLe.flexibleHeight = 0;
-
-        // ② 선택지 설명 (선택지 label)
-        var label = NewText("Label", btn.go.transform, 30, FontStyles.Normal, TextColor, TextAlignmentOptions.Center);
+        var label = NewText("Label", btn.go.transform, 32, FontStyles.Normal, TextColor, TextAlignmentOptions.MidlineLeft);
+        FieldGuideArt.Place(label.rectTransform, .045f, .055f, .96f, .945f);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 21;
+        label.fontSizeMax = 32;
         _choiceByButton[btn.go] = choice;
-        Loc.Bind(label, () => Loc.Tr(choice.label) + (!EventService.CanAfford(choice) && choice.SoulStoneCost > 0
-            ? "\n<size=70%><color=#C0554E>" + Loc.Tr("(영혼석 {0} 필요)", choice.SoulStoneCost) + "</color></size>" : ""));
-        SetLayout(label.gameObject, minHeight: 116, flexibleHeight: 0);
+        Loc.Bind(label, () =>
+        {
+            string title = Loc.Tr(choice.label);
+            if (choice.SoulStoneCost <= 0) return title;
+            string color = EventService.CanAfford(choice) ? "#D9C197" : "#E99B87";
+            return title + "\n<size=72%><color=" + color + ">" +
+                Loc.Tr("(영혼석 {0} 필요)", choice.SoulStoneCost) + "</color></size>";
+        });
 
         button.onClick.AddListener(() => OnChoiceClicked(choice));
         btn.go.AddComponent<NarrationFocus>().SetSource(choice.label);
         return btn.go;
     }
 
+    private void SetScene(string eventId)
+    {
+        if (_sceneImage == null) return;
+        _sceneImage.sprite = FieldGuideArt.Event(eventId);
+        _sceneImage.gameObject.SetActive(_sceneImage.sprite != null);
+    }
+
     private Button BuildConfirmButton(Transform parent, out TMP_Text label)
     {
         var go = NewUI("ConfirmButton", parent);
         var bg = go.go.AddComponent<Image>();
-        bg.color = ConfirmBg;
         var button = go.go.AddComponent<Button>();
         button.targetGraphic = bg;
-        SetLayout(go.go, minHeight: 92, flexibleHeight: 0);
+        BattleHudTheme.ApplyButton(button);
 
         label = NewText("Label", go.go.transform, 32, FontStyles.Bold, TextColor, TextAlignmentOptions.Center);
         label.text = "다음 층으로";
@@ -415,33 +402,11 @@ public class EventPanel : PanelBase
         return t;
     }
 
-    private static void SetLayout(GameObject go, float minHeight, float flexibleHeight)
-    {
-        var le = go.GetComponent<LayoutElement>();
-        if (le == null) le = go.AddComponent<LayoutElement>();
-        le.minHeight = minHeight;
-        le.flexibleHeight = flexibleHeight;
-    }
-
     private static void Stretch(RectTransform rt, Vector2 min, Vector2 max)
     {
         rt.anchorMin = min; rt.anchorMax = max;
         rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
         rt.pivot = new Vector2(0.5f, 0.5f);
-    }
-
-    /// <summary>Resources/UI/panel_1 을 Sprite 로 로드. Texture 로만 임포트된 경우 런타임 Sprite 생성 폴백.</summary>
-    private static Sprite LoadPanelSprite()
-    {
-        var sp = Resources.Load<Sprite>("UI/panel_1");
-        if (sp != null) return sp;
-
-        var tex = Resources.Load<Texture2D>("UI/panel_1");
-        if (tex != null)
-            return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
-
-        Debug.LogWarning("[EventPanel] Resources/UI/panel_1 을 찾지 못했습니다 — 단색 배경으로 대체.");
-        return null;
     }
 
     /// <summary>씬의 기존 TMP 에서 한글 폰트를 확보 (LocationToast 와 동일 방식).</summary>

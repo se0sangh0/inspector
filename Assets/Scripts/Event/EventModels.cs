@@ -82,6 +82,8 @@ public class EventEffect
 [Serializable]
 public class EventOutcome
 {
+    [Tooltip("도감 저장용 안정 식별자. 문구나 실행 순번을 사용하지 않는다.")]
+    public string discoveryId = "";
     [Range(0, 100)]
     [Tooltip("이 결과가 뽑힐 가중치(%). 한 선택지 내 outcomes 의 합은 100.")]
     public int weightPercent = 100;
@@ -106,6 +108,8 @@ public class EventOutcome
 [Serializable]
 public class EventChoice
 {
+    [Tooltip("도감 저장용 안정 식별자. 문구나 실행 순번을 사용하지 않는다.")]
+    public string discoveryId = "";
     [Tooltip("버튼에 표시되는 선택지 문구.")]
     public string label = "";
 

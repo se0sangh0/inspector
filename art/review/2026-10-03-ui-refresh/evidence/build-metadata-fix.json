@@ -1,0 +1,22 @@
+{
+  "reason": "Extra numbered build metadata JSON files were present while the build reported 4106 duplicate TypeDB registrations. File origin not established.",
+  "recoverable": true,
+  "files": [
+    {
+      "source": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/Library/BuildPlayerData/Player/TypeDb-All 2.json",
+      "quarantine": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/_workspace/build-metadata-quarantine-20261003/TypeDb-All 2.json",
+      "bytes": 1062000,
+      "sha256": "c2fae8bad0a8b7694f33da74fe90927a54702a81bef77f1e21de798234da6607",
+      "normalFileUnchanged": true
+    },
+    {
+      "source": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/Library/BuildPlayerData/Player/RuntimeInitializeOnLoads 2.json",
+      "quarantine": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/_workspace/build-metadata-quarantine-20261003/RuntimeInitializeOnLoads 2.json",
+      "bytes": 4262,
+      "sha256": "69ae4ff686746eeaeeb05e56b65c8637696bb150a329ea3a7d30f7f20c941d09",
+      "normalFileUnchanged": true
+    }
+  ],
+  "afterFixBuildErrors": 0,
+  "extraFilesRegenerated": true
+}

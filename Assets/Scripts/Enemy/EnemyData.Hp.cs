@@ -51,6 +51,7 @@ public partial class EnemyData
         HpSlider   = slider;
         _currentHp = maxHp;
         isDead     = false;
+        deathHandled = false;
 
         if (HpSlider != null)
         {

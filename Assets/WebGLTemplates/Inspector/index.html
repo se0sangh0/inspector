@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>괴이탐사국 · INSPECTOR</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #090d0b; color: #e9e2ce; }
+    body {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      height: 100vh;
+      height: 100dvh;
+      padding: var(--safe-top) env(safe-area-inset-right, 0px) var(--safe-bottom) env(safe-area-inset-left, 0px);
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      font: 16px system-ui, sans-serif;
+    }
+    main {
+      position: relative;
+      width: min(100%, calc((100vh - var(--safe-top) - var(--safe-bottom)) * 16 / 9));
+      width: min(100%, calc((100dvh - var(--safe-top) - var(--safe-bottom)) * 16 / 9));
+      aspect-ratio: 16 / 9;
+    }
+    #rotate-note { display: none; }
+    @media (orientation: portrait) and (pointer: coarse) {
+      #loading[hidden] + #rotate-note {
+        display: block;
+        position: absolute;
+        inset: calc(100% + 12px) 12px auto;
+        margin: 0;
+        text-align: center;
+        font-size: .875rem;
+        color: #c8c6b9;
+        pointer-events: none;
+      }
+    }
+    #unity-canvas { display: block; width: 100%; height: 100%; outline: none; background: #0d1513; touch-action: none; }
+    #loading { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1rem; background: #0d1513; }
+    #loading[hidden] { display: none; }
+    #loading p { margin: 0 1rem; text-align: center; }
+    #retry { border: 1px solid #c3a66a; border-radius: .25rem; padding: .65rem 1.2rem; background: #171e1a; color: #e9e2ce; font: inherit; cursor: pointer; }
+    #retry[hidden] { display: none; }
+    #retry:focus-visible { outline: 2px solid #f2d58d; outline-offset: 3px; }
+    #meter { display: flex; align-items: center; justify-content: center; gap: .7rem; width: min(22rem, 85%); }
+    #meter[hidden] { display: none; }
+    #percent { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+    progress { accent-color: #c3a66a; width: min(17rem, 65%); height: .55rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="괴이탐사국"></canvas>
+    <div id="loading">
+      <p id="status" role="status" aria-live="polite">괴이탐사국을 불러오는 중입니다.</p>
+      <div id="meter"><progress max="1" value="0" aria-labelledby="status"></progress><span id="percent" aria-hidden="true">0%</span></div>
+      <button id="retry" type="button" hidden></button>
+    </div>
+    <p id="rotate-note">기기를 가로로 돌리면 더 큰 화면에서 플레이할 수 있습니다.</p>
+  </main>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loading = document.querySelector("#loading");
+    const statusText = document.querySelector("#status");
+    const bar = document.querySelector("progress");
+    const retry = document.querySelector("#retry");
+    const meter = document.querySelector("#meter");
+    const percent = document.querySelector("#percent");
+    const browserLanguage = (navigator.language || "ko").split("-")[0].toLowerCase();
+    const messages = {
+      ko: {
+        loading: "괴이탐사국을 불러오는 중입니다.", starting: "탐사를 준비하고 있습니다.",
+        network: "게임 파일을 받지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.",
+        unsupported: "이 브라우저에서는 필요한 그래픽 기능이나 WebAssembly를 사용할 수 없습니다.",
+        init: "게임을 시작하지 못했습니다. 페이지를 새로 불러와 주세요.",
+        rotate: "기기를 가로로 돌리면 더 큰 화면에서 플레이할 수 있습니다.",
+        ended: "게임을 종료했습니다.", retry: "다시 시도", restart: "다시 시작"
+      },
+      en: {
+        loading: "Loading INSPECTOR…", starting: "Preparing the expedition…",
+        network: "Could not download the game files. Check your connection and try again.",
+        unsupported: "This browser cannot use the graphics or WebAssembly features the game needs.",
+        init: "The game could not start. Reload the page to try again.",
+        rotate: "Rotate your device to play on a larger screen.",
+        ended: "The game has ended.", retry: "Retry", restart: "Restart"
+      },
+      zh: {
+        loading: "正在載入《怪異探查局》…", starting: "正在準備探索…",
+        network: "無法下載遊戲檔案。請檢查網路連線後再試。",
+        unsupported: "這個瀏覽器無法使用遊戲所需的圖形功能或 WebAssembly。",
+        init: "無法啟動遊戲。請重新載入頁面再試一次。",
+        rotate: "將裝置轉為橫向，即可放大遊戲畫面。",
+        ended: "遊戲已結束。", retry: "重試", restart: "重新開始"
+      }
+    };
+    const language = Object.prototype.hasOwnProperty.call(messages, browserLanguage) ? browserLanguage : "ko";
+    const text = messages[language];
+    document.documentElement.lang = language === "zh" ? "zh-Hant" : language;
+    document.querySelector("#rotate-note").textContent = text.rotate;
+    statusText.textContent = text.loading;
+    let state = "loading";
+
+    function showAction(message, caption) {
+      loading.hidden = false;
+      meter.hidden = true;
+      statusText.textContent = message;
+      retry.textContent = caption;
+      retry.hidden = false;
+      retry.focus();
+    }
+    function failed(reason, kind) {
+      if (state !== "loading") return;
+      state = "failed";
+      const detail = String(reason && reason.message || reason || "");
+      if (!kind && /^your browser does not support/i.test(detail)) kind = "unsupported";
+      if (!kind && /failed to fetch|networkerror|failed to download|unable to load file/i.test(detail)) kind = "network";
+      console.error(reason);
+      showAction(text[kind || "init"], text.retry);
+    }
+    function onProgress(value) {
+      if (state !== "loading") return;
+      bar.value = value;
+      percent.textContent = Math.round(bar.value * 100) + "%";
+      if (value >= 1) statusText.textContent = text.starting;
+    }
+    function onQuit() {
+      if (state === "failed") return;
+      state = "ended";
+      showAction(text.ended, text.restart);
+    }
+    retry.addEventListener("click", () => {
+      if (retry.disabled) return;
+      retry.disabled = true;
+      window.location.reload();
+    });
+    const config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#if USE_THREADS
+      workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      autoSyncPersistentDataPath: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      onQuit,
+      showBanner(message, type) {
+        if (type === "error" && state === "loading") failed(message);
+        else if (type === "error") console.error(message);
+        else if (type === "warning") console.warn(message);
+        else console.info(message);
+      }
+    };
+    const loader = document.createElement("script");
+    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    loader.onerror = () => failed("Unity loader download failed", "network");
+    loader.onload = async () => {
+      try {
+        await createUnityInstance(canvas, config, onProgress);
+        if (state !== "loading") return;
+        state = "ready";
+        loading.hidden = true;
+        canvas.focus();
+      } catch (reason) {
+        failed(reason);
+      }
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

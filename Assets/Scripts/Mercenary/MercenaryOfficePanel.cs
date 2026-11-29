@@ -15,6 +15,7 @@
 // ============================================================
 
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -37,6 +38,7 @@ public class MercenaryOfficePanel : PanelBase
     protected override void Awake()
     {
         base.Awake();
+        ApplyVisualStyle();
 
         if (recruitMenuButton != null)
             recruitMenuButton.onClick.AddListener(() => OpenSub(recruitPanel));
@@ -88,5 +90,17 @@ public class MercenaryOfficePanel : PanelBase
             MercenaryService.Instance.OnLeaveNode();
         OnExit?.Invoke();
         Close();
+    }
+
+    private void ApplyVisualStyle()
+    {
+        SetButtonLabelStyle(recruitMenuButton, 28f);
+        SetButtonLabelStyle(growthMenuButton, 28f);
+        SetButtonLabelStyle(exitButton, 28f);
+    }
+
+    private static void SetButtonLabelStyle(Button button, float fontSize)
+    {
+        if (button != null) BattleHudTheme.SetTextStyle(button.GetComponentInChildren<TMP_Text>(true), fontSize);
     }
 }

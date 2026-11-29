@@ -76,6 +76,8 @@ public partial class EnemyData : ScriptableObject
     // ── 런타임 상태 ──────────────────────────────────────────────
     [Header("런타임 상태")]
     public bool   isDead      = false;
+    /// <summary>이번 전투의 사망 처리를 마쳤는지. 보상과 로그를 한 번만 적용한다.</summary>
+    [System.NonSerialized] public bool deathHandled = false;
     public Sprite enemySprite;
 
     /// <summary>이번 전투에서 이미 1회 사용된 스킬 ID 집합 (조건부 강제 스킬용).</summary>

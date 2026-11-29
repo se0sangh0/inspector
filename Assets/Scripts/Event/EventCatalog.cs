@@ -15,6 +15,7 @@
 // ============================================================
 
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public static class EventCatalog
@@ -37,6 +38,7 @@ public static class EventCatalog
             if (loaded != null && loaded.Length > 0)
             {
                 _all.AddRange(loaded);
+                BackfillLegacyDiscoveryIds(_all);
                 Debug.Log($"[EventCatalog] Resources/{ResourcesFolder} 에서 이벤트 {_all.Count}종 로드.");
             }
             else
@@ -47,6 +49,71 @@ public static class EventCatalog
             }
 
             return _all;
+        }
+    }
+
+    // 예전에 생성해 둔 에셋은 원래 문구가 한 가지 분기를 가리킬 때만 공식 ID에 연결한다.
+    private static void BackfillLegacyDiscoveryIds(IReadOnlyList<EventDefinition> loaded)
+    {
+        var incomplete = loaded.Where(e => e != null && e.choices != null && e.choices.Any(c =>
+            c != null && (string.IsNullOrEmpty(c.discoveryId) ||
+                          (c.outcomes != null && c.outcomes.Any(o => o != null && string.IsNullOrEmpty(o.discoveryId)))))).ToList();
+        if (incomplete.Count == 0) return;
+
+        var official = EventCatalogData.BuildAll();
+        try
+        {
+            foreach (var evt in incomplete)
+            {
+                var source = official.Find(e => e.id == evt.id);
+                if (source == null || loaded.Count(e => e != null && e.id == evt.id) != 1)
+                {
+                    Debug.LogWarning($"[EventCatalog] 사건 '{evt.id}'의 도감 ID를 확인할 수 없습니다.");
+                    continue;
+                }
+                BackfillDefinition(evt, source);
+            }
+        }
+        finally
+        {
+            foreach (var def in official)
+            {
+                if (Application.isPlaying) Object.Destroy(def);
+                else Object.DestroyImmediate(def);
+            }
+        }
+    }
+
+    private static void BackfillDefinition(EventDefinition target, EventDefinition source)
+    {
+        foreach (var choice in target.choices.Where(c => c != null))
+        {
+            EventChoice match;
+            if (string.IsNullOrEmpty(choice.discoveryId))
+            {
+                var candidates = source.choices.Where(c => c.label == choice.label).ToArray();
+                if (candidates.Length != 1 || target.choices.Count(c => c != null && c.label == choice.label) != 1 ||
+                    target.choices.Any(c => c != null && c.discoveryId == candidates[0].discoveryId))
+                {
+                    Debug.LogWarning($"[EventCatalog] 사건 '{target.id}'의 선택지 '{choice.label}'에 고정 도감 ID가 필요합니다.");
+                    continue;
+                }
+                match = candidates[0];
+                choice.discoveryId = match.discoveryId;
+            }
+            else
+                match = source.choices.Find(c => c.discoveryId == choice.discoveryId);
+
+            if (match == null || choice.outcomes == null) continue;
+            foreach (var outcome in choice.outcomes.Where(o => o != null && string.IsNullOrEmpty(o.discoveryId)))
+            {
+                var candidates = match.outcomes.Where(o => o.resultText == outcome.resultText).ToArray();
+                if (candidates.Length == 1 && choice.outcomes.Count(o => o != null && o.resultText == outcome.resultText) == 1 &&
+                    !choice.outcomes.Any(o => o != null && o.discoveryId == candidates[0].discoveryId))
+                    outcome.discoveryId = candidates[0].discoveryId;
+                else
+                    Debug.LogWarning($"[EventCatalog] 사건 '{target.id}'의 선택지 '{choice.label}'에 결과 도감 ID가 필요합니다.");
+            }
         }
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>경로 선택과 읽기 전용 진행도 맵. 숨은 RoomType/후보 결과는 받지 않는다.</summary>
@@ -20,6 +21,7 @@ public sealed class RouteSelectionPanel : MonoBehaviour
     private readonly List<CardView> _cards = new();
     private float _noticeUntil;
     private bool _guideSpoken;
+    private int _lastSelectedColumn;
 
     private static readonly Color Ink = new Color(0.89f, 0.87f, 0.80f);
     private static readonly Color Muted = new Color(0.58f, 0.65f, 0.61f);
@@ -55,11 +57,6 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         _history = history;
         _firstGuide = firstGuide;
         RefreshTexts();
-        if (firstGuide && !_guideSpoken)
-        {
-            _guideSpoken = true;
-            NarrationPlayer.PlayText("이동 후보 3건이 확인되었습니다. 각 기록의 징조를 비교해 다음 경로를 선택하십시오.", this);
-        }
     }
 
     public void ShowRecordAdded(int column)
@@ -74,17 +71,30 @@ public sealed class RouteSelectionPanel : MonoBehaviour
 
     private void Update()
     {
-        if (!_recordNotice) return;
-        _notebookBackground.color = Color.Lerp(Panel, Gold, 0.35f + Mathf.Sin(Time.unscaledTime * 9f) * 0.25f);
-        if (Time.unscaledTime < _noticeUntil) return;
-        _recordNotice = false;
-        _notebookBackground.color = Panel;
-        RefreshTexts();
+        if (_recordNotice)
+        {
+            _notebookBackground.color = Color.Lerp(Panel, Gold, 0.35f + Mathf.Sin(Time.unscaledTime * 9f) * 0.25f);
+            if (Time.unscaledTime >= _noticeUntil)
+            {
+                _recordNotice = false;
+                _notebookBackground.color = Panel;
+                RefreshTexts();
+            }
+        }
+
+        if (!_guideSpoken && _firstGuide && _choices != null && !_recordNotice && !_showMap
+            && LocalizationManager.Current == Language.Korean && GameplayInputGate.CanUseFieldControls)
+        {
+            _guideSpoken = true;
+            NarrationPlayer.PlayText("이동 후보 3건이 확인되었습니다. 각 기록의 징조를 비교해 다음 경로를 선택하십시오.", this);
+        }
+        RestoreRouteSelectionIfNeeded();
     }
 
     private void Build()
     {
-        ImageOf(gameObject, new Color(0.055f, 0.085f, 0.073f), true);
+        var panelImage = ImageOf(gameObject, BattleHudTheme.Background, true);
+        FieldGuideArt.Frame(panelImage);
         var topLine = At("TopRule", transform, 38, 32, -76, 2, true);
         ImageOf(topLine.gameObject, Gold, false);
         _region = Label(At("Region", transform, 40, 49, 550, 30), 22, Muted);
@@ -93,7 +103,7 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         _position.alignment = TextAlignmentOptions.Right;
         var mapButton = MakeButton(At("MapToggle", transform, -580, 99, 240, 54, right: true), () =>
         {
-            if (InvestigatorNotebookController.IsOpen) return;
+            if (InvestigatorNotebookController.IsOpen || !GameplayInputGate.CanUseFieldControls) return;
             NarrationPlayer.StopAll();
             _showMap = !_showMap;
             RefreshTexts();
@@ -125,24 +135,32 @@ public sealed class RouteSelectionPanel : MonoBehaviour
             new Vector2(0, 138), new Vector2(0, -238));
         var card = new CardView { root = rt.gameObject };
         var button = rt.gameObject.AddComponent<Button>();
-        ImageOf(rt.gameObject, Panel, true);
+        var cardSurface = ImageOf(rt.gameObject, Panel, true);
+        FieldGuideArt.Frame(cardSurface);
         button.targetGraphic = rt.GetComponent<Image>();
-        var colors = button.colors; colors.normalColor = Color.white;
-        colors.highlightedColor = new Color(1.25f, 1.22f, 1.08f); colors.pressedColor = Gold;
-        colors.selectedColor = colors.highlightedColor; button.colors = colors;
+        var colors = button.colors;
+        colors.normalColor = Color.white;
+        colors.highlightedColor = new Color(0.42f, 0.76f, 0.72f, 1f);
+        colors.pressedColor = new Color(0.78f, 0.62f, 0.34f, 1f);
+        colors.selectedColor = new Color(0.55f, 0.82f, 0.78f, 1f);
+        colors.fadeDuration = 0.08f;
+        button.colors = colors;
         card.button = button;
         card.narration = rt.gameObject.AddComponent<NarrationFocus>();
         int selected = column;
         button.onClick.AddListener(() =>
         {
             NarrationPlayer.StopAll();
+            _lastSelectedColumn = selected;
             _owner.SelectRoute(_choiceRow, selected);
         });
         var outline = rt.gameObject.AddComponent<Outline>();
-        outline.effectColor = new Color(0.31f, 0.37f, 0.30f); outline.effectDistance = Vector2.one;
+        outline.effectColor = new Color(0.48f, 0.39f, 0.24f, 0.95f); outline.effectDistance = new Vector2(2f, 2f);
 
         var imageFrame = Rect("Illustration", rt, new Vector2(0, 1), new Vector2(1, 1),
             new Vector2(10, -405), new Vector2(-10, -10));
+        var imageChrome = ImageOf(imageFrame.gameObject, new Color(0.04f, 0.055f, 0.05f), false);
+        FieldGuideArt.Frame(imageChrome);
         imageFrame.gameObject.AddComponent<RectMask2D>();
         card.picture = imageFrame.gameObject;
         var photo = Rect("Photo", imageFrame, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
@@ -153,11 +171,11 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         card.sketch = sketch.gameObject.AddComponent<RouteSketchGraphic>();
         card.sketch.raycastTarget = false; card.sketch.column = column;
 
-        card.title = Label(At("Title", rt, 24, 429, -48, 68, true), 32, Ink);
+        card.title = Label(At("Title", rt, 24, 429, -48, 68, true), 32, BattleHudTheme.Text);
         card.title.fontStyle = FontStyles.Bold; card.title.enableAutoSizing = true;
         card.title.fontSizeMin = 25; card.title.fontSizeMax = 32;
-        card.environment = Label(At("Environment", rt, 24, 516, -48, 72, true), 25, Muted);
-        card.omen = Label(At("Omen", rt, 24, 607, -48, 92, true), 25, Ink);
+        card.environment = Label(At("Environment", rt, 24, 516, -48, 72, true), 25, BattleHudTheme.SecondaryText);
+        card.omen = Label(At("Omen", rt, 24, 607, -48, 92, true), 25, BattleHudTheme.Text);
         card.environment.enableAutoSizing = card.omen.enableAutoSizing = true;
         card.environment.fontSizeMin = card.omen.fontSizeMin = 21;
         card.environment.fontSizeMax = card.omen.fontSizeMax = 25;
@@ -198,7 +216,33 @@ public sealed class RouteSelectionPanel : MonoBehaviour
             view.sketch.SetVerticesDirty();
             view.sketch.gameObject.SetActive(sprite == null);
         }
+        RestoreRouteSelectionIfNeeded();
         RebuildMap();
+    }
+
+    private void RestoreRouteSelectionIfNeeded()
+    {
+        var events = EventSystem.current;
+        if (!isActiveAndEnabled || events == null || events.alreadySelecting || _showMap ||
+            _recordNotice || _choices == null || _owner == null || !_owner.CanSelectRoute) return;
+
+        var selected = events.currentSelectedGameObject;
+        if (selected != null && selected.activeInHierarchy)
+        {
+            for (int i = 0; i < _cards.Count; i++)
+            {
+                if (selected != _cards[i].root) continue;
+                if (_cards[i].button.IsInteractable())
+                {
+                    _lastSelectedColumn = i;
+                    return;
+                }
+                break;
+            }
+        }
+        if (!GameplayInputGate.SelectionNeedsFocus(events) || !GameplayInputGate.CanUseFieldControls || _cards.Count == 0) return;
+        var card = _cards[Mathf.Clamp(_lastSelectedColumn, 0, _cards.Count - 1)].button;
+        if (card.isActiveAndEnabled && card.IsInteractable()) events.SetSelectedGameObject(card.gameObject, new GameplayInputGate.InitialFocusEvent(events));
     }
 
     private void RebuildMap()

@@ -1,0 +1,24 @@
+{
+    "result": "Succeeded",
+    "target": "StandaloneOSX",
+    "architecture": "ARM64",
+    "unityVersion": "6000.3.9f1",
+    "company": "CodexValidation",
+    "product": "INSPECTOR-Reaper-QA",
+    "bundleId": "com.codexvalidation.inspector.reaper20261003",
+    "output": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/_workspace/2026-10-03-reaper-integration/player-v5/INSPECTOR-Reaper-QA.app",
+    "completedUtc": "2026-10-03T08:59:54.2559460Z",
+    "error": "",
+    "development": false,
+    "errors": 8,
+    "warnings": 17,
+    "bytes": 441828989,
+    "scenes": [
+        "Assets/Scenes/GameStartScene.unity",
+        "Assets/Scenes/GamePlayScene.unity"
+    ],
+    "errorMessages": [
+        "Asset Packages/com.unity.modules.jsonserialize/package 2.ModuleCompilationTrigger has no meta file, but it's in an immutable folder. The asset will be ignored.",
+        "Asset Packages/com.unity.modules.wind/package 2.ModuleCompilationTrigger has no meta file, but it's in an immutable folder. The asset will be ignored."
+    ]
+}

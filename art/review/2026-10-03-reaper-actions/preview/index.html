@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거두는 자 · 모션 검토</title>
+<style>
+  :root { color-scheme: dark; --ink:#eee8dc; --dim:#a8a49d; --line:#3d424b; --brass:#d0a45d; --red:#de786c; --bg:#111318; --panel:#1a1d23; --panel-hi:#20252d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.55 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif; }
+  header { padding:18px clamp(16px,3vw,32px); border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  h1 { margin:0; font-size:20px; letter-spacing:.02em; }
+  .status { padding:2px 8px; border:1px solid var(--brass); color:var(--brass); border-radius:3px; font-size:12px; }
+  .description { width:100%; margin:0; color:var(--dim); font-size:12px; }
+  main { display:grid; grid-template-columns:250px minmax(0,1fr); min-height:calc(100vh - 111px); }
+  aside { padding:18px 14px; border-right:1px solid var(--line); }
+  aside h2 { margin:0 0 8px; font-size:12px; color:var(--dim); font-weight:500; }
+  #motion-select { width:100%; min-height:40px; padding:0 10px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px; font:inherit; }
+  #motion-select:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--brass); outline-offset:2px; }
+  .contract { margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; }
+  .contract strong { color:var(--ink); font-weight:600; }
+  #stage { min-width:0; padding:20px clamp(16px,3vw,34px) 34px; }
+  .toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+  button, .toolbar select, .toolbar label { min-height:36px; padding:0 12px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px; font:inherit; }
+  button { cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--brass); color:var(--brass); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .toolbar label { display:inline-flex; align-items:center; gap:7px; color:var(--dim); font-size:12px; }
+  .toolbar input { accent-color:var(--brass); }
+  .compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+  .card { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+  .card h2 { margin:0; padding:10px 12px; font-size:13px; font-weight:600; border-bottom:1px solid var(--line); }
+  .viewport { min-height:340px; padding:14px; display:flex; justify-content:center; align-items:center; overflow:auto; background:#0c0e12; }
+  .viewport[data-bg="light"] { background:#d9d6d0; }
+  .viewport[data-bg="checker"] { background-color:#858990; background-image:linear-gradient(45deg,#6e737c 25%,transparent 25%,transparent 75%,#6e737c 75%),linear-gradient(45deg,#6e737c 25%,transparent 25%,transparent 75%,#6e737c 75%); background-size:24px 24px; background-position:0 0,12px 12px; }
+  canvas { display:block; image-rendering:pixelated; max-width:100%; height:auto; }
+  .viewport[data-size="square"] canvas { width:min(100%,256px); height:auto; aspect-ratio:1 / 1; object-fit:contain; }
+  .viewport[data-size="native"] canvas { width:min(100%,512px); height:auto; aspect-ratio:1 / 1; object-fit:contain; }
+  .comparison { margin-top:18px; padding:14px; background:var(--panel); border:1px solid var(--line); border-radius:5px; }
+  .comparison h2 { margin:0 0 5px; font-size:14px; }
+  .comparison p { margin:0 0 10px; color:var(--dim); font-size:12px; }
+  #comparison-canvas { width:min(100%,1600px); height:auto; margin:auto; }
+  .caption { padding:8px 12px; color:var(--dim); font-size:12px; border-top:1px solid var(--line); }
+  .meta { display:flex; gap:14px; flex-wrap:wrap; margin:14px 0; color:var(--dim); font-size:12px; }
+  .meta b { color:var(--ink); font-weight:600; }
+  .review-notes { margin:0 0 14px; padding:11px 13px; background:var(--panel); border:1px solid var(--line); border-radius:5px; color:var(--dim); font-size:12px; }
+  .review-notes strong { color:var(--ink); font-weight:600; }
+  .review-notes ul { margin:5px 0 0; padding-left:18px; }
+  #live-status { min-height:22px; color:var(--brass); }
+  #error { min-height:22px; color:var(--red); }
+  #sheet-panel { margin-top:18px; padding:14px; background:var(--panel); border:1px solid var(--line); border-radius:5px; }
+  #sheet-panel[hidden] { display:none; }
+  #sheet-panel h2 { margin:0 0 10px; font-size:13px; }
+  #sheet-canvas { width:min(100%, 768px); height:auto; margin:auto; }
+  @media (max-width:760px) {
+    main { display:block; }
+    aside { border-right:0; border-bottom:1px solid var(--line); padding:12px 16px; }
+    .contract { display:none; }
+    #stage { padding-top:16px; }
+    .compare { grid-template-columns:1fr; }
+    .viewport { min-height:250px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>거두는 자 · 모션 검토</h1>
+  <span class="status">Unity 적용 · native UI 검수 완료</span>
+  <p class="description">384×512 모션과 보스 1.5배 크기를 Unity에 연결했습니다. 이 화면은 브라우저 비교용이며 실제 앱에서 대기와 네 기술의 표시·복귀를 확인했습니다.</p>
+</header>
+<main>
+  <aside>
+    <h2>검토할 모션</h2>
+    <select id="motion-select" aria-label="검토할 거두는 자 모션 선택"></select>
+    <p><a href="#size-comparison" style="color:var(--brass);text-underline-offset:4px">일반 몬스터와 크기 비교</a></p>
+    <p class="contract"><strong>표시 기준</strong><br>허리 기준 보정과 원본 위치를 비교할 수 있습니다. 그림 파일은 그대로 두고 표시 배율과 기준점만 적용합니다.</p>
+  </aside>
+  <section id="stage" aria-label="모션 플레이어">
+    <div class="toolbar" aria-label="재생 제어">
+      <button id="play" type="button">재생</button>
+      <button id="stop" type="button">정지</button>
+      <button id="prev" type="button">◀ 한 프레임</button>
+      <button id="next" type="button">한 프레임 ▶</button>
+      <label>속도 <select id="speed" aria-label="재생 속도"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
+      <label>배경 <select id="bg" aria-label="배경"><option value="dark" selected>어두움</option><option value="light">밝음</option><option value="checker">격자</option></select></label>
+      <label>보기 크기 <select id="display-size" aria-label="보기 크기"><option value="native" selected>크게</option><option value="square">작게</option></select></label><span class="size-note">화면 비교용이며 파일 규격을 바꾸지 않습니다.</span>
+      <label><input id="alignment-mode" type="checkbox" checked> 허리 기준 보정 (해제: 원본 위치)</label>
+      <label><input id="alignment-marker" type="checkbox"> 허리 기준점</label>
+      <label><input id="flip" type="checkbox"> 좌우반전</label>
+      <button id="sheet-toggle" type="button" aria-expanded="false">전체 시트 펼쳐보기</button>
+    </div>
+    <div class="compare">
+      <article class="card"><h2 id="motion-title">선택한 모션</h2><div class="viewport" data-bg="dark" data-size="native"><canvas id="motion-canvas" width="640" height="640" aria-label="선택한 모션 프레임"></canvas></div><div class="caption">선택한 모션</div></article>
+      <article class="card"><h2>기존 대기 · 비교 기준</h2><div class="viewport" data-bg="dark" data-size="native"><canvas id="idle-canvas" width="640" height="640" aria-label="기존 대기 프레임"></canvas></div><div class="caption">기존 대기 원본</div></article>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div class="review-notes" id="review-notes"><strong>검토 메모</strong><ul><li>모션을 선택하면 메모가 표시됩니다.</li></ul></div>
+    <section class="comparison" id="size-comparison" aria-label="일반 몬스터와 크기 비교"><h2>일반 몬스터와 크기 비교</h2><p>설정값을 같은 기준선에 놓은 비교입니다. Unity 씬의 실제 표시를 엄밀히 재현하지 않습니다. 게임 기본 배율은 1.5×입니다. 실제 앱에서 대기와 네 기술의 표시·복귀를 확인했습니다.</p><label>보스 배율 <select id="boss-scale" aria-label="보스 배율"><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option><option value="1.75">1.75×</option></select></label><canvas id="comparison-canvas" width="1600" height="1000" aria-label="일반 몬스터와 거두는 자 크기 비교"></canvas></section>
+    <div id="live-status" aria-live="polite"></div>
+    <div id="error" role="alert"></div>
+    <section id="sheet-panel" hidden aria-label="전체 스프라이트 시트"><h2 id="sheet-title">전체 시트</h2><canvas id="sheet-canvas"></canvas></section>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const motionCanvas = $('motion-canvas'), idleCanvas = $('idle-canvas');
+  const motionCtx = motionCanvas.getContext('2d'), idleCtx = idleCanvas.getContext('2d'), sheetCtx = $('sheet-canvas').getContext('2d'), comparisonCanvas = $('comparison-canvas'), comparisonCtx = comparisonCanvas.getContext('2d');
+  let manifest, reference, animation, motionImage, idleImage, frame = 0, playing = false, raf = 0, last = 0, elapsed = 0, comparisonImages = [];
+  const error = message => { $('error').textContent = message; };
+  const valid = (a, name) => a && typeof a === 'object' && typeof a.sheet === 'string' && Array.isArray(a.cell) && a.cell.length === 2 && a.cell.every(Number.isFinite) && Number.isInteger(a.cols) && Number.isInteger(a.rows) && Number.isInteger(a.frameCount) && a.frameCount > 0 && Array.isArray(a.durations) && a.durations.length === a.frameCount && a.durations.every(n => Number.isFinite(n) && n > 0) ? a : (() => { throw new Error(`${name} 형식이 올바르지 않습니다.`); })();
+  const load = (src, onLoad, onError) => { const image = new Image(); image.onload = () => onLoad(image); image.onerror = () => onError(src); image.src = src; return image; };
+  function drawOne(ctx, canvas, data, image, index) {
+    if (!data || !image || !image.complete || !image.naturalWidth) return;
+    const useIdleBookend = data !== reference && $('alignment-mode').checked && data.alignment && data.alignment.useIdleBookends === true && (index === 0 || index === data.frameCount - 1) && idleImage;
+    const renderData = useIdleBookend ? reference : data, renderImage = useIdleBookend ? idleImage : image, renderIndex = useIdleBookend ? 0 : index;
+    const [cw, ch] = renderData.cell, stageW = 640, stageH = 640; canvas.width = stageW; canvas.height = stageH; ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, stageW, stageH);
+    const col = renderIndex % renderData.cols, row = Math.floor(renderIndex / renderData.cols), flip = $('flip').checked, corrected = $('alignment-mode').checked && renderData.alignment && Array.isArray(renderData.alignment.anchors) && renderData.alignment.anchors[renderIndex] && Array.isArray(renderData.alignment.target) && Number.isFinite(renderData.alignment.scale);
+    ctx.save();
+    if (corrected) {
+      const anchor = renderData.alignment.anchors[renderIndex], target = renderData.alignment.target, scale = renderData.alignment.scale;
+      ctx.translate(target[0], target[1]); ctx.scale((flip ? -1 : 1) * scale, scale); ctx.drawImage(renderImage, col * cw, row * ch, cw, ch, -anchor[0], -anchor[1], cw, ch);
+      if ($('alignment-marker').checked) { ctx.restore(); ctx.save(); ctx.strokeStyle = 'rgba(222,120,108,.95)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(target[0] - 12, target[1]); ctx.lineTo(target[0] + 12, target[1]); ctx.moveTo(target[0], target[1] - 12); ctx.lineTo(target[0], target[1] + 12); ctx.stroke(); }
+    } else {
+      if (flip) { ctx.translate(cw, 0); ctx.scale(-1, 1); }
+      ctx.drawImage(renderImage, col * cw, row * ch, cw, ch, 0, 0, cw, ch);
+    }
+    ctx.restore();
+  }
+  function drawComparison() {
+    const comparison = manifest && manifest.comparison; if (!comparison || !Array.isArray(comparison.enemies) || !comparison.boss || !motionImage) return;
+    const basePpu = comparison.pixelsPerUnit; if (!Number.isFinite(basePpu) || basePpu <= 0) return;
+    const baseline = 840, flip = $('flip').checked; comparisonCtx.imageSmoothingEnabled = false; comparisonCtx.clearRect(0, 0, comparisonCanvas.width, comparisonCanvas.height); comparisonCtx.strokeStyle = 'rgba(208,164,93,.75)'; comparisonCtx.beginPath(); comparisonCtx.moveTo(22, baseline); comparisonCtx.lineTo(1578, baseline); comparisonCtx.stroke();
+    const entries = comparison.enemies.map((enemy, i) => ({ kind:'enemy', data:enemy, image:comparisonImages[i] })).concat({ kind:'boss', data:comparison.boss, image:motionImage });
+    const slot = comparisonCanvas.width / Math.max(entries.length, 1), positions = entries.length === 3 ? [160, 440, 1050] : entries.map((entry, i) => slot * (i + .5));
+    entries.forEach((entry, i) => {
+      const data = entry.data, x = positions[i], image = entry.image; if (!image || !image.complete || !image.naturalWidth) return;
+      const ppu = Number(data.pixelsPerUnit), visualScale = Number(entry.kind === 'boss' ? $('boss-scale').value : data.visualScale); if (!Number.isFinite(ppu) || ppu <= 0 || !Number.isFinite(visualScale)) return;
+      if (entry.kind === 'enemy' && Array.isArray(data.rect) && data.rect.length === 4 && Array.isArray(data.pivot) && data.pivot.length === 2) {
+        const [sx, sy, sw, sh] = data.rect, scale = basePpu / ppu * visualScale, dw = sw * scale, dh = sh * scale, px = data.pivot[0] * scale, py = data.pivot[1] * scale;
+        comparisonCtx.save(); if (flip) { comparisonCtx.translate(x, 0); comparisonCtx.scale(-1, 1); comparisonCtx.translate(-x, 0); } comparisonCtx.drawImage(image, sx, sy, sw, sh, x - px, baseline - dh, dw, dh); comparisonCtx.restore();
+      } else if (entry.kind === 'boss') {
+        const useIdleBookend = $('alignment-mode').checked && animation.alignment && animation.alignment.useIdleBookends === true && (frame === 0 || frame === animation.frameCount - 1) && idleImage, renderData = useIdleBookend ? reference : animation, renderImage = useIdleBookend ? idleImage : image, renderFrame = useIdleBookend ? 0 : frame, [cw, ch] = renderData.cell, col = renderFrame % renderData.cols, row = Math.floor(renderFrame / renderData.cols), align = $('alignment-mode').checked && renderData.alignment && renderData.alignment.anchors && renderData.alignment.anchors[renderFrame] && Number.isFinite(renderData.alignment.scale), scale = align ? Number(renderData.alignment.scale) * visualScale * basePpu / ppu : visualScale * basePpu / ppu, anchor = align ? renderData.alignment.anchors[renderFrame] : [cw / 2, ch / 2];
+        const referenceAnchor = reference.alignment ? reference.alignment.anchors[0] : [0, reference.cell[1]], referenceScale = reference.alignment ? reference.alignment.scale : 1, originY = baseline - (reference.cell[1] - referenceAnchor[1]) * referenceScale * visualScale * basePpu / ppu;
+        comparisonCtx.save(); comparisonCtx.translate(x, originY); comparisonCtx.scale((flip ? -1 : 1) * scale, scale); comparisonCtx.drawImage(renderImage, col * cw, row * ch, cw, ch, -anchor[0], -anchor[1], cw, ch); comparisonCtx.restore();
+      }
+      comparisonCtx.fillStyle = '#eee8dc'; comparisonCtx.font = '13px system-ui,sans-serif'; comparisonCtx.textAlign = 'center'; comparisonCtx.fillText(data.label || (entry.kind === 'boss' ? '거두는 자' : data.id || '몬스터'), x, baseline + 25); comparisonCtx.textAlign = 'start';
+    });
+  }
+  function draw() {
+    if (!animation || !motionImage || !reference || !idleImage) return;
+    drawOne(motionCtx, motionCanvas, animation, motionImage, frame);
+    drawOne(idleCtx, idleCanvas, reference, idleImage, frame % reference.frameCount);
+    $('motion-title').textContent = animation.label || animation.id;
+    $('meta').innerHTML = `<span>프레임 <b>${frame + 1} / ${animation.frameCount}</b></span><span>지속 <b>${animation.durations[frame]}ms</b></span><span>칸 <b>${animation.cell[0]}×${animation.cell[1]}</b></span><span>반복 <b>${animation.loop ? '예' : '아니오'}</b></span>`;
+    const notes = Array.isArray(animation.notes) ? animation.notes.slice() : [];
+    if ($('alignment-mode').checked && animation.alignment && animation.alignment.useIdleBookends === true) notes.push('시작·끝은 기존 대기 프레임 재사용');
+    $('review-notes').replaceChildren(Object.assign(document.createElement('strong'), { textContent: animation.status || '상태 미기재' }), (() => { const list = document.createElement('ul'); (notes.length ? notes : ['검토 메모 없음']).forEach(note => { const item = document.createElement('li'); item.textContent = note; list.appendChild(item); }); return list; })());
+    $('live-status').textContent = `${animation.label || animation.id} · 프레임 ${frame + 1}/${animation.frameCount}`;
+    drawComparison();
+    if (!$('sheet-panel').hidden) drawSheet();
+  }
+  function drawSheet() { if (!animation || !motionImage) return; const canvas = $('sheet-canvas'), w = animation.cell[0] * animation.cols, h = animation.cell[1] * animation.rows; canvas.width = w; canvas.height = h; sheetCtx.imageSmoothingEnabled = false; sheetCtx.clearRect(0, 0, w, h); sheetCtx.drawImage(motionImage, 0, 0, w, h); $('sheet-title').textContent = `전체 시트 · ${animation.label || animation.id}`; }
+  function stop() { playing = false; cancelAnimationFrame(raf); raf = 0; last = 0; elapsed = 0; $('play').textContent = '재생'; }
+  function tick(now) { if (!playing || !animation) return; if (!last) last = now; elapsed += (now - last) * Number($('speed').value); last = now; let guard = 0; while (elapsed >= animation.durations[frame] && guard++ < 64) { elapsed -= animation.durations[frame]; if (frame === animation.frameCount - 1) { if (animation.loop) frame = 0; else { frame = animation.frameCount - 1; stop(); draw(); return; } } else frame++; } draw(); raf = requestAnimationFrame(tick); }
+  function play() { if (!animation) return; if (!animation.loop && frame === animation.frameCount - 1) frame = 0; playing = true; $('play').textContent = '일시정지'; last = 0; elapsed = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); draw(); }
+  function selectAnimation(index) { const next = manifest.animations[index]; if (!next) return; stop(); frame = 0; animation = next; error(''); motionImage = null; load(next.sheet, image => { if (animation !== next) return; motionImage = image; draw(); }, src => { if (animation === next) error(`모션 시트를 불러오지 못했습니다: ${src}`); }); }
+  function wire() {
+    $('motion-select').addEventListener('change', e => selectAnimation(Number(e.target.value)));
+    $('play').addEventListener('click', () => playing ? stop() : play()); $('stop').addEventListener('click', () => { stop(); frame = 0; draw(); });
+    $('prev').addEventListener('click', () => { stop(); if (animation) { frame = (frame - 1 + animation.frameCount) % animation.frameCount; draw(); } }); $('next').addEventListener('click', () => { stop(); if (animation) { frame = (frame + 1) % animation.frameCount; draw(); } });
+    $('bg').addEventListener('change', e => document.querySelectorAll('.viewport').forEach(v => v.dataset.bg = e.target.value));
+    $('display-size').addEventListener('change', e => document.querySelectorAll('.compare .viewport').forEach(v => v.dataset.size = e.target.value)); $('flip').addEventListener('change', draw);
+    $('alignment-mode').addEventListener('change', draw); $('alignment-marker').addEventListener('change', draw); $('boss-scale').addEventListener('change', drawComparison);
+    $('sheet-toggle').addEventListener('click', () => { const panel = $('sheet-panel'), open = panel.hidden; panel.hidden = !open; $('sheet-toggle').setAttribute('aria-expanded', String(open)); $('sheet-toggle').textContent = open ? '전체 시트 접기' : '전체 시트 펼쳐보기'; if (open) drawSheet(); });
+    addEventListener('keydown', e => { if (e.target.matches('select,input,button')) return; if (e.key === ' ') { e.preventDefault(); playing ? stop() : play(); } if (e.key === 'ArrowLeft') $('prev').click(); if (e.key === 'ArrowRight') $('next').click(); });
+  }
+  fetch('manifest.json').then(response => { if (!response.ok) throw new Error(`manifest.json ${response.status}`); return response.json(); }).then(data => {
+    manifest = data; if (!manifest.reference) throw new Error('reference 항목이 없습니다.'); reference = valid(manifest.reference, 'reference'); if (!Array.isArray(manifest.animations) || manifest.animations.length !== 4) throw new Error('animations는 새 모션 4개여야 합니다.'); manifest.animations = manifest.animations.map((a, i) => valid(a, `animations[${i}]`));
+    if (manifest.comparison && manifest.comparison.boss && [1.25, 1.5, 1.75].includes(Number(manifest.comparison.boss.visualScale))) $('boss-scale').value = String(manifest.comparison.boss.visualScale);
+    $('motion-select').replaceChildren(...manifest.animations.map((a, i) => { const option = document.createElement('option'); option.value = i; option.textContent = a.label || a.id; return option; }));
+    idleImage = load(reference.sheet, image => { idleImage = image; draw(); }, src => error(`기존 대기 시트를 불러오지 못했습니다: ${src}`));
+    if (manifest.comparison && Array.isArray(manifest.comparison.enemies)) comparisonImages = manifest.comparison.enemies.map((enemy, i) => load(enemy.sheet, image => { comparisonImages[i] = image; drawComparison(); }, src => error(`비교용 몬스터 시트를 불러오지 못했습니다: ${src}`)));
+    selectAnimation(0);
+  }).catch(e => error(`manifest.json을 읽지 못했습니다. 로컬 서버에서 열어 주세요. (${e.message})`));
+  wire();
+})();
+</script>
+</body>
+</html>

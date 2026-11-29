@@ -128,7 +128,13 @@ public class FellowCardView : MonoBehaviour
     {
         BoundFellow = fellow;
         Mode        = mode;
+        if (_liftApplied) ApplySelectionLift(false);
         IsSelected  = false;
+
+        if (roleBadgeImage != null) roleBadgeImage.gameObject.SetActive(true);
+        if (actionButton != null) actionButton.interactable = true;
+        if (removeButton != null) removeButton.interactable = true;
+        if (costLabel != null) costLabel.color = Color.white;
 
         if (selectionOutline != null) selectionOutline.SetActive(false);
 
@@ -163,7 +169,7 @@ public class FellowCardView : MonoBehaviour
         if (nameLabel != null)     Loc.Set(nameLabel, !string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.id);
         if (affinityLabel != null) Loc.Set(affinityLabel, fellow.AffinityLabel);
         if (starLabel != null)     starLabel.text     = new string('★', Mathf.Clamp(fellow.starLevel, 1, 3));
-        if (hpLabel != null)       hpLabel.text       = $"HP {fellow.maxHp}";
+        if (hpLabel != null)       hpLabel.text       = FormatHp(fellow);
         if (skillsLabel != null)
         {
             Loc.Bind(skillsLabel, () => BuildSkillsText(fellow));
@@ -175,7 +181,6 @@ public class FellowCardView : MonoBehaviour
         // ── 모드별 버튼/비용 표시 ──
         int costShown = costOverride ?? fellow.recruitCost;
         bool showCost   = mode == FellowCardMode.Recruit;
-        bool showAction = mode != FellowCardMode.Reserve || true; // 모든 모드에서 메인 클릭 허용 — false 강제 모드 없음
         bool showRemove = mode == FellowCardMode.PartySlot
                           || mode == FellowCardMode.Reserve
                           || mode == FellowCardMode.SynthesizeSlot;
@@ -187,7 +192,7 @@ public class FellowCardView : MonoBehaviour
         }
         if (actionButton != null)
         {
-            actionButton.gameObject.SetActive(showAction);
+            actionButton.gameObject.SetActive(true);
             if (actionButtonLabel != null)
                 Loc.Bind(actionButtonLabel, () => ActionLabelForMode(mode, costShown));
         }
@@ -242,15 +247,22 @@ public class FellowCardView : MonoBehaviour
         if (costLabel != null) costLabel.color = interactable ? Color.white : new Color(0.9f, 0.25f, 0.25f, 1f);
     }
 
+    public void ShowUnavailableReason(string reason)
+    {
+        SetInteractable(false);
+        if (actionButtonLabel != null) Loc.Set(actionButtonLabel, reason);
+    }
+
     // ----------------------------------------------------------
     // 내부 헬퍼
     // ----------------------------------------------------------
     private void ShowEmpty()
     {
-        if (nameLabel != null)     nameLabel.text     = string.Empty;
+        bool hired = Mode == FellowCardMode.Recruit;
+        if (nameLabel != null) Loc.Set(nameLabel, hired ? "고용 완료" : string.Empty);
         if (affinityLabel != null) affinityLabel.text = string.Empty;
         if (starLabel != null)     starLabel.text     = string.Empty;
-        if (costLabel != null)     costLabel.text     = string.Empty;
+        if (costLabel != null) costLabel.gameObject.SetActive(false);
         if (hpLabel != null)       hpLabel.text       = string.Empty;
         if (roleLabel != null)     roleLabel.text     = string.Empty;
         if (skillsLabel != null)
@@ -261,18 +273,18 @@ public class FellowCardView : MonoBehaviour
         }
         if (roleBadgeImage != null)
         {
+            roleBadgeImage.gameObject.SetActive(!hired);
             roleBadgeImage.sprite = null;                       // 초상화 해제 → 빈 슬롯 회색
             roleBadgeImage.color  = new Color(1, 1, 1, 0.15f);
         }
 
-        // 합성 슬롯(SynthesizeSlot)의 빈 카드는 클릭으로 동료 선택 팝업을 열어야 하므로 ActionButton 유지.
-        // 그 외 모드(PartySlot/Reserve/RecruitCandidate)는 빈 슬롯에서 액션 불필요 → 비활성.
-        bool keepAction = Mode == FellowCardMode.SynthesizeSlot;
+        // 합성 슬롯과 파티 슬롯은 비어 있을 때도 배치할 자리를 선택할 수 있다.
+        bool keepAction = Mode == FellowCardMode.SynthesizeSlot || Mode == FellowCardMode.PartySlot;
         if (actionButton != null)
         {
             actionButton.gameObject.SetActive(keepAction);
             if (actionButtonLabel != null)
-                actionButtonLabel.text = keepAction ? Loc.Tr("+ 동료 선택") : string.Empty;
+                Loc.Set(actionButtonLabel, keepAction ? "+ 동료 선택" : string.Empty);
         }
         if (removeButton != null) removeButton.gameObject.SetActive(false);
     }
@@ -284,6 +296,13 @@ public class FellowCardView : MonoBehaviour
         CompanionRole.Support => colorSupport,
         _                     => Color.white,
     };
+
+    private static string FormatHp(FellowData fellow)
+    {
+        int max = fellow != null && fellow.maxHp > 0 ? fellow.maxHp : 100;
+        int current = fellow == null || fellow.isDead ? 0 : fellow.CurrentHp;
+        return $"HP {Mathf.Clamp(current, 0, max)}/{max}";
+    }
 
     private static string ShortRoleLabel(CompanionRole role) => role switch
     {

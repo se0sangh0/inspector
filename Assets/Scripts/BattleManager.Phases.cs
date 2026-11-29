@@ -24,7 +24,6 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 // partial 키워드: 이 파일이 BattleManager 클래스의 일부임을 선언
 public partial class BattleManager
@@ -70,9 +69,13 @@ public partial class BattleManager
 
         // 플레이어가 턴 종료를 누르거나 스페이스바를 누를 때까지 대기
         yield return new WaitUntil(() =>
-            isPlayerTurnFinishing ||
-            (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
-        );
+        {
+            if (GameplayInputGate.IsBlocked) return false;
+            if (isPlayerTurnFinishing || (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame))
+                return GameplayInputGate.CanUseFieldControls;
+            gm?.RestoreHandFocus();
+            return false;
+        });
 
         // 지정(발라트로식 토글)한 카드 소비 확정 — 버튼/스페이스바 등 모든 턴종료 경로 공통. 2026-06-08
         GameManager.Instance?.ConsumeSelectedCards();
@@ -184,6 +187,9 @@ public partial class BattleManager
 
         // 까마귀 등 소환체 수명 카운터 -1 + 만료 처리 (기획 §11 §3 보스 까마귀)
         ProcessSummonExpiration();
+        // 독 피해와 소환체 만료로 쓰러진 동료도 전투 종료 판정 전에 정리한다.
+        ProcessAllyDeaths();
+        GameManager.Instance?.ProcessPendingDiscard();
 
         // 전투 종료 여부 판정
         if (CheckBattleEndCondition())
@@ -270,15 +276,26 @@ public partial class BattleManager
             GrantStressRecovery();
 
             // 현장 관찰 — 지정 인카운터에 예약된 관찰을 1회 소비 (연타·재표시 중복 방지).
-            var observation = RunSessionManager.Instance?.ConsumePendingObservation();
+            var observation = RunSessionManager.Instance?.ConsumePendingObservation()?.ForEncounter(true);
 
             // 전투 사건 — 전투 한 번당 BattleResolved 정확히 1건 (P0-03, 16-B §3).
             // 관찰 문안은 표시 전에 사후 관찰 필드로 기록에 포함한다 (16-A §2).
             int battleFloor = NodeSystem.Current != null ? NodeSystem.Current.CurrentFloor : 0;
-            RunSessionManager.Instance?.RecordBattleResolved(
-                battleFloor, BuildEnemySummary(), victory: true,
-                soulstoneGained: soulGained, observationNotebookText: observation?.notebookText,
-                lostFellows: allies.Where(a => a != null && a.isDead));
+            var session = RunSessionManager.Instance;
+            if (observation != null && session != null && session.IsRunActive)
+            {
+                while (!session.TryRecordBattleWithObservation(battleFloor, BuildEnemySummary(), soulGained,
+                    observation, allies.Where(a => a != null && a.isDead), out _))
+                {
+                    bool retry = false;
+                    PostBattleObservationPanel.ShowSaveFailure(() => retry = true);
+                    yield return new WaitUntil(() => retry);
+                }
+            }
+            else
+                session?.RecordBattleResolved(battleFloor, BuildEnemySummary(), victory: true,
+                    soulstoneGained: soulGained, observationNotebookText: null,
+                    lostFellows: allies.Where(a => a != null && a.isDead));
 
             // 보스 클리어 판정 — 보스 tier 적 + RoomType.Boss 노드 둘 다 만족 시 엔딩.
             bool bossWasInBattle = enemies.Any(e => e != null && e.tier == EnemyTier.Boss);
@@ -293,10 +310,7 @@ public partial class BattleManager
 
                 // 클리어 탐사 보고서 (P0-05, 16-A §5) — 후면 딤 + 이번 런 요약.
                 // [확인] 시 FinalizeRun 정확히 1회 → 다음 탐사·타이틀 선택.
-                RunReportPanel.Show(RunResult.Victory,
-                    onConfirmed:       () => RunSessionManager.Instance?.FinalizeRun(RunResult.Victory),
-                    onNextExploration: StartNextRun,
-                    onTitle:           () => SceneTransition.Go("GameStartScene"));
+                RunReportPanel.ShowForCurrentRun(RunResult.Victory);
             }
             else
             {
@@ -310,10 +324,7 @@ public partial class BattleManager
                         NodeSystem.Current?.CompleteCurrentVisit();
                         AudioManager.Instance?.PlayBgmById(BgmId.NodeMap);
                     };
-                    if (observation != null)
-                        PostBattleObservationPanel.Show(observation.title, observation.screenText, observation.imageName, returnToMap);
-                    else
-                        returnToMap();
+                    returnToMap();
                 });
             }
         }
@@ -329,10 +340,7 @@ public partial class BattleManager
             RunSessionManager.Instance?.RecordRunResolved(victory: false, reachedFloor: wipeFloor);
             // 전멸 탐사 보고서 (P0-05, 16-A §2·§5) — 임시 게임오버 화면을 실제 보고서로 교체.
             // 후면 딤 + 이번 런 요약. [확인] 시 FinalizeRun 정확히 1회 → 다음 탐사·타이틀 선택.
-            RunReportPanel.Show(RunResult.Defeat,
-                onConfirmed:       () => RunSessionManager.Instance?.FinalizeRun(RunResult.Defeat),
-                onNextExploration: StartNextRun,
-                onTitle:           () => SceneTransition.Go("GameStartScene"));
+            RunReportPanel.ShowForCurrentRun(RunResult.Defeat);
         }
     }
 
@@ -369,25 +377,6 @@ public partial class BattleManager
         {
             var label = endingPanel.GetComponentInChildren<TMPro.TMP_Text>(true);
             if (label != null) label.text = message;
-        }
-    }
-
-    /// <summary>
-    /// 보스 클리어 뒤 다음 탐사 진입 (FinalizeRun 이후에만 호출).
-    /// 초기화는 RunSessionManager.StartNewRun 이 단일 창구로 수행하며 (16-B §4),
-    /// 성공했을 때만 GamePlayScene 을 로드한다. 실패 시 타이틀로 복귀.
-    /// </summary>
-    private void StartNextRun()
-    {
-        bool ok = RunSessionManager.Instance != null && RunSessionManager.Instance.StartNewRun();
-        if (ok)
-        {
-            SceneManager.LoadScene("GamePlayScene");      // 새 런 (노드맵 재생성)
-        }
-        else
-        {
-            Debug.LogError("[BattleManager] 새 런 초기화 실패 — 1층 입력을 열지 않고 타이틀로 복귀");
-            SceneTransition.Go("GameStartScene");
         }
     }
 

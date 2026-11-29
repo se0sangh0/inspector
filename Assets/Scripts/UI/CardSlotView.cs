@@ -87,9 +87,7 @@ public class CardSlotView : MonoBehaviour
         if (affinityTagBg != null) affinityTagBg.color   = _fellow.AffinityColor;
 
         // 스킬
-        var skills = _fellow.GetSkills();
-        SetSkill(skill1NameText, skill1CostText, skills.Count > 0 ? skills[0] : null);
-        SetSkill(skill2NameText, skill2CostText, skills.Count > 1 ? skills[1] : null);
+        RefreshSkills();
 
         // HP Slider 초기화
         if (hpSlider != null)
@@ -128,6 +126,7 @@ public class CardSlotView : MonoBehaviour
         _fellow.OnStressChanged += OnStressChanged;
         _fellow.OnDotChanged    += OnDotChanged; // 상태(중독) 표기 갱신
         _fellow.OnStatusChanged += OnStatusFlagsChanged; // 공포경직/과호흡/중증디버프 아이콘 갱신
+        _fellow.OnSkillsChanged += RefreshSkills;
 
         RefreshHp();
         RefreshStatusIcons();
@@ -141,8 +140,17 @@ public class CardSlotView : MonoBehaviour
         _fellow.OnStressChanged -= OnStressChanged;
         _fellow.OnDotChanged    -= OnDotChanged;
         _fellow.OnStatusChanged -= OnStatusFlagsChanged;
+        _fellow.OnSkillsChanged -= RefreshSkills;
         _fellow = null;
         for (int i = 0; i < _statusChips.Count; i++) if (_statusChips[i].go != null) _statusChips[i].go.SetActive(false);
+    }
+
+    private void RefreshSkills()
+    {
+        if (_fellow == null) return;
+        var skills = _fellow.GetSkills();
+        SetSkill(skill1NameText, skill1CostText, skills.Count > 0 ? skills[0] : null);
+        SetSkill(skill2NameText, skill2CostText, skills.Count > 1 ? skills[1] : null);
     }
 
     private void OnDisable() => Unbind();

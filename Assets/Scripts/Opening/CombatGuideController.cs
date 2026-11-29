@@ -25,6 +25,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class CombatGuideController : MonoBehaviour
@@ -70,6 +71,20 @@ public class CombatGuideController : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         Build();
+        SceneManager.activeSceneChanged += OnSceneChanged;
+    }
+
+    private void OnDestroy() => SceneManager.activeSceneChanged -= OnSceneChanged;
+
+    private void OnSceneChanged(Scene previous, Scene next) => Hide();
+
+    public void Hide()
+    {
+        if (_routine == null) return;
+        StopCoroutine(_routine);
+        _routine = null;
+        NarrationPlayer.Stop(this);
+        _root.SetActive(false);
     }
 
     private void _Show()
@@ -131,15 +146,13 @@ public class CombatGuideController : MonoBehaviour
         _root.transform.SetParent(canvasGo.transform, false);
         // 상단 중앙 — 손패(하단)를 가리지 않도록
         var rrt = (RectTransform)_root.transform;
-        rrt.anchorMin = new Vector2(0.5f, 1f); rrt.anchorMax = new Vector2(0.5f, 1f); rrt.pivot = new Vector2(0.5f, 1f);
-        rrt.anchoredPosition = new Vector2(0f, -40f);
-        rrt.sizeDelta = new Vector2(960f, 230f);
+        rrt.anchorMin = new Vector2(0.59f, 1f); rrt.anchorMax = new Vector2(0.59f, 1f); rrt.pivot = new Vector2(0.5f, 1f);
+        rrt.anchoredPosition = new Vector2(0f, -106f);
+        rrt.sizeDelta = new Vector2(960f, 196f);
 
         var box = _root.AddComponent<Image>();
-        box.color = new Color(0.06f, 0.07f, 0.10f, 0.92f);
+        FieldGuideArt.Frame(box);
         box.raycastTarget = false;
-        var ol = _root.AddComponent<Outline>();
-        ol.effectColor = new Color(0.55f, 0.60f, 0.70f, 1f); ol.effectDistance = new Vector2(2, 2); ol.useGraphicAlpha = false;
 
         var textGo = new GameObject("Text", typeof(RectTransform));
         textGo.transform.SetParent(_root.transform, false);
@@ -149,8 +162,8 @@ public class CombatGuideController : MonoBehaviour
         var text = textGo.AddComponent<TextMeshProUGUI>();
         if (font != null) text.font = font;
         text.text = GuideText;
-        text.fontSize = 24;
-        text.color = new Color(0.90f, 0.92f, 0.96f, 1f);
+        text.fontSize = 27;
+        text.color = BattleHudTheme.Text;
         text.alignment = TextAlignmentOptions.Left;
         text.enableWordWrapping = true;
         text.raycastTarget = false;

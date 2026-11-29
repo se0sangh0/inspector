@@ -19,6 +19,32 @@ public sealed class LocalizedMessage
         return args.Length == 0 ? Loc.Tr(Key) : Loc.Tr(Key, args);
     }
 
+    public LocalizedMessageSnapshot CaptureSource()
+    {
+        var snapshot = new LocalizedMessageSnapshot();
+        CaptureNode(this, snapshot.nodes);
+        return snapshot;
+    }
+
+    private static int CaptureNode(LocalizedMessage message, System.Collections.Generic.List<LocalizedMessageSourceNode> nodes)
+    {
+        int index = nodes.Count;
+        var node = new LocalizedMessageSourceNode { key = message.Key };
+        nodes.Add(node);
+        foreach (var argument in message._arguments)
+        {
+            var value = new LocalizedArgumentSnapshot();
+            if (argument is LocalizedMessage nested) value.messageNode = CaptureNode(nested, nodes);
+            else
+            {
+                value.type = argument?.GetType().FullName;
+                value.value = argument == null ? null : Convert.ToString(argument, System.Globalization.CultureInfo.InvariantCulture);
+            }
+            node.arguments.Add(value);
+        }
+        return index;
+    }
+
     public static LocalizedMessage FromInterpolated(FormattableString message)
     {
         var args = message.GetArguments();
@@ -36,4 +62,25 @@ public sealed class LocalizedMessage
 
     public override string ToString() => Render();
     public static implicit operator LocalizedMessage(string key) => new LocalizedMessage(key);
+}
+
+[Serializable]
+public sealed class LocalizedMessageSnapshot
+{
+    // 인자가 여러 겹인 문장도 Unity 직렬화 깊이 제한에 걸리지 않도록 평평하게 보관한다.
+    public System.Collections.Generic.List<LocalizedMessageSourceNode> nodes = new();
+}
+
+[Serializable]
+public sealed class LocalizedMessageSourceNode
+{
+    public string key;
+    public System.Collections.Generic.List<LocalizedArgumentSnapshot> arguments = new();
+}
+
+[Serializable]
+public sealed class LocalizedArgumentSnapshot
+{
+    public string type, value;
+    public int messageNode = -1;
 }

@@ -45,7 +45,7 @@ public enum RunResult
 /// 런 시작·진행·마감과 상태 소유권 단일 창구.
 /// 씬 배치 없이 첫 접근 시 자동 생성된다 (DontDestroyOnLoad).
 /// </summary>
-public class RunSessionManager : MonoBehaviour
+public partial class RunSessionManager : MonoBehaviour
 {
     // ----------------------------------------------------------
     // [영속 키] — 런/영속 경계 키의 단일 소유 지점
@@ -228,6 +228,7 @@ public class RunSessionManager : MonoBehaviour
 
             // ④ RunSession 경로·수첩 기록 초기화 (경로 기록은 P0-02 에서 이 자리에 추가)
             Records = new RunRecord();
+            StartClueRun();
             PendingObservationId = null;
             _battleRecordedFloors.Clear();
             _runResolvedRecorded = false;
@@ -313,6 +314,7 @@ public class RunSessionManager : MonoBehaviour
         _runResolvedRecorded = false;
 
         Debug.Log($"[RunSession] 런 #{finishedRunNumber} 마감 ({result}) — 완료 런 수 {CompletedRunCount}");
+        RaiseClueProgressChanged();
         return true;
     }
 
@@ -360,6 +362,12 @@ public class RunSessionManager : MonoBehaviour
             return false;
         }
 
+        var entry = CreateBattleRecord(floor, enemySummary, victory, soulstoneGained, observationNotebookText, lostFellows);
+        return Records.Add(entry, dedupKey: $"battle_F{floor}");
+    }
+
+    private RunRecordEntry CreateBattleRecord(int floor, LocalizedMessage enemySummary, bool victory, int soulstoneGained, string observationNotebookText, System.Collections.Generic.IEnumerable<FellowData> lostFellows)
+    {
         // 전투 결과 표기 (12 §1-3·§1-4 / 16-A §5) —
         //   승리: "{조우 대상} 사살" 처럼 조우와 처리 결과를 한 줄로 통합(별도 "전투 승리" 라벨 폐지).
         //   전멸: 마지막 전투 사건에 "탐사대 소실"을 기록한다.
@@ -383,7 +391,7 @@ public class RunSessionManager : MonoBehaviour
             foreach (var fellow in lostFellows)
                 if (fellow != null) entry.lines.Add(Loc.Message("소실: {0}", GetNotebookFellowName(fellow)));
 
-        return Records.Add(entry, dedupKey: $"battle_F{floor}");
+        return entry;
     }
 
     /// <summary>

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "reaper_swing_8f_v2.json",
+    "exitCode": 0,
+    "output": "PASS  metadata parses as JSON\nPASS  metadata carries all required keys (7)\nPASS  sheet opens (reaper_swing_8f_v2.png)\nPASS  sheet size matches JSON (1536x1024)\nPASS  RGBA with a real alpha channel (min 0, max 254)\nPASS  cell geometry consistent (4x2 cells of 384x512)\nPASS  frameCount matches the frames list (8)\nPASS  durations are positive and sum to 1600 ms\nPASS  sheetSha256 matches the sheet on disk\nSKIP  source frame folder not available — sheet/frame comparison skipped\n\n9 passed, 0 failed, 1 skipped\n"
+  },
+  {
+    "file": "reaper_summon_8f_v1.json",
+    "exitCode": 0,
+    "output": "PASS  metadata parses as JSON\nPASS  metadata carries all required keys (7)\nPASS  sheet opens (reaper_summon_8f_v1.png)\nPASS  sheet size matches JSON (1536x1024)\nPASS  RGBA with a real alpha channel (min 0, max 254)\nPASS  cell geometry consistent (4x2 cells of 384x512)\nPASS  frameCount matches the frames list (8)\nPASS  durations are positive and sum to 1600 ms\nPASS  sheetSha256 matches the sheet on disk\nSKIP  source frame folder not available — sheet/frame comparison skipped\n\n9 passed, 0 failed, 1 skipped\n"
+  },
+  {
+    "file": "reaper_harvest_8f_v2.json",
+    "exitCode": 0,
+    "output": "PASS  metadata parses as JSON\nPASS  metadata carries all required keys (7)\nPASS  sheet opens (reaper_harvest_8f_v2.png)\nPASS  sheet size matches JSON (1536x1024)\nPASS  RGBA with a real alpha channel (min 0, max 254)\nPASS  cell geometry consistent (4x2 cells of 384x512)\nPASS  frameCount matches the frames list (8)\nPASS  durations are positive and sum to 1600 ms\nPASS  sheetSha256 matches the sheet on disk\nSKIP  source frame folder not available — sheet/frame comparison skipped\n\n9 passed, 0 failed, 1 skipped\n"
+  },
+  {
+    "file": "reaper_teleport_8f_v1.json",
+    "exitCode": 0,
+    "output": "PASS  metadata parses as JSON\nPASS  metadata carries all required keys (7)\nPASS  sheet opens (reaper_teleport_8f_v1.png)\nPASS  sheet size matches JSON (1536x1024)\nPASS  RGBA with a real alpha channel (min 0, max 254)\nPASS  cell geometry consistent (4x2 cells of 384x512)\nPASS  frameCount matches the frames list (8)\nPASS  durations are positive and sum to 1600 ms\nPASS  sheetSha256 matches the sheet on disk\nSKIP  source frame folder not available — sheet/frame comparison skipped\n\n9 passed, 0 failed, 1 skipped\n"
+  }
+]

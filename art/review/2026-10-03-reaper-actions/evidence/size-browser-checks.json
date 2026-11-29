@@ -1,0 +1,26 @@
+[
+  {
+    "error": "",
+    "meta": "프레임 5 / 8\n지속 200ms\n칸 384×512\n반복 아니오",
+    "motion": "휘두르기",
+    "overflow": false
+  },
+  {
+    "error": "",
+    "meta": "프레임 5 / 8\n지속 200ms\n칸 384×512\n반복 아니오",
+    "motion": "까마귀 부름",
+    "overflow": false
+  },
+  {
+    "error": "",
+    "meta": "프레임 5 / 8\n지속 200ms\n칸 384×512\n반복 아니오",
+    "motion": "수확",
+    "overflow": false
+  },
+  {
+    "error": "",
+    "meta": "프레임 5 / 8\n지속 200ms\n칸 384×512\n반복 아니오",
+    "motion": "순간이동 준비",
+    "overflow": false
+  }
+]

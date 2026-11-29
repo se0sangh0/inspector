@@ -26,6 +26,7 @@
 //   - spacingX    : 카드 간격
 // ============================================================
 
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -73,6 +74,9 @@ public class DefaultSetting : MonoBehaviour
 
     [Tooltip("Y 축 오프셋 — 이름/HP 텍스트와 캐릭터 겹침 방지용 (음수면 카드 아래로)")]
     public float spawnOffsetY = 0f;
+
+    [Tooltip("보스 진형을 왼쪽으로 옮길 거리 (보스가 살아 있을 때만 적용)")]
+    [SerializeField] private float bossFormationInsetX = 0.75f;
 
     [Tooltip("적 스프라이트 밝기 배수(>1 이면 밝아짐). 어두운 적(고블린 등)이 배경에 묻히는 문제 보정. 1=원본. (2026-06-08)")]
     [Range(1f, 2.5f)]
@@ -296,6 +300,13 @@ public class DefaultSetting : MonoBehaviour
             }
             else Debug.LogWarning($"[DefaultSetting] AnimatorController 로드 실패: {animatorPath}");
         }
+        StartCoroutine(RefreshActorUiAfterSpawn(newObj));
+    }
+
+    private IEnumerator RefreshActorUiAfterSpawn(GameObject actor)
+    {
+        yield return null;
+        if (actor != null) actor.GetComponent<BattleCardView>()?.RefreshActorUiLayout();
     }
 
     // ============================================================
@@ -379,14 +390,17 @@ public class DefaultSetting : MonoBehaviour
         //   사망 자리는 뒤에서 앞으로 압축 → 빈 자리는 항상 뒷쪽(3 → 2 → 1).
         //   EnemySkillExecutor FrontFirst(alive[0]) / BackLast(alive.Last) 일관성 유지.
         int newStart = total - alive.Count;
+        float formationOffsetX = factionType == FactionType.Enemy && alive.Any(item => item.card.Enemy != null && item.card.Enemy.tier == EnemyTier.Boss)
+            ? -bossFormationInsetX
+            : 0f;
         for (int k = 0; k < alive.Count; k++)
-            PlaceCardAt(alive[k].card, newStart + k, dir, instant, instant ? 0f : RelayoutStagger * k);
+            PlaceCardAt(alive[k].card, newStart + k, dir, instant, instant ? 0f : RelayoutStagger * k, formationOffsetX);
     }
 
-    private void PlaceCardAt(BattleCardView card, int newIndex, int dir, bool instant, float delay = 0f)
+    private void PlaceCardAt(BattleCardView card, int newIndex, int dir, bool instant, float delay = 0f, float formationOffsetX = 0f)
     {
         float currentX  = startX + dir * (spacingX * newIndex);
-        Vector3 targetPos = transform.position + new Vector3(currentX, spawnOffsetY, 0f);
+        Vector3 targetPos = transform.position + new Vector3(currentX + formationOffsetX, spawnOffsetY, 0f);
         var go = card.gameObject;
         go.transform.DOKill();
         if (instant) go.transform.position = targetPos;

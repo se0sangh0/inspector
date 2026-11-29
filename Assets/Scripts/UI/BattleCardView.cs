@@ -40,6 +40,11 @@ public class BattleCardView : MonoBehaviour
     private BattleCardSprites  _sprites; // 같은 GameObject 의 모션 컴포넌트 (있으면 사용)
     private TMP_Text           _countdownText; // 까마귀(소환체) 자폭까지 남은 턴 표시 — hpScoreText 복제로 동적 생성
 
+    // 월드 캔버스 UI 간격 튜닝값(월드 단위). 초기 배치 때 한 번만 적용한다.
+    private const float ActorUiGapWorld = 0.08f;
+    private const float HpScoreGapWorld = 0.08f;
+    private static readonly Color IvoryTextColor = new Color32(255, 248, 220, 255);
+
     /// <summary>바인딩된 동료 데이터 (적 카드면 null).</summary>
     public FellowData Fellow => _fellow;
     /// <summary>바인딩된 적 데이터 (아군 카드면 null).</summary>
@@ -330,7 +335,12 @@ public class BattleCardView : MonoBehaviour
     //   재사용 — 한번 만든 _countdownText 는 SetActive 만 토글.
     private void EnsureCountdownText()
     {
-        if (_countdownText != null) { _countdownText.gameObject.SetActive(true); return; }
+        if (_countdownText != null)
+        {
+            _countdownText.gameObject.SetActive(true);
+            PositionCountdownText();
+            return;
+        }
         if (hpScoreText == null) return;
 
         var go = Instantiate(hpScoreText.gameObject, hpScoreText.transform.parent);
@@ -338,20 +348,12 @@ public class BattleCardView : MonoBehaviour
         _countdownText = go.GetComponent<TMP_Text>();
         if (_countdownText == null) { Destroy(go); return; }
 
-        // HP 텍스트 바로 아래로 배치. 주의: HP rect 는 스트레치 앵커라 rect.height 가 카드 전체 높이
-        // (~2800 캔버스 단위) — rect 기준 오프셋을 쓰면 화면 밖 수천 px 아래로 날아간다 (실측 y=-3102).
-        // 실제 렌더된 글리프 경계(textBounds, 로컬)를 기준으로 그 바로 아래에 고정 앵커로 둔다.
         var srcRt = hpScoreText.rectTransform;
         var dstRt = _countdownText.rectTransform;
-        hpScoreText.ForceMeshUpdate();
-        var glyphs = hpScoreText.textBounds; // hpScoreText 로컬 좌표계
-        Vector3 below = srcRt.TransformPoint(new Vector3(glyphs.center.x, glyphs.min.y - hpScoreText.fontSize * 0.4f, 0f));
-
         dstRt.anchorMin     = dstRt.anchorMax = new Vector2(0.5f, 0.5f); // 비스트레치 — sizeDelta 가 곧 rect
         dstRt.pivot         = new Vector2(0.5f, 1f);                     // 상단 기준 → 글리프 아래로 자라남
         dstRt.localScale    = srcRt.localScale;
         dstRt.localRotation = srcRt.localRotation;
-        dstRt.position      = below;
         // HP rect 는 "2/2" 에 맞게 좁음 — 그대로 물려받으면 "자폭까지 3턴" 이 truncate 되어 아예 안 보임!
         dstRt.sizeDelta = new Vector2(hpScoreText.fontSize * 14f, hpScoreText.fontSize * 2.2f);
 
@@ -362,6 +364,17 @@ public class BattleCardView : MonoBehaviour
         _countdownText.textWrappingMode = TextWrappingModes.NoWrap;
         _countdownText.overflowMode     = TextOverflowModes.Overflow;
         _countdownText.alignment        = TextAlignmentOptions.Center;
+        PositionCountdownText();
+    }
+
+    private void PositionCountdownText()
+    {
+        if (_countdownText == null || hpScoreText == null) return;
+        hpScoreText.ForceMeshUpdate();
+        var glyphs = hpScoreText.textBounds;
+        var srcRt = hpScoreText.rectTransform;
+        Vector3 below = srcRt.TransformPoint(new Vector3(glyphs.center.x, glyphs.min.y - hpScoreText.fontSize * 0.4f, 0f));
+        _countdownText.rectTransform.position = below;
     }
 
     private void UpdateCountdownText(int lifeTurns)
@@ -416,6 +429,64 @@ public class BattleCardView : MonoBehaviour
             _fillImage = hpSlider.fillRect.GetComponent<Image>();
     }
 
+    /// <summary>
+    /// 실제 Actor SpriteRenderer bounds와 기존 WorldSpace Canvas 좌표를 기준으로 이름/HP를 배치한다.
+    /// 스프라이트·스케일·페이싱 적용 후 한 번 호출해 공격 모션 중 UI를 고정한다.
+    /// </summary>
+    public void RefreshActorUiLayout()
+    {
+        var actorRenderer = GetComponent<SpriteRenderer>();
+        var canvas = hpScoreText != null ? hpScoreText.canvas : GetComponentInChildren<Canvas>(true);
+        if (actorRenderer == null || canvas == null) return;
+
+        // HP 수치는 HP 바 아래로 분리해 바 내부와 겹치지 않게 한다.
+        if (hpScoreText != null && hpSlider != null)
+        {
+            var sliderRt = hpSlider.GetComponent<RectTransform>();
+            sliderRt.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 8f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y)));
+            var fillArea = hpSlider.fillRect.parent as RectTransform;
+            if (fillArea != null)
+            {
+                fillArea.anchorMin = new Vector2(fillArea.anchorMin.x, 0);
+                fillArea.anchorMax = new Vector2(fillArea.anchorMax.x, 1);
+                fillArea.offsetMin = new Vector2(fillArea.offsetMin.x, 0);
+                fillArea.offsetMax = new Vector2(fillArea.offsetMax.x, 0);
+            }
+            var scoreRt = hpScoreText.rectTransform;
+            Vector3 barBottom = sliderRt.TransformPoint(new Vector3(sliderRt.rect.center.x, sliderRt.rect.yMin, 0f));
+            hpScoreText.color = IvoryTextColor;
+            hpScoreText.enableAutoSizing = false;
+            hpScoreText.fontSize = 24f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y));
+            hpScoreText.alignment = TextAlignmentOptions.Top;
+            hpScoreText.ForceMeshUpdate();
+            var glyphs = hpScoreText.textBounds;
+            Vector3 glyphTop = scoreRt.TransformPoint(new Vector3(glyphs.center.x, glyphs.max.y, 0f));
+            scoreRt.position += Vector3.up * (barBottom.y - HpScoreGapWorld - glyphTop.y);
+        }
+
+        // 부모가 바인딩 후 다시 호출해도 기존 카운트다운을 새 HP 글리프 위치에 맞춘다.
+        if (_countdownText != null) _countdownText.fontSize = hpScoreText.fontSize * 0.75f;
+        PositionCountdownText();
+
+        // 이름 표시 정책은 기존과 동일하게 두고, 보스만 기존 nameText를 활성화한다.
+        if (_enemy == null || _enemy.tier != EnemyTier.Boss || nameText == null) return;
+        nameText.gameObject.SetActive(true);
+        var nameRt = nameText.rectTransform;
+        nameText.color = IvoryTextColor;
+        nameText.enableAutoSizing = false;
+        nameText.fontSize = 27f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y));
+        nameText.ForceMeshUpdate();
+        var nameGlyphs = nameText.textBounds;
+        Vector3 actorTopCenter = new Vector3(actorRenderer.bounds.center.x, actorRenderer.bounds.max.y, actorRenderer.bounds.center.z);
+        Vector3 nameGlyphCenter = nameRt.TransformPoint(nameGlyphs.center);
+        Vector3 nameGlyphBottom = nameRt.TransformPoint(new Vector3(nameGlyphs.center.x, nameGlyphs.min.y, 0f));
+        nameRt.position += new Vector3(
+            actorTopCenter.x - nameGlyphCenter.x,
+            actorTopCenter.y + ActorUiGapWorld - nameGlyphBottom.y,
+            0f);
+
+    }
+
     private void UpdateHpColor(int hp, int maxHp)
     {
         // 안전망 — 첫 호출 시 Slider.fillRect 가 미할당이었거나 캐싱 실패한 경우 재시도.
@@ -426,7 +497,17 @@ public class BattleCardView : MonoBehaviour
             return;
         }
         // 체력 비례 색 변경 제거 — 빨강 통일 (2026-06-13 QA)
-        _fillImage.color = new Color(0.85f, 0.25f, 0.25f);
+        hpSlider.transition = Selectable.Transition.None;
+        _fillImage.CrossFadeColor(Color.white, 0f, true, true);
+        _fillImage.sprite = null;
+        _fillImage.type = Image.Type.Simple;
+        _fillImage.color = new Color(0.70f, 0.42f, 0.36f);
+        var background = hpSlider.transform.Find("Background")?.GetComponent<Image>();
+        if (background != null)
+        {
+            background.sprite = null;
+            background.color = new Color(0.16f, 0.13f, 0.12f);
+        }
     }
 
     // 카드 본체 시작 오프셋 (월드/캔버스 단위). 상태 영역(이름·HP) 보다 아래에서 출발.

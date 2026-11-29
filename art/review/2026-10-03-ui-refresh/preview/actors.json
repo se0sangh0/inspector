@@ -1,0 +1,128 @@
+[
+  {
+    "src": "../../../../Assets/Resources/RemakeV1/Characters/Caster/Idle.png",
+    "role": "원소술사",
+    "x": 590,
+    "scale": 1,
+    "flip": false,
+    "ppu": 210.18462,
+    "rect": [
+      61.0,
+      9.0,
+      287.0,
+      414.0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "src": "../../../../Assets/Resources/RemakeV1/Characters/Offender/Idle.png",
+    "role": "척살자",
+    "x": 770,
+    "scale": 1,
+    "flip": false,
+    "ppu": 185.27295,
+    "rect": [
+      26.0,
+      10.0,
+      331.0,
+      367.0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "src": "../../../../Assets/Resources/RemakeV1/Characters/Defender/Idle.png",
+    "role": "봉쇄병",
+    "x": 950,
+    "scale": 1,
+    "flip": false,
+    "ppu": 158.02682,
+    "rect": [
+      53.0,
+      10.0,
+      278.0,
+      313.0
+    ],
+    "pivot": [
+      0.5,
+      0.49999994
+    ]
+  },
+  {
+    "src": "../../../../Assets/Resources/RemakeV1/Characters/Priest/Idle.png",
+    "role": "치유사",
+    "x": 1130,
+    "scale": 1,
+    "flip": false,
+    "ppu": 179.30882,
+    "rect": [
+      80.0,
+      10.0,
+      223.0,
+      356.0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "src": "../../../../Assets/Resources/RemakeV1/Enemies/Reaper/Idle.png",
+    "role": "거두는 자",
+    "x": 1716,
+    "scale": 1.5,
+    "flip": false,
+    "ppu": 180.0,
+    "rect": [
+      0.0,
+      512.0,
+      384.0,
+      512.0
+    ],
+    "pivot": [
+      0.6380208,
+      0.51171875
+    ]
+  },
+  {
+    "src": "../../../../Assets/Resources/Animators/Enemies/Crow/Crow_Idle.png",
+    "role": "까마귀",
+    "x": 1380,
+    "scale": 0.6,
+    "flip": false,
+    "ppu": 100.0,
+    "rect": [
+      29.0,
+      30.0,
+      203.0,
+      175.0
+    ],
+    "pivot": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "src": "../../../../Assets/Resources/Animators/Enemies/Crow/Crow_Idle.png",
+    "role": "까마귀",
+    "x": 1530,
+    "scale": 0.6,
+    "flip": false,
+    "ppu": 100.0,
+    "rect": [
+      29.0,
+      30.0,
+      203.0,
+      175.0
+    ],
+    "pivot": [
+      0.0,
+      0.0
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-03",
+  "operation": "Byte-preserving copy of reviewed sources; no bitmap edits",
+  "sources": [
+    {
+      "id": "idle",
+      "source": "art/review/2026-09-13-reaper-animation/production-drafts/reaper/rgba_v4_scythe/reaper_idle_float_8f_v4.png",
+      "file": "Idle.png",
+      "sha256": "4fe2fd1db46a79fc4c6d7d873a8930983026e96b95c6995808d1acc0ff0cb09f"
+    },
+    {
+      "id": "swing",
+      "source": "art/review/2026-10-03-reaper-actions/drafts/reaper_swing_8f_v2.png",
+      "file": "Swing.png",
+      "sha256": "59aff696f7313609a46256b8e3f4ed2b54a91961134dc91c33dcd9d4dd51e647"
+    },
+    {
+      "id": "summon",
+      "source": "art/review/2026-10-03-reaper-actions/drafts/reaper_summon_8f_v1.png",
+      "file": "Summon.png",
+      "sha256": "165ec5e8677ff17551f2d323b47fdec16371e607461205ba9cb3f3b2614019a9"
+    },
+    {
+      "id": "harvest",
+      "source": "art/review/2026-10-03-reaper-actions/drafts/reaper_harvest_8f_v2.png",
+      "file": "Harvest.png",
+      "sha256": "eb08a217b7d1d6902d526bad150e8790d489a88900e227c37f2d1ac28f9a928b"
+    },
+    {
+      "id": "teleport",
+      "source": "art/review/2026-10-03-reaper-actions/drafts/reaper_teleport_8f_v1.png",
+      "file": "Teleport.png",
+      "sha256": "89190dde5833934c5b7535804b1ed8430f8cc65581c8c936872401bd7dc88b60"
+    }
+  ],
+  "portrait": {
+    "file": "frames/01.png",
+    "sha256": "324637e9badc1da03a93b9b6939bdd445aa2c5f19c35ed74f4cc11aa2b08bbeb"
+  }
+}

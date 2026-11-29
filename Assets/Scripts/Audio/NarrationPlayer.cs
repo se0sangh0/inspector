@@ -184,7 +184,8 @@ public static class NarrationCatalog
     {
         Load();
         if (id == null || !_byId.TryGetValue(id, out var entry)) return null;
-        string path = language == Language.Korean ? entry.koResource : entry.enResource;
+        string path = language == Language.Korean ? entry.koResource
+            : language == Language.English ? entry.enResource : null;
         return string.IsNullOrEmpty(path) ? null : Resources.Load<AudioClip>(path);
     }
 }

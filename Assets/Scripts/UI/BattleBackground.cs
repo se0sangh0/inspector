@@ -11,10 +11,7 @@
 // [부착/동작]
 //   전투 화면 컨테이너(GamePlayScene_RightMainArea)에 부착한다.
 //   전투 화면이 활성화될 때(OnEnable) NodeSystem.Current.CurrentRoomType 을 읽어
-//   보스면 보스 배경, 그 외(일반·엘리트)면 일반 배경을 월드 배경에 깐다.
-//   (엘리트 전용 배경이 아직 없어 일반 배경을 사용)
-//
-// 일반·엘리트는 RemakeV1/Backgrounds 협곡, 보스는 기존 BackGround/Battle_Boss.
+//   성소에서는 보스 배경을, 일반·엘리트 전투에서는 현재 층의 지형을 사용한다.
 // ============================================================
 
 using UnityEngine;
@@ -22,7 +19,7 @@ using UnityEngine;
 public class BattleBackground : MonoBehaviour
 {
     [SerializeField] private string normalSpritePath = "RemakeV1/Backgrounds/Battle_Canyon_Floor4_v1";
-    [SerializeField] private string bossSpritePath   = "BackGround/Battle_Boss";
+    [SerializeField] private string bossSpritePath   = "RemakeV1/FieldGuide/Sanctum";
 
     [Tooltip("월드 배경 SpriteRenderer (씬 루트 Background). 비우면 'Background' 이름으로 자동 검색.")]
     [SerializeField] private SpriteRenderer worldBackground;
@@ -30,9 +27,9 @@ public class BattleBackground : MonoBehaviour
     [Tooltip("배경 sortingOrder — 캐릭터(0)보다 뒤가 되도록 음수.")]
     [SerializeField] private int worldSortingOrder = -100;
 
-    [Tooltip("보스 배경 명도(0~1). 기존 보스 배경의 밝기를 유지한다.")]
+    [Tooltip("보스 배경 명도(0~1).")]
     [Range(0f, 1f)]
-    [SerializeField] private float backgroundBrightness = 0.3f;
+    [SerializeField] private float backgroundBrightness = 0.9f;
 
     [Tooltip("일반·엘리트 배경 명도(0~1). 1=원본.")]
     [Range(0f, 1f)]
@@ -50,7 +47,17 @@ public class BattleBackground : MonoBehaviour
         Apply(room);
     }
 
-    /// <summary>RoomType 별 전투 배경 적용. 보스=보스 배경, 그 외(일반·엘리트)=일반 배경.</summary>
+    private Sprite Landscape()
+    {
+        var node = NodeSystem.Current;
+        if (node == null || TutorialManager.Instance != null && TutorialManager.Instance.IsTutorial) return Normal;
+        int floor = node.CurrentFloor;
+        if (floor >= 2 && floor <= 3) return Resources.Load<Sprite>("RemakeV1/FieldGuide/Forest") ?? Normal;
+        if (floor >= 7 && floor <= 8) return Resources.Load<Sprite>("RemakeV1/FieldGuide/Farmland") ?? Normal;
+        return Normal;
+    }
+
+    /// <summary>현재 전투의 지형을 월드 스프라이트에 적용한다.</summary>
     public void Apply(RoomType room)
     {
         var sr = ResolveWorldBg();
@@ -60,7 +67,7 @@ public class BattleBackground : MonoBehaviour
             return;
         }
 
-        Sprite s = (room == RoomType.Boss) ? Boss : Normal;
+        Sprite s = (room == RoomType.Boss) ? Boss : Landscape();
         if (s == null)
         {
             Debug.LogWarning($"[BattleBackground] 배경 스프라이트 로드 실패 (room={room}) — 경로: {normalSpritePath}/{bossSpritePath}");

@@ -1,0 +1,34 @@
+{
+  "asset": "OBS_SHRINE_WHEEL_TRACKS_v2.png",
+  "sourceAsset": "OBS_SHRINE_WHEEL_TRACKS_v1.png",
+  "sourceSha256": "cc3b8b9a87f5c6d5a560f5699c024002a16f40c8bd6382bbb3659b1b2a957c54",
+  "outputSha256": "450732766f775448818772fac24f4497ef9227da260de2f57c1ca233ca67d147",
+  "dimensions": {
+    "width": 1024,
+    "height": 1536,
+    "color": "RGB"
+  },
+  "sourceText": "천막 사이로 같은 방향의 바퀴 자국과 운반 흔적이 겹쳐 있다. 짐 꾸러미가 길 안쪽으로 흩어져 있다.",
+  "edit": "v1의 바퀴 자국, 흙, 짐 꾸러미, 색, 카메라, 1024x1536 픽셀 질감과 중앙 80% safe clue 구성을 유지하고, upper background 좌우에 작고 낡은 무채색 천막 2개를 추가해 길이 그 사이를 지나게 했다.",
+  "preserved": [
+    "existing wheel tracks",
+    "mud and puddles",
+    "existing bundles, crates, logs, rocks, fence, lighting, palette, framing, pixel texture",
+    "central 80% safe clue composition"
+  ],
+  "added": [
+    "two small desaturated old canvas tents in the upper background"
+  ],
+  "excluded": [
+    "people",
+    "creatures",
+    "text",
+    "shrine",
+    "altar",
+    "other evidence"
+  ],
+  "tool": "built-in image_gen edit",
+  "inputReference": "OBS_SHRINE_WHEEL_TRACKS_v1.png",
+  "v1Preserved": true,
+  "review": "v2 viewed after generation; target is a non-destructive sibling asset for ROOT review."
+}

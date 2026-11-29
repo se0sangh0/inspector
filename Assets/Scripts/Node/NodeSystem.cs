@@ -944,7 +944,7 @@ public partial class NodeSystem : MonoBehaviour
     /// </summary>
     public void OnNodeClicked(int row, int col)
     {
-        if (row != currentRowIndex || _visitInProgress || _automaticTravelInProgress) return;
+        if (row != currentRowIndex || _visitInProgress || _automaticTravelInProgress || GameplayInputGate.IsBlocked) return;
         if (InvestigatorNotebookController.IsOpen) return;
         if (nodeRows == null || row < 0 || row >= nodeRows.Count || col < 0 || col >= nodeRows[row].buttons.Count) return;
 
@@ -956,13 +956,19 @@ public partial class NodeSystem : MonoBehaviour
             return;
         }
 
+        RoomType type = GetRoomTypeAt(row, col);
+        if (RequiresPartyForEntry(type, row, col) && !HasCombatParty)
+        {
+            ShowLocationToast(EmptyPartyNotice);
+            return;
+        }
+
         // 1) 선택된 버튼 기록
         nodeRows[row].selectedButtonIndex = col;
         CurrentNodeNumber = col + 1; // 왼1 / 중2 / 오3 — 조사관 수첩 '제 N구역'
         AudioManager.Instance?.PlaySfxByIdClipped(SfxId.NodeMove, 1.2f); // 노드 클릭음 — 원본 9초라 1.2초만 재생 후 끊음
 
-        // 2) 클릭된 노드의 RoomType 조회
-        RoomType type = GetRoomTypeAt(row, col);
+        // 이번 방문에서 선택한 방 유형을 유지한다.
         CurrentRoomType = type;
         Debug.Log($"[NodeSystem] 노드 클릭 — 층 {row + 1} (col={col}) | RoomType={type}");
 
@@ -980,16 +986,31 @@ public partial class NodeSystem : MonoBehaviour
         }
     }
 
+    internal const string EmptyPartyNotice = "파티 편집에서 동료를 한 명 이상 배치하세요.";
+    internal static bool HasCombatParty => PartyManager.Instance != null && PartyManager.Instance.CompanionCount > 0;
+
+    private bool RequiresPartyForEntry(RoomType type, int row, int col)
+    {
+        if (type == RoomType.Combat || type == RoomType.Elite || type == RoomType.Boss) return true;
+        // 이벤트 노드가 엘리트 전투로 공개되는 경우도 노드 소비 전에 막는다.
+        return type == RoomType.Event && UsesRouteCards && PreparedEventOutcome(row, col) == 2;
+    }
+
     /// <summary>
     /// 모달 패널(PanelBase + CanvasGroup)이 하나라도 열려 있으면 true (기획자 피드백 #10).
     /// PanelBase 는 닫힘 상태에서 alpha=0 으로만 숨으므로 alpha 로 열림 여부를 판정한다.
     /// </summary>
-    private bool IsAnyBlockingPanelOpen()
+    private PanelBase _lastBlockingPanel;
+
+    internal bool IsAnyBlockingPanelOpen()
     {
-        foreach (var p in FindObjectsByType<PanelBase>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        if (_lastBlockingPanel != null && _lastBlockingPanel.CoversGameplay) return true;
+        _lastBlockingPanel = null;
+        foreach (var panel in FindObjectsByType<PanelBase>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
         {
-            var cg = p.GetComponent<CanvasGroup>();
-            if (cg != null && cg.alpha > 0.5f) return true;
+            if (!panel.CoversGameplay) continue;
+            _lastBlockingPanel = panel;
+            return true;
         }
         return false;
     }
@@ -997,7 +1018,20 @@ public partial class NodeSystem : MonoBehaviour
     /// <summary>장소의 결과와 열람을 마친 뒤 다음 이동을 연다.</summary>
     public void CompleteCurrentVisit()
     {
-        if (!_visitInProgress) return;
+        if (!_visitInProgress || _clueVisitCompleting) return;
+        var observation = CurrentRouteObservation;
+        if (observation != null && RunSessionManager.Instance != null && RunSessionManager.Instance.IsRunActive)
+        {
+            _clueVisitCompleting = true;
+            StartCoroutine(CompleteVisitWithClue(observation));
+            return;
+        }
+        FinishCurrentVisit();
+    }
+
+    private void FinishCurrentVisit()
+    {
+        _clueVisitCompleting = false;
         _visitInProgress = false;
         PrepareNextChoiceTypes();
         UpdateNodeStates();
@@ -1033,6 +1067,11 @@ public partial class NodeSystem : MonoBehaviour
     {
         if (_automaticTravelInProgress || row != currentRowIndex) yield break;
         _automaticTravelInProgress = true;
+        if (row == MapGenerator.BossFloor - 1 && !HasCombatParty)
+        {
+            ShowLocationToast(EmptyPartyNotice);
+            yield return new WaitUntil(() => HasCombatParty);
+        }
         // 나가기 콜백은 패널의 닫힘보다 먼저 올 수 있으므로 페이드 종료를 기다린다.
         while (IsAnyBlockingPanelOpen()) yield return null;
         while (!SceneTransition.WithinScene(() =>
@@ -1074,17 +1113,14 @@ public partial class NodeSystem : MonoBehaviour
             case RoomType.Combat:
             case RoomType.Elite:
             case RoomType.Boss:
-                // P0-03 현장 관찰 예약 — 지정 인카운터(일반 전투 노드)에만 관찰을 붙인다.
-                // 같은 전투 프로필의 다른 전투에 자동 부여 금지 (16-B §3) — 노드(행) 단위 바인딩.
-                // OnNodeClicked 에서 currentRowIndex++ 가 선행되므로 클릭된 행 = currentRowIndex - 1.
-                // 엘리트·보스·튜토리얼은 관찰 없음 (null 예약 = 이전 예약도 정리).
+                // 2·5·8층의 실제 경로 ID로 단서를 예약한다. 일반·엘리트 승리에 같은 계약을 적용한다.
+                // 보스의 고정 경로와 튜토리얼은 단서가 없다.
                 if (tm == null || !tm.IsTutorial)
                 {
-                    string obsId = type == RoomType.Combat
-                        ? FieldObservationCatalog.IdForLegacyCombatRow(currentRowIndex - 1)
-                        : null;
+                    string obsId = CurrentRouteObservation?.id;
                     RunSessionManager.Instance?.SetPendingObservation(obsId);
                 }
+                else RunSessionManager.Instance?.SetPendingObservation(null);
                 AudioManager.Instance?.PlaySfxByIdClipped(SfxId.NodeEnter, 1.5f); // 문 열림 원본이 길어 1.5초만 재생 (보스 진입 시 계속 울리던 문제)
                 DisplayChange.Instance.DisplayChanger(nodeDisplay, actionDisplay);
                 if (type == RoomType.Boss)
@@ -1202,7 +1238,7 @@ public partial class NodeSystem : MonoBehaviour
     private void OpenEliteBattleFromNode()
     {
         CurrentRoomType = RoomType.Elite;
-        RunSessionManager.Instance?.SetPendingObservation(null);
+        RunSessionManager.Instance?.SetPendingObservation(CurrentRouteObservation?.id);
         AudioManager.Instance?.PlaySfxByIdClipped(SfxId.NodeEnter, 1.5f);
         DisplayChange.Instance.DisplayChanger(nodeDisplay, actionDisplay);
         AudioManager.Instance?.PlayBgmById(BgmId.Battle);
@@ -1289,6 +1325,13 @@ public partial class NodeSystem : MonoBehaviour
     private void HandleEventExit()
     {
         if (_eventPanel != null) _eventPanel.OnExit -= HandleEventExit;
+        if (_eventPanel != null && _eventPanel.PartyWipedOut)
+        {
+            var session = RunSessionManager.Instance;
+            if (session != null && session.RecordRunResolved(victory: false, reachedFloor: CurrentFloor))
+                RunReportPanel.ShowForCurrentRun(RunResult.Defeat);
+            return;
+        }
         CompleteCurrentVisit();
         AudioManager.Instance?.PlayBgmById(BgmId.NodeMap);
     }

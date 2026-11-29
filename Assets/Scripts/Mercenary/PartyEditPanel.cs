@@ -114,13 +114,12 @@ public class PartyEditPanel : PanelBase
         if (PartyManager.Instance == null) return;
         if (partySlots == null || partySlots.Length < PartySize) return;
 
-        var fellows = PartyManager.Instance.GetActiveFellows();
         for (int i = 0; i < PartySize; i++)
         {
             var card = partySlots[i];
             if (card == null) continue;
 
-            FellowData fellow = (i < fellows.Count) ? fellows[i] : null;
+            FellowData fellow = PartyManager.Instance.GetFellowAtSlot(i);
             card.Bind(fellow, FellowCardMode.PartySlot);
             // 핸들러는 Awake 에서 1회 구독되어 있으므로 여기서는 Bind 만.
         }
@@ -195,7 +194,7 @@ public class PartyEditPanel : PanelBase
         {
             var target = GetPartyFellowAt(slotIndex);
             bool ok = (target == null)
-                ? MercenaryService.Instance.TryAssignReserveToParty(_selectedReserveIndex)
+                ? MercenaryService.Instance.TryAssignReserveToParty(_selectedReserveIndex, slotIndex)
                 : MercenaryService.Instance.TrySwapPartyAndReserve(target, _selectedReserveIndex);
             ClearSelection();
             if (ok) RebuildAll();
@@ -203,7 +202,14 @@ public class PartyEditPanel : PanelBase
         }
 
         var fellow = GetPartyFellowAt(slotIndex);
-        if (fellow == null) return;
+        if (fellow == null)
+        {
+            _selectedPartyIndex = (_selectedPartyIndex == slotIndex) ? -1 : slotIndex;
+            _selectedReserveIndex = -1;
+            RefreshPartySelectionVisual();
+            RefreshReserveSelectionVisual();
+            return;
+        }
 
         // 이미 다른 파티 슬롯이 선택된 상태에서 다른 채워진 슬롯 클릭 → 두 슬롯 순서 교환
         if (_selectedPartyIndex >= 0 && _selectedPartyIndex != slotIndex)
@@ -237,8 +243,7 @@ public class PartyEditPanel : PanelBase
     private static FellowData GetPartyFellowAt(int slotIndex)
     {
         if (PartyManager.Instance == null) return null;
-        var fellows = PartyManager.Instance.GetActiveFellows();
-        return (slotIndex >= 0 && slotIndex < fellows.Count) ? fellows[slotIndex] : null;
+        return PartyManager.Instance.GetFellowAtSlot(slotIndex);
     }
 
     /// <summary>예비대 카드 클릭 — 선택된 파티원과 교체, 없으면 빈 슬롯 합류.</summary>
@@ -249,17 +254,17 @@ public class PartyEditPanel : PanelBase
         // 파티 슬롯이 먼저 선택된 상태 → 교체/합류
         if (_selectedPartyIndex >= 0)
         {
-            var fellows = PartyManager.Instance.GetActiveFellows();
-            bool ok = (_selectedPartyIndex >= fellows.Count)
-                ? MercenaryService.Instance.TryAssignReserveToParty(reserveIndex)
-                : MercenaryService.Instance.TrySwapPartyAndReserve(fellows[_selectedPartyIndex], reserveIndex);
+            var fellow = GetPartyFellowAt(_selectedPartyIndex);
+            bool ok = (fellow == null)
+                ? MercenaryService.Instance.TryAssignReserveToParty(reserveIndex, _selectedPartyIndex)
+                : MercenaryService.Instance.TrySwapPartyAndReserve(fellow, reserveIndex);
             ClearSelection();
             if (ok) RebuildAll();
             return;
         }
 
         // 파티에 빈 자리가 있으면 → 예비대 클릭 = 즉시 합류 (자동 채우기).
-        //   빈 파티 슬롯은 버튼이 비활성이라 "선택 후 빈 슬롯 클릭"이 불가능하므로 바로 채운다.
+        // 특정 자리를 먼저 선택했을 때는 위 분기에서 그 슬롯에 배치한다.
         if (PartyManager.Instance != null && PartyManager.Instance.CompanionCount < PartySize)
         {
             bool joined = MercenaryService.Instance.TryAssignReserveToParty(reserveIndex);

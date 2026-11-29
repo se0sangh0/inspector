@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-03",
+  "nativeGuiVerified": true,
+  "scenarioInjected": true,
+  "normalTenFloorCompletion": false,
+  "qaPlayer": "player-v5/INSPECTOR-Reaper-QA.app",
+  "gameResolution": [
+    1920,
+    1080
+  ],
+  "screenshotResolution": [
+    1920,
+    1136
+  ],
+  "visualScale": 1.5,
+  "formationInsetWorldUnits": 0.75,
+  "formationInsetPixelsAtTestResolution": 81,
+  "fix": "Harvest robe clipped at right edge before formation inset. Final screenshots show the full robe; all 40 sprite rectangles fit within viewport.",
+  "cases": [
+    {
+      "name": "Idle",
+      "expected": "Large boss faces left; scythe, robe and HP remain visible",
+      "actual": "Visible without viewport clipping",
+      "passed": true
+    },
+    {
+      "name": "Swing",
+      "expected": "Advances, damages front two allies by 30, returns to Idle at its starting position",
+      "actual": "Native action and return observed; front two HP 500 to 470",
+      "passed": true
+    },
+    {
+      "name": "Harvest",
+      "expected": "All four allies take 50; boss drains 200; returns to Idle",
+      "actual": "Native action fully visible; allies 500 to 450; boss 350 to 550",
+      "passed": true
+    },
+    {
+      "name": "Summon",
+      "expected": "Two crows appear before boss with readable countdowns",
+      "actual": "Two HP 2/2 crows with 3-turn tags; boss remains at rear with preserved spacing",
+      "passed": true
+    },
+    {
+      "name": "Teleport",
+      "expected": "Boss disappears, reverses party order, then reappears and returns to Idle",
+      "actual": "Native hidden state, reversed party and visible boss at original position observed",
+      "passed": true
+    }
+  ],
+  "runtimeLogMatches": {
+    "NullReferenceException": 0,
+    "MissingReferenceException": 0,
+    "ArgumentException": 0,
+    "error CS": 0,
+    "could not be found": 0,
+    "Exception": 0
+  },
+  "evidence": [
+    {
+      "file": "native-ui/01-idle.jpg",
+      "source": "v5-idle.jpg",
+      "sha256": "8744ca6e9ff3175e4a69333456de456816206630ce55e3d732532c027dca2944"
+    },
+    {
+      "file": "native-ui/02-swing.jpg",
+      "source": "v5-swing-01.jpg",
+      "sha256": "290daef68f8554d970102e934623d65baaf941db582b56dd69f93a61c04af7d8"
+    },
+    {
+      "file": "native-ui/03-swing-return.jpg",
+      "source": "v5-swing-done.jpg",
+      "sha256": "b448ea0854abda46e720fbcfe099692fea34b5634f6ef99ff85edfb2bb21b535"
+    },
+    {
+      "file": "native-ui/04-harvest.jpg",
+      "source": "v5-harvest-02.jpg",
+      "sha256": "cbaec45e99d930dbc91340d97b194448a83f30fdb7588f0b12661eddea3fa99c"
+    },
+    {
+      "file": "native-ui/05-harvest-return.jpg",
+      "source": "v5-harvest-done.jpg",
+      "sha256": "e86a6374bf2b4100d53ff36cdd14dabadf3718909765f24d1698c194ff291561"
+    },
+    {
+      "file": "native-ui/06-summon.jpg",
+      "source": "v5-summon-03.jpg",
+      "sha256": "10973a11fb199a8364994da038f678c29147f6b7b896b2b85bffd6ebd5f492b4"
+    },
+    {
+      "file": "native-ui/07-crows.jpg",
+      "source": "v5-summon-done.jpg",
+      "sha256": "0fdb9d81917dc6e6f3fb612cdb03f3d8004d58e96e9f45f3593208d6cc887ca9"
+    },
+    {
+      "file": "native-ui/08-teleport-hidden.jpg",
+      "source": "v5-teleport-03.jpg",
+      "sha256": "310a5529c2711f39508837b14346a14eaf49914044b2a24601297ac3db5ae5f9"
+    },
+    {
+      "file": "native-ui/09-teleport-return.jpg",
+      "source": "v5-teleport-done.jpg",
+      "sha256": "c281fe990e894227456dc736f1e5535d8499958b7ca5f4b7701ce8e60469a618"
+    },
+    {
+      "file": "native-ui/before-harvest-clipping.jpg",
+      "source": "v4-harvest-03.jpg",
+      "sha256": "7d907436cda6a33be9d597fe8675cdc727d4b4ed5dbc14fd3a72681f1b466630"
+    }
+  ],
+  "limitations": [
+    "Injected boss-room scenario and ally HP 500; not a normal ten-floor completion or balance validation.",
+    "Native QA uses a separate app identifier; normal release excludes this harness.",
+    "QA build succeeded but records 8 package asset errors (two immutable ModuleCompilationTrigger files without meta), plus 17 warnings; native runtime exception scan found none."
+  ]
+}

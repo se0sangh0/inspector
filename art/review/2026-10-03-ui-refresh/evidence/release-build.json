@@ -1,0 +1,19 @@
+{
+    "result": "Succeeded",
+    "target": "StandaloneOSX",
+    "architecture": "x64ARM64",
+    "unityVersion": "6000.3.9f1",
+    "product": "INSPECTOR",
+    "version": "1.0",
+    "bundleId": "com.DefaultCompany.2D-URP",
+    "output": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/Builds/2026-10-03_BattleUI_Applied/macOS/INSPECTOR.app",
+    "completedUtc": "2026-10-03T14:07:46.1183870Z",
+    "development": false,
+    "errors": 0,
+    "warnings": 18,
+    "bytes": 481402337,
+    "scenes": [
+        "Assets/Scenes/GameStartScene.unity",
+        "Assets/Scenes/GamePlayScene.unity"
+    ]
+}

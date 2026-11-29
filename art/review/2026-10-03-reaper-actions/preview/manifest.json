@@ -1,0 +1,439 @@
+{
+  "title": "거두는 자 · 모션 검토",
+  "reference": {
+    "cell": [
+      384,
+      512
+    ],
+    "cols": 4,
+    "rows": 2,
+    "frameCount": 8,
+    "durations": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "loop": true,
+    "pivot": [
+      192,
+      256
+    ],
+    "sheet": "../../2026-09-13-reaper-animation/production-drafts/reaper/rgba_v4_scythe/reaper_idle_float_8f_v4.png",
+    "alignment": {
+      "scale": 1,
+      "anchors": [
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          245,
+          250
+        ]
+      ],
+      "target": [
+        320,
+        310
+      ],
+      "basis": "Existing idle waist reference; one anchor preserves intentional floating motion."
+    }
+  },
+  "animations": [
+    {
+      "cell": [
+        384,
+        512
+      ],
+      "cols": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "durations": [
+        50,
+        70,
+        80,
+        80,
+        170,
+        200,
+        200,
+        150
+      ],
+      "loop": false,
+      "pivot": [
+        192,
+        256
+      ],
+      "id": "swing",
+      "label": "휘두르기",
+      "sheet": "../drafts/reaper_swing_8f_v2.png",
+      "status": "Unity 적용 · native UI 검수 완료",
+      "notes": [
+        "양손으로 낫을 잡아 크게 휘두르는 동작입니다.",
+        "오른쪽 옷자락 여백을 실제 앱에서 확인했습니다.",
+        "보정 보기에서는 동작별 고정 배율과 프레임별 허리 기준점을 적용합니다.",
+        "시작과 끝은 기존 대기 프레임을 재사용합니다. 스킬·배치·경계 검사 총 80개와 실제 앱 화면 검수를 마쳤습니다."
+      ],
+      "engineSlot": "Attack1",
+      "alignment": {
+        "scale": 1.23,
+        "anchors": [
+          [
+            241,
+            276
+          ],
+          [
+            243,
+            284
+          ],
+          [
+            245,
+            287
+          ],
+          [
+            266,
+            297
+          ],
+          [
+            263,
+            256
+          ],
+          [
+            240,
+            250
+          ],
+          [
+            239,
+            259
+          ],
+          [
+            234,
+            258
+          ]
+        ],
+        "target": [
+          320,
+          310
+        ],
+        "useIdleBookends": true,
+        "basis": "Torso/waist landmarks measured on the review source; preview import proposal, no raster edits."
+      }
+    },
+    {
+      "cell": [
+        384,
+        512
+      ],
+      "cols": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "durations": [
+        150,
+        150,
+        250,
+        250,
+        250,
+        100,
+        100,
+        100
+      ],
+      "loop": false,
+      "pivot": [
+        192,
+        256
+      ],
+      "id": "summon",
+      "label": "까마귀 부름",
+      "sheet": "../drafts/reaper_summon_8f_v1.png",
+      "status": "Unity 적용 · native UI 검수 완료",
+      "notes": [
+        "빈손을 들어 부르는 동작입니다. 까마귀는 게임에서 별도로 등장합니다.",
+        "보정 보기에서는 동작별 고정 배율과 프레임별 허리 기준점을 적용합니다.",
+        "시작과 끝은 기존 대기 프레임을 재사용합니다. 스킬·배치·경계 검사 총 80개와 실제 앱 화면 검수를 마쳤습니다."
+      ],
+      "engineSlot": "Attack2",
+      "alignment": {
+        "scale": 0.92,
+        "anchors": [
+          [
+            240,
+            241
+          ],
+          [
+            239,
+            241
+          ],
+          [
+            238,
+            241
+          ],
+          [
+            232,
+            241
+          ],
+          [
+            235,
+            237
+          ],
+          [
+            234,
+            237
+          ],
+          [
+            234,
+            239
+          ],
+          [
+            236,
+            239
+          ]
+        ],
+        "target": [
+          320,
+          310
+        ],
+        "useIdleBookends": true,
+        "basis": "Torso/waist landmarks measured on the review source; preview import proposal, no raster edits."
+      }
+    },
+    {
+      "cell": [
+        384,
+        512
+      ],
+      "cols": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "durations": [
+        100,
+        150,
+        150,
+        130,
+        170,
+        100,
+        100,
+        100
+      ],
+      "loop": false,
+      "pivot": [
+        192,
+        256
+      ],
+      "id": "harvest",
+      "label": "수확",
+      "sheet": "../drafts/reaper_harvest_8f_v2.png",
+      "status": "Unity 적용 · native UI 검수 완료",
+      "notes": [
+        "한 손으로 넓게 휘두르는 동작입니다. 피해·회복 효과는 게임에서 처리합니다.",
+        "보정 보기에서는 동작별 고정 배율과 프레임별 허리 기준점을 적용합니다.",
+        "시작과 끝은 기존 대기 프레임을 재사용합니다. 스킬·배치·경계 검사 총 80개와 실제 앱 화면 검수를 마쳤습니다."
+      ],
+      "engineSlot": "Attack4",
+      "alignment": {
+        "scale": 1.15,
+        "anchors": [
+          [
+            230,
+            266
+          ],
+          [
+            226,
+            264
+          ],
+          [
+            215,
+            266
+          ],
+          [
+            220,
+            264
+          ],
+          [
+            218,
+            253
+          ],
+          [
+            209,
+            252
+          ],
+          [
+            228,
+            249
+          ],
+          [
+            231,
+            252
+          ]
+        ],
+        "target": [
+          320,
+          310
+        ],
+        "useIdleBookends": true,
+        "basis": "Torso/waist landmarks measured on the review source; preview import proposal, no raster edits."
+      }
+    },
+    {
+      "cell": [
+        384,
+        512
+      ],
+      "cols": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "durations": [
+        60,
+        60,
+        80,
+        100,
+        80,
+        100,
+        100,
+        70
+      ],
+      "loop": false,
+      "pivot": [
+        192,
+        256
+      ],
+      "id": "teleport",
+      "label": "순간이동 준비",
+      "sheet": "../drafts/reaper_teleport_8f_v1.png",
+      "status": "Unity 적용 · native UI 검수 완료",
+      "notes": [
+        "몸을 움츠리고 로브를 모으는 준비 동작입니다.",
+        "사라짐·잔상·진형 역전은 기존 게임 코드가 처리합니다.",
+        "보정 보기에서는 동작별 고정 배율과 프레임별 허리 기준점을 적용합니다.",
+        "시작과 끝은 기존 대기 프레임을 재사용합니다. 스킬·배치·경계 검사 총 80개와 실제 앱 화면 검수를 마쳤습니다."
+      ],
+      "engineSlot": "Attack3",
+      "alignment": {
+        "scale": 0.9,
+        "anchors": [
+          [
+            256,
+            231
+          ],
+          [
+            253,
+            232
+          ],
+          [
+            244,
+            241
+          ],
+          [
+            242,
+            248
+          ],
+          [
+            232,
+            251
+          ],
+          [
+            250,
+            236
+          ],
+          [
+            257,
+            231
+          ],
+          [
+            257,
+            231
+          ]
+        ],
+        "target": [
+          320,
+          310
+        ],
+        "useIdleBookends": true,
+        "basis": "Torso/waist landmarks measured on the review source; preview import proposal, no raster edits."
+      }
+    }
+  ],
+  "direction": {
+    "bossLargerThanRegularEnemies": "user_confirmed_2026-10-03",
+    "workingCell": [
+      384,
+      512
+    ],
+    "gameApplied": true
+  },
+  "comparison": {
+    "pixelsPerUnit": 160,
+    "bossMultiplier": 1.5,
+    "boss": {
+      "label": "거두는 자",
+      "pixelsPerUnit": 180,
+      "visualScale": 1.5,
+      "currentGameVisualScale": 1.5,
+      "status": "game_applied"
+    },
+    "enemies": [
+      {
+        "id": "goblin",
+        "label": "고블린",
+        "sheet": "../../../../Assets/Resources/RemakeV1/Enemies/Goblin/Idle.png",
+        "rect": [
+          17.0,
+          146.0,
+          349.0,
+          356.0
+        ],
+        "pivot": [
+          174.5,
+          178.0
+        ],
+        "pixelsPerUnit": 221.11801,
+        "visualScale": 0.85,
+        "source": "Current Idle.anim sprite reference and PNG.meta; rect converted from Unity bottom-left to canvas top-left."
+      },
+      {
+        "id": "raider",
+        "label": "약탈자",
+        "sheet": "../../../../Assets/Resources/RemakeV1/Enemies/Raider/Idle.png",
+        "rect": [
+          41.0,
+          123.0,
+          301.0,
+          379.0
+        ],
+        "pivot": [
+          150.5,
+          189.5
+        ],
+        "pixelsPerUnit": 178.77359,
+        "visualScale": 1.0,
+        "source": "Current Idle.anim sprite reference and PNG.meta; rect converted from Unity bottom-left to canvas top-left."
+      }
+    ]
+  }
+}

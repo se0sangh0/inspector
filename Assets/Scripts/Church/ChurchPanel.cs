@@ -54,22 +54,33 @@ public class ChurchPanel : PanelBase
     /// <summary>"다음 층" 클릭 시 NodeSystem 이 구독해 노드맵으로 복귀시킨다.</summary>
     public event Action OnExit;
 
+    private ScrollRect _reviveScroll;
+
     protected override void Awake()
     {
         base.Awake();
+        _reviveScroll = reviveListContainer != null ? reviveListContainer.GetComponentInParent<ScrollRect>(true) : null;
+        if (reviveEmptyLabel == null && _reviveScroll != null)
+        {
+            var hint = new GameObject("ReviveEmptyLabel", typeof(RectTransform), typeof(TextMeshProUGUI));
+            hint.transform.SetParent(transform, false);
+            reviveEmptyLabel = hint.GetComponent<TextMeshProUGUI>();
+            reviveEmptyLabel.font = soulstoneLabel != null ? soulstoneLabel.font : TMP_Settings.defaultFontAsset;
+            reviveEmptyLabel.raycastTarget = false;
+            reviveEmptyLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            FieldGuideArt.Place(reviveEmptyLabel.rectTransform, .066f, .235f, .45f, .33f);
+            Loc.Set(reviveEmptyLabel, "부활할 동료가 없습니다");
+        }
         if (hpButton       != null) hpButton.onClick.AddListener(HandleHp);
         if (stressButton   != null) stressButton.onClick.AddListener(HandleStress);
         if (nextNodeButton != null) nextNodeButton.onClick.AddListener(HandleNextNode);
     }
 
-    /// <summary>
-    /// NodeSystem 이 호출. 교회 진입 — 뒤 화면 캡처·블러 후 페이드 인 + UI 갱신.
-    /// 블러 배경으로 교회 UI 에 시선을 집중시킨다 (닫힐 때 자동 해제).
-    /// </summary>
-    public void OpenFromNode() => PanelBlurBackdrop.CaptureThenOpen(this);
+    public void OpenFromNode() => Open();
 
     protected override void OnOpened()
     {
+        ApplyVisualStyle();
         if (titleLabel != null) Loc.Set(titleLabel, "교회");
         RefreshAll();
         Loc.Localize(gameObject); // 정적 라벨(버튼·안내)을 현재 언어로
@@ -85,6 +96,23 @@ public class ChurchPanel : PanelBase
     }
 
     private void OnCurrencyChanged(int _) => RefreshAll();
+
+    private void ApplyVisualStyle()
+    {
+        BattleHudTheme.SetTextStyle(titleLabel, 54f);
+        if (titleLabel != null) titleLabel.alignment = TextAlignmentOptions.MidlineLeft;
+        if (soulstoneLabel != null) soulstoneLabel.alignment = TextAlignmentOptions.MidlineLeft;
+        BattleHudTheme.SetTextStyle(soulstoneLabel, 32f, true);
+        BattleHudTheme.SetTextStyle(reviveEmptyLabel, 26f, true);
+        BattleHudTheme.SetTextStyle(hpButtonLabel, 34f);
+        BattleHudTheme.SetTextStyle(stressButtonLabel, 34f);
+        SetButtonLabelStyle(nextNodeButton, 34f);
+    }
+
+    private static void SetButtonLabelStyle(Button button, float fontSize)
+    {
+        if (button != null) BattleHudTheme.SetTextStyle(button.GetComponentInChildren<TMP_Text>(true), fontSize);
+    }
 
     private void RefreshAll()
     {
@@ -110,10 +138,13 @@ public class ChurchPanel : PanelBase
         var dead = PartyManager.Instance != null ? PartyManager.Instance.DeadFellows : null;
         int count = dead != null ? dead.Count : 0;
 
+        if (_reviveScroll != null && (reviveEmptyLabel == null || !reviveEmptyLabel.transform.IsChildOf(_reviveScroll.transform)))
+            _reviveScroll.gameObject.SetActive(count > 0);
         if (reviveEmptyLabel != null) reviveEmptyLabel.gameObject.SetActive(count == 0);
+        int balance = SoulstoneManager.Instance != null ? SoulstoneManager.Instance.Amount : 0;
+        bool hasFreeSlot = PartyManager.Instance != null && PartyManager.Instance.CompanionCount < 4;
         if (count == 0 || reviveCardPrefab == null) return;
 
-        int balance = SoulstoneManager.Instance != null ? SoulstoneManager.Instance.Amount : 0;
         for (int i = 0; i < dead.Count; i++)
         {
             var fellow = dead[i];
@@ -122,7 +153,10 @@ public class ChurchPanel : PanelBase
             var card = Instantiate(reviveCardPrefab, reviveListContainer);
             card.gameObject.SetActive(true);
             card.Bind(fellow, FellowCardMode.Revive, costOverride: cost);
-            card.SetInteractable(balance >= cost);
+            // 만석이면 부활 시도 자체를 막아, 비용 차감 없이 같은 상태를 유지한다.
+            if (!hasFreeSlot) card.ShowUnavailableReason("파티 빈자리 필요");
+            else if (balance < cost) card.ShowUnavailableReason("영혼석 부족");
+            else card.SetInteractable(true);
             var captured = fellow;
             card.OnActionClicked += _ => HandleReviveClicked(captured);
         }

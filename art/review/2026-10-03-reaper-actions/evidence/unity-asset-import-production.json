@@ -1,0 +1,140 @@
+{
+    "unityVersion": "6000.3.9f1",
+    "completedUtc": "2026-10-03T07:41:46.5774110Z",
+    "manifest": "art/production/graphics-remake/wave-b/reaper/2026-10-03/manifest.json",
+    "proposal": "art/production/graphics-remake/wave-b/reaper/2026-10-03/import-proposal.json",
+    "passed": true,
+    "importedSheets": 5,
+    "importedSprites": 40,
+    "controllerValidated": true,
+    "errors": [],
+    "sheets": [
+        {
+            "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Idle.png",
+            "sprites": 8,
+            "pixelsPerUnit": 180.0,
+            "pivotsValid": true
+        },
+        {
+            "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Swing.png",
+            "sprites": 8,
+            "pixelsPerUnit": 146.34146118164063,
+            "pivotsValid": true
+        },
+        {
+            "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Summon.png",
+            "sprites": 8,
+            "pixelsPerUnit": 195.6521759033203,
+            "pivotsValid": true
+        },
+        {
+            "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Harvest.png",
+            "sprites": 8,
+            "pixelsPerUnit": 156.52174377441407,
+            "pivotsValid": true
+        },
+        {
+            "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Teleport.png",
+            "sprites": 8,
+            "pixelsPerUnit": 200.0,
+            "pivotsValid": true
+        }
+    ],
+    "clips": [
+        {
+            "id": "Idle",
+            "path": "Assets/Resources/Animators/Enemies/Reaper/Idle.anim",
+            "duration": 1.600000023841858,
+            "loop": true,
+            "curveValid": true,
+            "statesValid": true,
+            "sprites": [
+                "Reaper_Idle_01",
+                "Reaper_Idle_02",
+                "Reaper_Idle_03",
+                "Reaper_Idle_04",
+                "Reaper_Idle_05",
+                "Reaper_Idle_06",
+                "Reaper_Idle_07",
+                "Reaper_Idle_08",
+                "Reaper_Idle_08"
+            ]
+        },
+        {
+            "id": "Attack1",
+            "path": "Assets/Resources/Animators/Enemies/Reaper/Attack1.anim",
+            "duration": 1.0,
+            "loop": false,
+            "curveValid": true,
+            "statesValid": true,
+            "sprites": [
+                "Reaper_Idle_01",
+                "Reaper_Swing_02",
+                "Reaper_Swing_03",
+                "Reaper_Swing_04",
+                "Reaper_Swing_05",
+                "Reaper_Swing_06",
+                "Reaper_Swing_07",
+                "Reaper_Idle_01",
+                "Reaper_Idle_01"
+            ]
+        },
+        {
+            "id": "Attack2",
+            "path": "Assets/Resources/Animators/Enemies/Reaper/Attack2.anim",
+            "duration": 1.350000023841858,
+            "loop": false,
+            "curveValid": true,
+            "statesValid": true,
+            "sprites": [
+                "Reaper_Idle_01",
+                "Reaper_Summon_02",
+                "Reaper_Summon_03",
+                "Reaper_Summon_04",
+                "Reaper_Summon_05",
+                "Reaper_Summon_06",
+                "Reaper_Summon_07",
+                "Reaper_Idle_01",
+                "Reaper_Idle_01"
+            ]
+        },
+        {
+            "id": "Attack4",
+            "path": "Assets/Resources/Animators/Enemies/Reaper/Attack4.anim",
+            "duration": 1.0,
+            "loop": false,
+            "curveValid": true,
+            "statesValid": true,
+            "sprites": [
+                "Reaper_Idle_01",
+                "Reaper_Harvest_02",
+                "Reaper_Harvest_03",
+                "Reaper_Harvest_04",
+                "Reaper_Harvest_05",
+                "Reaper_Harvest_06",
+                "Reaper_Harvest_07",
+                "Reaper_Idle_01",
+                "Reaper_Idle_01"
+            ]
+        },
+        {
+            "id": "Attack3",
+            "path": "Assets/Resources/Animators/Enemies/Reaper/Attack3.anim",
+            "duration": 0.6499999761581421,
+            "loop": false,
+            "curveValid": true,
+            "statesValid": true,
+            "sprites": [
+                "Reaper_Idle_01",
+                "Reaper_Teleport_02",
+                "Reaper_Teleport_03",
+                "Reaper_Teleport_04",
+                "Reaper_Teleport_05",
+                "Reaper_Teleport_06",
+                "Reaper_Teleport_07",
+                "Reaper_Idle_01",
+                "Reaper_Idle_01"
+            ]
+        }
+    ]
+}

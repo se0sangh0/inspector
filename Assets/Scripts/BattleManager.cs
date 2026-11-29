@@ -228,6 +228,11 @@ public partial class BattleManager : Singleton<BattleManager>
         CombatGuideController.TryShowOnce();
     }
 
+    private void OnDisable()
+    {
+        if (CombatGuideController.Instance != null) CombatGuideController.Instance.Hide();
+    }
+
     // ----------------------------------------------------------
     // 전투 초기화
     // PartyManager 에서 동료 목록을 가져와 FellowData 를 생성하고
@@ -260,12 +265,16 @@ public partial class BattleManager : Singleton<BattleManager>
         foreach (var fellow in fellows)
         {
             if (fellow == null) continue;
+            if (fellow.isDead)
+            {
+                PartyManager.Instance.RemoveFellow(fellow);
+                continue;
+            }
 
             // [통합] FellowData 자체에 정의 데이터가 흡수되어 data null 체크 불필요.
 			
             // ── 상태 초기화 — 스킬·HP·스트레스는 유지, 일시 상태(실드/패닉)만 리셋 ──
             // (HP/스트레스는 기획상 화톳불 노드에서만 회복되므로 전투 진입 때 리셋 안 함)
-            fellow.isDead          = false;
             fellow.deathHandled    = false;   // 사망 1회 처리 플래그 리셋 (#9)
             // fellow.currentStress = 0;   ← 매 전투 리셋 안 함 (스트레스 유지)
             fellow.shield          = 0;
@@ -379,7 +388,10 @@ public partial class BattleManager : Singleton<BattleManager>
         yield return LoadingScreen.UncoverRoutine(0.4f);
 
         while (currentPhase != BattlePhase.BattleEnd)
+        {
+            while (GameplayInputGate.IsBlocked) yield return null;
             yield return StartCoroutine(ExecutePhase(currentPhase));
+        }
     }
 
     /// <summary>현재 페이즈에 맞는 핸들러를 실행한다</summary>
@@ -419,6 +431,7 @@ public partial class BattleManager : Singleton<BattleManager>
     /// </summary>
     public void FinishPlayerTurn()
     {
+        if (GameplayInputGate.IsBlocked) return;
         if (currentPhase == BattlePhase.PlayerCardPlay)
         {
             isPlayerTurnFinishing = true;

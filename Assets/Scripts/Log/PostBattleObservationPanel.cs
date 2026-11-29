@@ -36,11 +36,14 @@ public class PostBattleObservationPanel : MonoBehaviour
     private const float MinBoxW = 540f, ScreenMargin = 40f;
 
     private CanvasGroup   _group;
+    private Canvas        _canvas;
     private GameObject    _root;
     private RectTransform _box;
     private TMP_Text      _titleText, _bodyText;
-    private Image         _image;
+    private RawImage      _image;
+    private TMP_Text      _continueText;
     private System.Action _onContinue;
+    private int _shownFrame;
 
     private static readonly Color DimColor   = new Color(0f, 0f, 0f, 0.55f);
     private static readonly Color BoxBg      = new Color(0.10f, 0.09f, 0.11f, 0.97f);
@@ -54,6 +57,13 @@ public class PostBattleObservationPanel : MonoBehaviour
     {
         Ensure();
         Instance._Show(title, body, imageName, onContinue);
+    }
+
+    public static void ShowSaveFailure(System.Action onRetry)
+    {
+        Ensure();
+        Instance._Show("기록 저장 실패", "탐사 기록을 저장하지 못했습니다. 다시 시도해 주세요.", null, onRetry, narrate: false);
+        Loc.Bind(Instance._continueText, () => Loc.Tr("다시 시도"));
     }
 
     private static void Ensure()
@@ -70,11 +80,25 @@ public class PostBattleObservationPanel : MonoBehaviour
         Build();
     }
 
-    private void _Show(string title, string body, string imageName, System.Action onContinue)
+    private void OnDisable()
+    {
+        if (_root != null && _root.activeSelf) Hide();
+    }
+
+    private void OnDestroy()
+    {
+        GameplayInputGate.UnregisterReadingOverlay(_canvas);
+        NarrationPlayer.Stop(this);
+        if (Instance == this) Instance = null;
+    }
+
+    private void _Show(string title, string body, string imageName, System.Action onContinue, bool narrate = true)
     {
         _onContinue = onContinue;
-        if (_titleText != null) _titleText.text = title ?? "";
-        if (_bodyText  != null) _bodyText.text  = body ?? "";
+        _shownFrame = Time.frameCount;
+        Loc.Bind(_titleText, () => Loc.Tr(title ?? ""));
+        Loc.Bind(_bodyText, () => Loc.Tr(body ?? ""));
+        Loc.Bind(_continueText, () => Loc.Tr("계속"));
 
         // 새 Resources 경로와 기존 ResultImage 파일명을 함께 지원한다.
         Sprite sprite = null;
@@ -83,7 +107,10 @@ public class PostBattleObservationPanel : MonoBehaviour
             string resourcePath = imageName.Contains("/") ? imageName : "ResultImage/" + imageName;
             sprite = Resources.Load<Sprite>(resourcePath);
             if (sprite == null)
+            {
                 Debug.LogWarning($"[PostBattleObservationPanel] 이미지 없음 — Resources/{resourcePath} (이미지 없이 표시)");
+                Loc.Bind(_bodyText, () => Loc.Tr(body ?? "") + "\n\n" + Loc.Tr("이미지를 불러오지 못했습니다."));
+            }
         }
         LayoutBox(sprite);
 
@@ -91,7 +118,9 @@ public class PostBattleObservationPanel : MonoBehaviour
         Loc.Localize(_root); // 제목·설명·계속 버튼을 현재 언어로 (관찰 문안은 표에 등록됨)
         _group.alpha = 1f;
         _group.blocksRaycasts = true;
-        NarrationPlayer.PlayText((title ?? "") + "\n" + (body ?? ""), this);
+        GameplayInputGate.RegisterReadingOverlay(_canvas);
+        if (!narrate) NarrationPlayer.StopAll();
+        else NarrationPlayer.PlayText((title ?? "") + "\n" + (body ?? ""), this);
     }
 
     /// <summary>
@@ -124,7 +153,11 @@ public class PostBattleObservationPanel : MonoBehaviour
             _image.gameObject.SetActive(hasImg);
             if (hasImg)
             {
-                _image.sprite = sprite;
+                _image.texture = sprite.texture;
+                var region = sprite.textureRect;
+                _image.uvRect = new Rect((region.x + region.width * 0.1f) / sprite.texture.width,
+                    (region.y + region.height * 0.1f) / sprite.texture.height,
+                    region.width * 0.8f / sprite.texture.width, region.height * 0.8f / sprite.texture.height);
                 var irt = (RectTransform)_image.transform;
                 irt.sizeDelta        = new Vector2(imgW, imgH);
                 irt.anchoredPosition = new Vector2(0f, -(PadTop + TitleH + GapTitleImg));
@@ -145,6 +178,7 @@ public class PostBattleObservationPanel : MonoBehaviour
     // 진행 — '계속' 버튼으로만 (빈 공간 클릭·키 입력 없음). activeSelf 로 중복 발화 차단.
     private void Proceed()
     {
+        if (Time.frameCount == _shownFrame || !GameplayInputGate.IsTopReadingOverlay(_canvas)) return;
         if (_root == null || !_root.activeSelf) return;
         var cb = _onContinue;
         _onContinue = null;
@@ -154,6 +188,7 @@ public class PostBattleObservationPanel : MonoBehaviour
 
     private void Hide()
     {
+        GameplayInputGate.UnregisterReadingOverlay(_canvas);
         NarrationPlayer.Stop(this);
         _group.alpha = 0f;
         _group.blocksRaycasts = false;
@@ -166,6 +201,7 @@ public class PostBattleObservationPanel : MonoBehaviour
         var canvasGo = new GameObject("ObservationCanvas", typeof(Canvas), typeof(CanvasGroup), typeof(GraphicRaycaster));
         canvasGo.transform.SetParent(transform, false);
         var canvas = canvasGo.GetComponent<Canvas>();
+        _canvas = canvas;
         canvas.renderMode  = RenderMode.ScreenSpaceOverlay;
         ResponsiveUi.Configure(canvas);
         canvas.sortingOrder = 10000; // BattleResultScreen(9990) 위 — 승리 팝업 다음 순서로 표시
@@ -206,11 +242,12 @@ public class PostBattleObservationPanel : MonoBehaviour
         _titleText.alignment = TextAlignmentOptions.Center;
 
         // 이미지 (제목 아래, 가운데 정렬) — 크기·표시 여부는 Show 때 결정
-        _image = NewImage("ResultImage", box.transform);
+        var imageGo = new GameObject("ResultImage", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
+        imageGo.transform.SetParent(box.transform, false);
+        _image = imageGo.GetComponent<RawImage>();
         var irt = _image.rectTransform;
         irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 1f); irt.pivot = new Vector2(0.5f, 1f);
         _image.raycastTarget = false;
-        _image.preserveAspect = true;
         _image.gameObject.SetActive(false);
 
         // 설명 (이미지 아래, 가로 스트레치) — Y 는 Show 때 이미지 유무로 조정
@@ -233,6 +270,7 @@ public class PostBattleObservationPanel : MonoBehaviour
         btnGo.AddComponent<Button>().onClick.AddListener(Proceed);
 
         var label = NewText("Label", btnGo.transform, font, 26f, TitleColor, FontStyles.Normal);
+        _continueText = label;
         Stretch((RectTransform)label.transform);
         label.text = "계속";
         label.alignment = TextAlignmentOptions.Center;

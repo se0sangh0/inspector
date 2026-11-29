@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>괴이탐사국 · 전투 UI 비교</title>
+<style>
+:root{color-scheme:dark;--ink:#ede7d8;--muted:#b2a794;--bg:#101214;--bronze:#90744d;--teal:#73a79f;--stage:1920px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif}header{padding:22px 3vw 16px;border-bottom:1px solid #393329}h1{font-size:24px;margin:0}header p{color:var(--muted);margin:6px 0 14px}.tools{display:flex;gap:7px;flex-wrap:wrap}.tools button{font:inherit;padding:7px 13px;border:1px solid #5e513d;background:#211e19;color:var(--ink);cursor:pointer}.tools button[aria-pressed=true]{background:#394039;border-color:var(--teal)}main{max-width:var(--stage);margin:auto;padding:24px}.compare{display:grid;grid-template-columns:1fr;gap:24px}.mode-current .proposed-case,.mode-proposed .current-case{display:none}.mode-side .compare{grid-template-columns:repeat(2,minmax(0,1fr))}.case{min-width:0}.case h2{margin:0 0 10px;font-size:16px}.case h2 small{font-size:12px;font-weight:400;color:var(--muted)}.frame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #65523b;background:#141715}.current-image{width:100%;height:100%;object-fit:fill;display:block}.proposed{container-type:inline-size;background:url('../../../../Assets/Resources/RemakeV1/Backgrounds/Battle_Canyon_Floor4_v1.png') center/cover}.shade{position:absolute;inset:0;background:linear-gradient(90deg,#080b0dea 0 19%,#080b0d20 19% 100%)}.actors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.sidebar{position:absolute;left:1%;top:11%;bottom:3%;width:17%;padding:1.2%;background:#191917f2;border-right:1px solid var(--bronze);font-size:1.2cqw}.eyebrow{color:var(--muted);font-size:1cqw;letter-spacing:.12em}.currency{display:flex;justify-content:space-between;margin:1.1cqw 0 2cqw;padding-bottom:1.1cqw;border-bottom:1px solid #514636}.party-head{display:flex;justify-content:space-between;color:var(--muted);font-size:1cqw;margin-bottom:1cqw}.party-row{display:flex;justify-content:space-between;gap:.5cqw;margin:.65cqw 0}.party-row span:last-child{font-size:1cqw;color:var(--muted)}.sidebar-nav{margin-top:2cqw;display:grid;gap:.6cqw}.sidebar-nav span{padding:.65cqw .8cqw;background:#2a2520;border:1px solid #695437}.topbar{position:absolute;left:20%;right:2%;top:2%;height:8%;display:flex;align-items:center;gap:2cqw;padding:0 1cqw;background:#141718d9;border-bottom:1px solid #796747}.stack{display:flex;align-items:center;gap:.6cqw;font-size:1.15cqw}.stack img{width:2cqw;height:2cqw;object-fit:contain}.stack strong{font-size:2.2cqw;font-variant-numeric:tabular-nums}.turn{margin-left:auto;color:var(--muted);font-size:1.2cqw}.turn-end{color:var(--ink);font-size:1.2cqw;padding:.7cqw 1.4cqw;background:#314743}.hand{position:absolute;left:20%;right:2%;bottom:2%;height:20%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8cqw}.card{font:inherit;border:1px solid #7b6340;background-size:100% 100%;color:var(--ink);padding:1cqw;display:flex;align-items:center;gap:1cqw;text-align:left;cursor:pointer}.card img{width:3.4cqw;height:3.4cqw;object-fit:contain}.card strong{display:block;font-size:5.2cqw;line-height:1.1;font-variant-numeric:tabular-nums}.card span{font-size:1.3cqw;color:#d3c9b7}.card[aria-pressed=true]{outline:2px solid #e9dcc1;outline-offset:-4px}.support{background-image:linear-gradient(#15181780,#151817aa),url('../../../../Assets/Resources/RemakeV1/CardUI/Card_Support_Background_v1.png')}.defense{background-image:linear-gradient(#15181780,#151817aa),url('../../../../Assets/Resources/RemakeV1/CardUI/Card_Defense_Background_v1.png')}.attack{background-image:linear-gradient(#15181780,#151817aa),url('../../../../Assets/Resources/RemakeV1/CardUI/Card_Attack_Background_v1.png')}.caption{color:var(--muted);margin:9px 0 0;font-size:12px}.note{color:var(--muted);font-size:13px;border-top:1px solid #403b32;margin-top:24px;padding-top:15px}.note p{margin:5px 0}.selection{color:var(--ink);min-height:1.5em}a{color:#a8c7be}#asset-error{color:#e5a093}.sample{position:absolute;left:1%;top:2.5%;font-size:.9cqw;color:#d2c7b6}
+@media(max-width:800px){.mode-side .compare{grid-template-columns:1fr}main{padding:12px}h1{font-size:20px}}
+</style>
+</head>
+<body class="mode-proposed">
+<header>
+<h1>전투 화면 · 게임 적용 결과와 승인 시안</h1>
+<p>카드 수치와 스택을 먼저 읽고, 파티 상태를 확인한 뒤 전투를 보도록 배치했습니다.</p>
+<div class="tools" aria-label="비교 보기">
+<button type="button" data-mode="proposed" aria-pressed="true">승인 시안</button><button type="button" data-mode="current" aria-pressed="false">적용 전</button><button type="button" data-mode="side" aria-pressed="false">나란히</button>
+<button type="button" data-width="1920" aria-pressed="true">1920×1080</button><button type="button" data-width="1280" aria-pressed="false">1280×720</button>
+</div>
+</header>
+<main>
+<section id="applied" style="margin-bottom:28px">
+<h2>실제 게임 적용 화면 <small>1280×720 검수 앱</small></h2>
+<img src="../evidence/native-layout/09-crows-1280.jpg" alt="새 사이드바와 상단 바, 넓은 손패가 적용된 실제 게임. 까마귀 두 마리의 체력과 남은 턴이 표시된다." style="display:block;width:100%;height:auto;border:1px solid #796747">
+<p class="caption">작은 사이드바, 얇은 상단 바, 넓은 손패와 보스 이름·체력 표시를 게임에 적용했습니다. 배경과 캐릭터 순서는 현재 게임을 따릅니다.</p>
+<p class="caption">관련 검사 47개 통과. 실제 앱에서 한국어·영어·번체, 두 해상도, 카드 선택·수첩·접기·상세 목록·다음 턴 재드로우를 확인했습니다. 보스 방에 직접 진입한 별도 검수 데이터입니다.</p>
+<p class="caption"><a href="../README.md">적용 범위와 검증 기록</a></p>
+</section>
+<div class="compare">
+<section class="case current-case"><h2>적용 전 전투 화면 <small>기존 보스 검수 장면</small></h2><div class="frame"><img class="current-image" src="../../2026-10-03-reaper-actions/evidence/native-ui/07-crows.jpg" alt="기존 사이드바와 손패, 까마귀 두 마리와 거두는 자가 표시된 실제 게임 검수 화면"></div><p class="caption">검수용 체력 500을 사용한 실제 앱 화면입니다.</p></section>
+<section class="case proposed-case"><h2>승인한 배치 시안 <small>제작 자료</small></h2>
+<div class="frame proposed">
+<div class="shade"></div><canvas class="actors" id="actors" width="1920" height="1080" role="img" aria-label="실제 Idle 스프라이트의 첫 프레임: 아군 네 명, 전열 까마귀 두 마리와 후열의 거두는 자. 아군 체력은 각각 500/500, 보스는 550/700, 까마귀는 2/2이며 자폭까지 3턴"></canvas>
+<div class="sample">전투 UI · 검토 시안</div>
+<aside class="sidebar" aria-label="파티와 공통 메뉴"><div class="eyebrow">괴이탐사국</div><div class="currency"><span>영혼석</span><span>—</span></div><div class="party-head"><span>탐사대</span><span>4 / 4</span></div><div class="party-row"><span>원소술사</span><span>500/500</span></div><div class="party-row"><span>척살자</span><span>500/500</span></div><div class="party-row"><span>봉쇄병</span><span>500/500</span></div><div class="party-row"><span>치유사</span><span>500/500</span></div><div class="sidebar-nav"><span>설정</span><span>조사관 수첩</span><span>파티 편집</span></div></aside>
+<div class="topbar" aria-label="현재 스택과 턴">
+<div class="stack"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Attack_Sword_v1.png" alt=""><span>공격</span><strong>0</strong></div><div class="stack"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Defense_Shield_v1.png" alt=""><span>방어</span><strong>0</strong></div><div class="stack"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Support_Heart_v1.png" alt=""><span>지원</span><strong>0</strong></div><span class="turn">턴 1</span><span class="turn-end">턴 종료</span>
+</div>
+<div class="hand" aria-label="손패의 선택 강조를 비교하는 시안">
+<button type="button" class="card support" aria-pressed="false" data-card="지원 +5"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Support_Heart_v1.png" alt=""><span><strong>+5</strong>지원</span></button>
+<button type="button" class="card defense" aria-pressed="false" data-card="방어 -1"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Defense_Shield_v1.png" alt=""><span><strong>-1</strong>방어</span></button>
+<button type="button" class="card defense" aria-pressed="false" data-card="방어 +1"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Defense_Shield_v1.png" alt=""><span><strong>+1</strong>방어</span></button>
+<button type="button" class="card attack" aria-pressed="false" data-card="공격 +3"><img src="../../../../Assets/Resources/RemakeV1/CardUI/Badge_Attack_Sword_v1.png" alt=""><span><strong>+3</strong>공격</span></button>
+</div>
+</div>
+<p class="caption">좌측 고정 메뉴를 압축하고 역할 스택·턴·카드 수치의 크기와 간격을 정리한 방향입니다.</p><p id="selection" class="selection" aria-live="polite">카드를 누르면 선택 강조만 비교할 수 있습니다.</p>
+</section>
+</div>
+<div class="note"><p>기존 원화와 보스 크기를 기준으로 만든 배치 시안입니다. 배경과 위치는 검토용입니다.</p><p>체력과 손패는 기존 검수 장면의 값입니다. 새 기능이나 전투 규칙을 추가한 시안이 아닙니다. 메뉴와 턴 종료는 표시만 하며, 카드 클릭은 선택 강조만 바꿉니다.</p><p id="asset-error" hidden>일부 원화를 읽지 못했습니다.</p><p><a href="https://app.notion.com/p/3af6aef5baac81a3a71de48480cc977a">전투 UI 정본</a> · <a href="https://app.notion.com/p/3cc6aef5baac81a5a228f2d8562cf292">그래픽 제작 기준</a></p></div>
+</main>
+<script>
+(() => {
+ const image = src => new Promise((resolve,reject) => {const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});
+ const canvas=document.getElementById('actors'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+ function hp(x,y,width,ratio,text){ctx.fillStyle='#28211e';ctx.fillRect(x-width/2,y,width,5);ctx.fillStyle='#b46b5e';ctx.fillRect(x-width/2,y,width*ratio,5);ctx.font='22px "Apple SD Gothic Neo",sans-serif';ctx.fillStyle='#f0e7d6';ctx.textAlign='center';ctx.fillText(text,x,y+29);}
+ fetch('./actors.json').then(r=>{if(!r.ok)throw new Error('actors');return r.json();}).then(async specs=>{
+  const assets=await Promise.all(specs.map(s=>image(s.src)));
+  specs.forEach((s,i)=>{const img=assets[i],[sx,sy,sw,sh]=s.rect,w=sw/s.ppu*s.scale*108,h=sh/s.ppu*s.scale*108,x=s.x,y=i>=5?570:540;
+   ctx.save();ctx.translate(x,y);ctx.scale(s.flip?-1:1,1);ctx.drawImage(img,sx,img.height-sy-sh,sw,sh,-s.pivot[0]*w,-(1-s.pivot[1])*h,w,h);ctx.restore();
+   if(i<4)hp(x,680,140,1,'500/500');
+   else if(i===4){ctx.fillStyle='#efe4d0';ctx.font='25px "Apple SD Gothic Neo",sans-serif';ctx.textAlign='center';ctx.fillText('거두는 자',x,295);hp(x,790,180,550/700,'550/700');}
+   else {hp(x+(0.5-s.pivot[0])*w,610,105,1,'2/2');ctx.fillStyle='#d2ac71';ctx.font='21px "Apple SD Gothic Neo",sans-serif';ctx.fillText('자폭 3턴',x+(0.5-s.pivot[0])*w,665);}
+  });
+ }).catch(()=>document.getElementById('asset-error').hidden=false);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.body.className='mode-'+b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+ document.querySelectorAll('[data-width]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.style.setProperty('--stage',b.dataset.width+'px');document.querySelectorAll('[data-width]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+ document.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-card]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('selection').textContent='선택 강조: '+b.dataset.card+' · 게임 상태는 바꾸지 않습니다.';}));
+})();
+</script>
+</body>
+</html>

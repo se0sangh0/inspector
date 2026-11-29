@@ -64,26 +64,39 @@ public class RestPanel : PanelBase
 
     protected override void OnOpened()
     {
+        ApplyVisualStyle();
         // 자동 회복 적용 — 방문당 1회만. 파티 편집에서 복귀(Open 재호출) 시 재적용하지 않는다.
         if (!_recoveryAppliedThisVisit)
         {
             _recoveryAppliedThisVisit = true;
             _lastResult = RestService.ApplyRecovery();
         }
-        RefreshRecoveryLabel(_lastResult);
-        if (nextNodeButton != null)
+        if (PartyManager.Instance != null)
         {
-            bool tutorial = TutorialManager.Instance != null && TutorialManager.Instance.IsTutorial;
-            var label = nextNodeButton.GetComponentInChildren<TMP_Text>(true);
-            if (label != null) Loc.Set(label, tutorial ? "다음 층으로" : "성소로 향한다");
-            var narration = nextNodeButton.GetComponent<NarrationFocus>();
-            if (narration == null) narration = nextNodeButton.gameObject.AddComponent<NarrationFocus>();
-            narration.SetSource(tutorial ? null : "성소로 향한다");
+            PartyManager.Instance.OnPartyChanged -= RefreshDeparture;
+            PartyManager.Instance.OnPartyChanged += RefreshDeparture;
         }
+        RefreshDeparture();
+    }
+
+    private void RefreshDeparture()
+    {
+        bool tutorial = TutorialManager.Instance != null && TutorialManager.Instance.IsTutorial;
+        bool needsParty = !tutorial && !NodeSystem.HasCombatParty;
+        if (needsParty && recoveryResultLabel != null) Loc.Set(recoveryResultLabel, NodeSystem.EmptyPartyNotice);
+        else RefreshRecoveryLabel(_lastResult);
+
+        if (nextNodeButton == null) return;
+        string action = tutorial ? "다음 층으로" : needsParty ? "파티 편집" : "성소로 향한다";
+        var label = nextNodeButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) Loc.Set(label, action);
+        var narration = nextNodeButton.GetComponent<NarrationFocus>() ?? nextNodeButton.gameObject.AddComponent<NarrationFocus>();
+        narration.SetSource(tutorial || needsParty ? null : action);
     }
 
     public override void Close()
     {
+        if (PartyManager.Instance != null) PartyManager.Instance.OnPartyChanged -= RefreshDeparture;
         if (nextNodeButton != null) NarrationPlayer.Stop(nextNodeButton.GetComponent<NarrationFocus>());
         base.Close();
     }
@@ -99,7 +112,20 @@ public class RestPanel : PanelBase
             return;
         }
         Loc.Set(recoveryResultLabel, "휴식 완료 — {0}명에게 HP +{1} / 스트레스 -{2}",
-            result.affectedCount, RestService.HpRecoveryAmount, RestService.RecoveryAmount);
+            result.affectedCount, RestService.CurrentHpRecoveryAmount, RestService.RecoveryAmount);
+    }
+
+    private void ApplyVisualStyle()
+    {
+        BattleHudTheme.SetTextStyle(titleLabel, 30f);
+        BattleHudTheme.SetTextStyle(recoveryResultLabel, 22f, true);
+        SetButtonLabelStyle(partyEditButton, 28f);
+        SetButtonLabelStyle(nextNodeButton, 28f);
+    }
+
+    private static void SetButtonLabelStyle(Button button, float fontSize)
+    {
+        if (button != null) BattleHudTheme.SetTextStyle(button.GetComponentInChildren<TMP_Text>(true), fontSize);
     }
 
     // ----------------------------------------------------------
@@ -130,6 +156,13 @@ public class RestPanel : PanelBase
     // ----------------------------------------------------------
     private void HandleNextNode()
     {
+        bool tutorial = TutorialManager.Instance != null && TutorialManager.Instance.IsTutorial;
+        if (!tutorial && !NodeSystem.HasCombatParty)
+        {
+            RefreshDeparture();
+            HandlePartyEdit();
+            return;
+        }
         OnExit?.Invoke();
         Close();
     }

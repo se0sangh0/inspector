@@ -41,6 +41,7 @@ public class InvestigatorNotebookController : MonoBehaviour
     public static bool IsOpen => Instance != null && Instance._group != null && Instance._group.blocksRaycasts;
 
     private CanvasGroup _group;
+    private Canvas _canvas;
     private GameObject  _root;
     private TMP_Text    _headerText;
     private TMP_Text    _bodyText;
@@ -91,6 +92,7 @@ public class InvestigatorNotebookController : MonoBehaviour
     // ── 열기 ─────────────────────────────────────────────────────
     public static void Open()
     {
+        if (!GameplayInputGate.CanOpenReading()) return;
         NarrationPlayer.StopAll();
         Ensure();
         Instance._Open();
@@ -111,7 +113,11 @@ public class InvestigatorNotebookController : MonoBehaviour
         LocalizationManager.OnLanguageChanged += RefreshLanguage;
     }
 
-    private void OnDestroy() => LocalizationManager.OnLanguageChanged -= RefreshLanguage;
+    private void OnDestroy()
+    {
+        LocalizationManager.OnLanguageChanged -= RefreshLanguage;
+        GameplayInputGate.UnregisterReadingOverlay(_canvas);
+    }
 
     private void RefreshLanguage()
     {
@@ -131,10 +137,12 @@ public class InvestigatorNotebookController : MonoBehaviour
         Loc.Localize(_root); // 이전/다음/닫기 등 정적 라벨을 현재 언어로 (본문·헤더는 Tr로 이미 현재 언어)
         _group.alpha = 1f; _group.blocksRaycasts = true;
         ShowPage(0, animate: true);
+        GameplayInputGate.RegisterReadingOverlay(_canvas);
     }
 
     private void Close()
     {
+        GameplayInputGate.UnregisterReadingOverlay(_canvas);
         if (_typeRoutine != null) { StopCoroutine(_typeRoutine); _typeRoutine = null; }
         _typing = false;
         _group.alpha = 0f; _group.blocksRaycasts = false;
@@ -143,7 +151,7 @@ public class InvestigatorNotebookController : MonoBehaviour
 
     private void Update()
     {
-        if (_group == null || !_group.blocksRaycasts) return;
+        if (_group == null || !_group.blocksRaycasts || !GameplayInputGate.IsTopReadingOverlay(_canvas)) return;
         // 스페이스 = 타이핑 즉시 완료 (작성 중일 때만)
         if (_typing && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
             SkipTyping();
@@ -319,6 +327,7 @@ public class InvestigatorNotebookController : MonoBehaviour
         var canvasGo = new GameObject("NotebookCanvas", typeof(Canvas), typeof(CanvasGroup), typeof(GraphicRaycaster));
         canvasGo.transform.SetParent(transform, false);
         var canvas = canvasGo.GetComponent<Canvas>();
+        _canvas = canvas;
         canvas.renderMode  = RenderMode.ScreenSpaceOverlay;
         ResponsiveUi.Configure(canvas);
         canvas.sortingOrder = 10030; // 이벤트/용병소 패널 위 (상시 열람)
@@ -335,6 +344,7 @@ public class InvestigatorNotebookController : MonoBehaviour
         Stretch(backdrop.rectTransform);
         backdrop.color = new Color(0f, 0f, 0f, 0.55f);
         var bdBtn = backdrop.gameObject.AddComponent<Button>();
+        bdBtn.navigation = new Navigation { mode = Navigation.Mode.None };
         bdBtn.transition = Selectable.Transition.None;
         bdBtn.onClick.AddListener(OnBackdropClick);
 
@@ -373,6 +383,7 @@ public class InvestigatorNotebookController : MonoBehaviour
 
         // 페이지 넘김 + 닫기 (하단)
         _prevButton = NewButton("Prev", pad.transform, "이전", font, new Vector2(-200, 20));
+        SystemIconArt.EnsureLeftIcon(_prevButton, "icon_back", 28f, 10f);
         _prevButton.onClick.AddListener(OnPrev);
         _nextButton = NewButton("Next", pad.transform, "다음", font, new Vector2(0, 20));
         _nextButton.onClick.AddListener(OnNext);

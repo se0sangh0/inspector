@@ -1,0 +1,416 @@
+{
+  "status": "applied_to_unity",
+  "date": "2026-10-03",
+  "cell": [
+    384,
+    512
+  ],
+  "bossVisualScale": 1.5,
+  "basePixelsPerUnit": 180,
+  "flipSprite": true,
+  "coordinateSystem": "anchors are pixels from source cell top-left; Unity normalized pivot is [x/384, 1-y/512]",
+  "clips": [
+    {
+      "id": "idle",
+      "sheet": "../../2026-09-13-reaper-animation/production-drafts/reaper/rgba_v4_scythe/reaper_idle_float_8f_v4.png",
+      "pixelsPerUnit": 180.0,
+      "frames": [
+        {
+          "index": 0,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 1,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 2,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 3,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 4,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 5,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 6,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 7,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.51171875
+          ],
+          "note": ""
+        }
+      ],
+      "timings": "review durations only; game effect timing must be matched before import"
+    },
+    {
+      "id": "swing",
+      "sheet": "../drafts/reaper_swing_8f_v2.png",
+      "pixelsPerUnit": 146.34146341,
+      "frames": [
+        {
+          "index": 0,
+          "source": "idle_0",
+          "pivot": [
+            0.62760417,
+            0.4609375
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        },
+        {
+          "index": 1,
+          "source": "own_sheet",
+          "pivot": [
+            0.6328125,
+            0.4453125
+          ],
+          "note": ""
+        },
+        {
+          "index": 2,
+          "source": "own_sheet",
+          "pivot": [
+            0.63802083,
+            0.43945312
+          ],
+          "note": ""
+        },
+        {
+          "index": 3,
+          "source": "own_sheet",
+          "pivot": [
+            0.69270833,
+            0.41992188
+          ],
+          "note": ""
+        },
+        {
+          "index": 4,
+          "source": "own_sheet",
+          "pivot": [
+            0.68489583,
+            0.5
+          ],
+          "note": ""
+        },
+        {
+          "index": 5,
+          "source": "own_sheet",
+          "pivot": [
+            0.625,
+            0.51171875
+          ],
+          "note": ""
+        },
+        {
+          "index": 6,
+          "source": "own_sheet",
+          "pivot": [
+            0.62239583,
+            0.49414062
+          ],
+          "note": ""
+        },
+        {
+          "index": 7,
+          "source": "idle_0",
+          "pivot": [
+            0.609375,
+            0.49609375
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        }
+      ],
+      "timings": "review durations only; game effect timing must be matched before import"
+    },
+    {
+      "id": "summon",
+      "sheet": "../drafts/reaper_summon_8f_v1.png",
+      "pixelsPerUnit": 195.65217391,
+      "frames": [
+        {
+          "index": 0,
+          "source": "idle_0",
+          "pivot": [
+            0.625,
+            0.52929688
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        },
+        {
+          "index": 1,
+          "source": "own_sheet",
+          "pivot": [
+            0.62239583,
+            0.52929688
+          ],
+          "note": ""
+        },
+        {
+          "index": 2,
+          "source": "own_sheet",
+          "pivot": [
+            0.61979167,
+            0.52929688
+          ],
+          "note": ""
+        },
+        {
+          "index": 3,
+          "source": "own_sheet",
+          "pivot": [
+            0.60416667,
+            0.52929688
+          ],
+          "note": ""
+        },
+        {
+          "index": 4,
+          "source": "own_sheet",
+          "pivot": [
+            0.61197917,
+            0.53710938
+          ],
+          "note": ""
+        },
+        {
+          "index": 5,
+          "source": "own_sheet",
+          "pivot": [
+            0.609375,
+            0.53710938
+          ],
+          "note": ""
+        },
+        {
+          "index": 6,
+          "source": "own_sheet",
+          "pivot": [
+            0.609375,
+            0.53320312
+          ],
+          "note": ""
+        },
+        {
+          "index": 7,
+          "source": "idle_0",
+          "pivot": [
+            0.61458333,
+            0.53320312
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        }
+      ],
+      "timings": "review durations only; game effect timing must be matched before import"
+    },
+    {
+      "id": "harvest",
+      "sheet": "../drafts/reaper_harvest_8f_v2.png",
+      "pixelsPerUnit": 156.52173913,
+      "frames": [
+        {
+          "index": 0,
+          "source": "idle_0",
+          "pivot": [
+            0.59895833,
+            0.48046875
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        },
+        {
+          "index": 1,
+          "source": "own_sheet",
+          "pivot": [
+            0.58854167,
+            0.484375
+          ],
+          "note": ""
+        },
+        {
+          "index": 2,
+          "source": "own_sheet",
+          "pivot": [
+            0.55989583,
+            0.48046875
+          ],
+          "note": ""
+        },
+        {
+          "index": 3,
+          "source": "own_sheet",
+          "pivot": [
+            0.57291667,
+            0.484375
+          ],
+          "note": ""
+        },
+        {
+          "index": 4,
+          "source": "own_sheet",
+          "pivot": [
+            0.56770833,
+            0.50585938
+          ],
+          "note": ""
+        },
+        {
+          "index": 5,
+          "source": "own_sheet",
+          "pivot": [
+            0.54427083,
+            0.5078125
+          ],
+          "note": ""
+        },
+        {
+          "index": 6,
+          "source": "own_sheet",
+          "pivot": [
+            0.59375,
+            0.51367188
+          ],
+          "note": ""
+        },
+        {
+          "index": 7,
+          "source": "idle_0",
+          "pivot": [
+            0.6015625,
+            0.5078125
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        }
+      ],
+      "timings": "review durations only; game effect timing must be matched before import"
+    },
+    {
+      "id": "teleport",
+      "sheet": "../drafts/reaper_teleport_8f_v1.png",
+      "pixelsPerUnit": 200.0,
+      "frames": [
+        {
+          "index": 0,
+          "source": "idle_0",
+          "pivot": [
+            0.66666667,
+            0.54882812
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        },
+        {
+          "index": 1,
+          "source": "own_sheet",
+          "pivot": [
+            0.65885417,
+            0.546875
+          ],
+          "note": ""
+        },
+        {
+          "index": 2,
+          "source": "own_sheet",
+          "pivot": [
+            0.63541667,
+            0.52929688
+          ],
+          "note": ""
+        },
+        {
+          "index": 3,
+          "source": "own_sheet",
+          "pivot": [
+            0.63020833,
+            0.515625
+          ],
+          "note": ""
+        },
+        {
+          "index": 4,
+          "source": "own_sheet",
+          "pivot": [
+            0.60416667,
+            0.50976562
+          ],
+          "note": ""
+        },
+        {
+          "index": 5,
+          "source": "own_sheet",
+          "pivot": [
+            0.65104167,
+            0.5390625
+          ],
+          "note": ""
+        },
+        {
+          "index": 6,
+          "source": "own_sheet",
+          "pivot": [
+            0.66927083,
+            0.54882812
+          ],
+          "note": ""
+        },
+        {
+          "index": 7,
+          "source": "idle_0",
+          "pivot": [
+            0.66927083,
+            0.54882812
+          ],
+          "note": "idle_0 reuses the reference sprite and its own pivot"
+        }
+      ],
+      "timings": "review durations only; game effect timing must be matched before import"
+    }
+  ],
+  "facingNote": "DefaultSetting calls SetFacing(isEnemy XOR flipSprite). For enemies, true preserves this left-facing source art.",
+  "nativeGuiReviewPending": true
+}

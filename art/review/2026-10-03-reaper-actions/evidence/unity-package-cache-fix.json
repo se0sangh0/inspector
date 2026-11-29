@@ -1,0 +1,42 @@
+{
+  "completedUtc": "2026-10-03T09:37:02.565280+00:00",
+  "scope": "Two redundant empty files in the isolated validation project package cache",
+  "files": [
+    {
+      "source": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/Library/PackageCache/com.unity.modules.jsonserialize/package 2.ModuleCompilationTrigger",
+      "quarantine": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/_workspace/package-cache-quarantine-20261003/com.unity.modules.jsonserialize/package 2.ModuleCompilationTrigger",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalFilesUnchanged": {
+        "package.ModuleCompilationTrigger": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "package.ModuleCompilationTrigger.meta": "bf722f6319b8e12f85d1b8d59ab0dc28f247cfec82bf2ac826551a5a872cd1f9",
+        "package.json": "2a2972340575d91f1c612f50742d636fd82fc40c5ff9a5cc6db8c547878009df"
+      }
+    },
+    {
+      "source": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/Library/PackageCache/com.unity.modules.wind/package 2.ModuleCompilationTrigger",
+      "quarantine": "/Users/seosangho/Documents/Codex/inspector-reaper-validation-20261003/_workspace/package-cache-quarantine-20261003/com.unity.modules.wind/package 2.ModuleCompilationTrigger",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalFilesUnchanged": {
+        "package.ModuleCompilationTrigger": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "package.ModuleCompilationTrigger.meta": "82717756cab47407b8fb6c48d294de1d4a175e54a3e3c4e8af8640997c5cb235",
+        "package.json": "3ccd92b4915222739178120eaa7749fd6754a2c4c79c29e206ddd36f718ab281"
+      }
+    }
+  ],
+  "gameAssetsChanged": false,
+  "editorInstallationChanged": false,
+  "originalProjectCacheAffected": false,
+  "permanentDeletion": false,
+  "buildVerified": true,
+  "buildResult": "Succeeded",
+  "buildErrorsBefore": 8,
+  "buildErrorsAfter": 0,
+  "buildWarningsAfter": 1,
+  "editorReopenExitCode": 0,
+  "duplicateFilesAfterReopen": 0,
+  "missingMetaMessagesInCleanBuild": 0,
+  "missingMetaMessagesAfterReopen": 0,
+  "gameAssemblyUnchanged": true
+}

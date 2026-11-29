@@ -1,0 +1,3847 @@
+{
+  "basis": "Foreground alpha > 128; source images and renderer metadata, not Unity validation.",
+  "passed": 192,
+  "failed": 0,
+  "records": [
+    {
+      "motion": "swing",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        89.99,
+        94.75,
+        427.01,
+        516.64
+      ],
+      "comparisonBBox": [
+        794.43,
+        309.72,
+        1168.9,
+        778.49
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        89.99,
+        94.75,
+        427.01,
+        516.64
+      ],
+      "comparisonBBox": [
+        931.1,
+        309.72,
+        1305.57,
+        778.49
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        89.99,
+        94.75,
+        427.01,
+        516.64
+      ],
+      "comparisonBBox": [
+        743.32,
+        203.67,
+        1192.68,
+        766.19
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        89.99,
+        94.75,
+        427.01,
+        516.64
+      ],
+      "comparisonBBox": [
+        907.32,
+        203.67,
+        1356.68,
+        766.19
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        89.99,
+        94.75,
+        427.01,
+        516.64
+      ],
+      "comparisonBBox": [
+        692.21,
+        97.61,
+        1216.46,
+        753.88
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        89.99,
+        94.75,
+        427.01,
+        516.64
+      ],
+      "comparisonBBox": [
+        883.54,
+        97.61,
+        1407.79,
+        753.88
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        112.13,
+        71.38,
+        398.72,
+        519.1
+      ],
+      "comparisonBBox": [
+        819.03,
+        283.76,
+        1137.47,
+        781.22
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        112.13,
+        71.38,
+        398.72,
+        519.1
+      ],
+      "comparisonBBox": [
+        962.53,
+        283.76,
+        1280.97,
+        781.22
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        112.13,
+        71.38,
+        398.72,
+        519.1
+      ],
+      "comparisonBBox": [
+        772.84,
+        172.51,
+        1154.96,
+        769.47
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        112.13,
+        71.38,
+        398.72,
+        519.1
+      ],
+      "comparisonBBox": [
+        945.04,
+        172.51,
+        1327.16,
+        769.47
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        112.13,
+        71.38,
+        398.72,
+        519.1
+      ],
+      "comparisonBBox": [
+        726.65,
+        61.26,
+        1172.45,
+        757.71
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        112.13,
+        71.38,
+        398.72,
+        519.1
+      ],
+      "comparisonBBox": [
+        927.55,
+        61.26,
+        1373.35,
+        757.71
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        13.73,
+        82.45,
+        413.48,
+        505.57
+      ],
+      "comparisonBBox": [
+        709.7,
+        296.06,
+        1153.87,
+        766.19
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        13.73,
+        82.45,
+        413.48,
+        505.57
+      ],
+      "comparisonBBox": [
+        946.13,
+        296.06,
+        1390.3,
+        766.19
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        13.73,
+        82.45,
+        413.48,
+        505.57
+      ],
+      "comparisonBBox": [
+        641.64,
+        187.27,
+        1174.64,
+        751.43
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        13.73,
+        82.45,
+        413.48,
+        505.57
+      ],
+      "comparisonBBox": [
+        925.36,
+        187.27,
+        1458.36,
+        751.43
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        13.73,
+        82.45,
+        413.48,
+        505.57
+      ],
+      "comparisonBBox": [
+        573.58,
+        78.48,
+        1195.41,
+        736.66
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        13.73,
+        82.45,
+        413.48,
+        505.57
+      ],
+      "comparisonBBox": [
+        904.59,
+        78.48,
+        1526.42,
+        736.66
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        58.01,
+        155.02,
+        462.68,
+        489.58
+      ],
+      "comparisonBBox": [
+        758.9,
+        376.69,
+        1208.53,
+        748.42
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        58.01,
+        155.02,
+        462.68,
+        489.58
+      ],
+      "comparisonBBox": [
+        891.47,
+        376.69,
+        1341.1,
+        748.42
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        58.01,
+        155.02,
+        462.68,
+        489.58
+      ],
+      "comparisonBBox": [
+        700.68,
+        284.03,
+        1240.24,
+        730.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        58.01,
+        155.02,
+        462.68,
+        489.58
+      ],
+      "comparisonBBox": [
+        859.76,
+        284.03,
+        1399.32,
+        730.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        58.01,
+        155.02,
+        462.68,
+        489.58
+      ],
+      "comparisonBBox": [
+        642.46,
+        191.36,
+        1271.95,
+        711.79
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        58.01,
+        155.02,
+        462.68,
+        489.58
+      ],
+      "comparisonBBox": [
+        828.05,
+        191.36,
+        1457.54,
+        711.79
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        125.66,
+        158.71,
+        476.21,
+        504.34
+      ],
+      "comparisonBBox": [
+        834.07,
+        380.79,
+        1223.57,
+        764.82
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        125.66,
+        158.71,
+        476.21,
+        504.34
+      ],
+      "comparisonBBox": [
+        876.43,
+        380.79,
+        1265.93,
+        764.82
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        125.66,
+        158.71,
+        476.21,
+        504.34
+      ],
+      "comparisonBBox": [
+        790.88,
+        288.95,
+        1258.28,
+        749.79
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        125.66,
+        158.71,
+        476.21,
+        504.34
+      ],
+      "comparisonBBox": [
+        841.72,
+        288.95,
+        1309.12,
+        749.79
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        125.66,
+        158.71,
+        476.21,
+        504.34
+      ],
+      "comparisonBBox": [
+        747.69,
+        197.1,
+        1292.99,
+        734.75
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        125.66,
+        158.71,
+        476.21,
+        504.34
+      ],
+      "comparisonBBox": [
+        807.01,
+        197.1,
+        1352.31,
+        734.75
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        105.98,
+        56.62,
+        446.69,
+        500.65
+      ],
+      "comparisonBBox": [
+        812.2,
+        267.36,
+        1190.77,
+        760.72
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        105.98,
+        56.62,
+        446.69,
+        500.65
+      ],
+      "comparisonBBox": [
+        909.23,
+        267.36,
+        1287.8,
+        760.72
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        105.98,
+        56.62,
+        446.69,
+        500.65
+      ],
+      "comparisonBBox": [
+        764.64,
+        152.83,
+        1218.92,
+        744.87
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        105.98,
+        56.62,
+        446.69,
+        500.65
+      ],
+      "comparisonBBox": [
+        881.08,
+        152.83,
+        1335.36,
+        744.87
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        105.98,
+        56.62,
+        446.69,
+        500.65
+      ],
+      "comparisonBBox": [
+        717.08,
+        38.3,
+        1247.07,
+        729.01
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        105.98,
+        56.62,
+        446.69,
+        500.65
+      ],
+      "comparisonBBox": [
+        852.93,
+        38.3,
+        1382.92,
+        729.01
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "swing",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        116.68,
+        125.08,
+        428.56,
+        535.4
+      ],
+      "comparisonBBox": [
+        824.09,
+        343.42,
+        1170.62,
+        799.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        116.68,
+        125.08,
+        428.56,
+        535.4
+      ],
+      "comparisonBBox": [
+        929.38,
+        343.42,
+        1275.91,
+        799.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        116.68,
+        125.08,
+        428.56,
+        535.4
+      ],
+      "comparisonBBox": [
+        778.91,
+        244.11,
+        1194.75,
+        791.2
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        116.68,
+        125.08,
+        428.56,
+        535.4
+      ],
+      "comparisonBBox": [
+        905.25,
+        244.11,
+        1321.09,
+        791.2
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        116.68,
+        125.08,
+        428.56,
+        535.4
+      ],
+      "comparisonBBox": [
+        733.72,
+        144.79,
+        1218.87,
+        783.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        116.68,
+        125.08,
+        428.56,
+        535.4
+      ],
+      "comparisonBBox": [
+        881.13,
+        144.79,
+        1366.28,
+        783.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        427.64,
+        535.4
+      ],
+      "comparisonBBox": [
+        823.07,
+        343.42,
+        1169.6,
+        799.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        427.64,
+        535.4
+      ],
+      "comparisonBBox": [
+        930.4,
+        343.42,
+        1276.93,
+        799.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        427.64,
+        535.4
+      ],
+      "comparisonBBox": [
+        777.68,
+        244.11,
+        1193.52,
+        791.2
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        427.64,
+        535.4
+      ],
+      "comparisonBBox": [
+        906.48,
+        244.11,
+        1322.32,
+        791.2
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        427.64,
+        535.4
+      ],
+      "comparisonBBox": [
+        732.29,
+        144.79,
+        1217.44,
+        783.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        427.64,
+        535.4
+      ],
+      "comparisonBBox": [
+        882.56,
+        144.79,
+        1367.71,
+        783.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        430.4,
+        535.4
+      ],
+      "comparisonBBox": [
+        823.07,
+        343.42,
+        1172.67,
+        799.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        430.4,
+        535.4
+      ],
+      "comparisonBBox": [
+        927.33,
+        343.42,
+        1276.93,
+        799.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        430.4,
+        535.4
+      ],
+      "comparisonBBox": [
+        777.68,
+        244.11,
+        1197.2,
+        791.2
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        430.4,
+        535.4
+      ],
+      "comparisonBBox": [
+        902.8,
+        244.11,
+        1322.32,
+        791.2
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        430.4,
+        535.4
+      ],
+      "comparisonBBox": [
+        732.29,
+        144.79,
+        1221.73,
+        783.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        430.4,
+        535.4
+      ],
+      "comparisonBBox": [
+        878.27,
+        144.79,
+        1367.71,
+        783.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        119.44,
+        125.08,
+        431.32,
+        536.32
+      ],
+      "comparisonBBox": [
+        827.16,
+        343.42,
+        1173.69,
+        800.36
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        119.44,
+        125.08,
+        431.32,
+        536.32
+      ],
+      "comparisonBBox": [
+        926.31,
+        343.42,
+        1272.84,
+        800.36
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        119.44,
+        125.08,
+        431.32,
+        536.32
+      ],
+      "comparisonBBox": [
+        782.59,
+        244.11,
+        1198.43,
+        792.43
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        119.44,
+        125.08,
+        431.32,
+        536.32
+      ],
+      "comparisonBBox": [
+        901.57,
+        244.11,
+        1317.41,
+        792.43
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        119.44,
+        125.08,
+        431.32,
+        536.32
+      ],
+      "comparisonBBox": [
+        738.02,
+        144.79,
+        1223.16,
+        784.5
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        119.44,
+        125.08,
+        431.32,
+        536.32
+      ],
+      "comparisonBBox": [
+        876.84,
+        144.79,
+        1361.98,
+        784.5
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        429.48,
+        536.32
+      ],
+      "comparisonBBox": [
+        823.07,
+        343.42,
+        1171.64,
+        800.36
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        429.48,
+        536.32
+      ],
+      "comparisonBBox": [
+        928.36,
+        343.42,
+        1276.93,
+        800.36
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        429.48,
+        536.32
+      ],
+      "comparisonBBox": [
+        777.68,
+        244.11,
+        1195.97,
+        792.43
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        429.48,
+        536.32
+      ],
+      "comparisonBBox": [
+        904.03,
+        244.11,
+        1322.32,
+        792.43
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        429.48,
+        536.32
+      ],
+      "comparisonBBox": [
+        732.29,
+        144.79,
+        1220.3,
+        784.5
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        125.08,
+        429.48,
+        536.32
+      ],
+      "comparisonBBox": [
+        879.7,
+        144.79,
+        1367.71,
+        784.5
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        123.24,
+        430.4,
+        534.48
+      ],
+      "comparisonBBox": [
+        823.07,
+        341.38,
+        1172.67,
+        798.31
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        123.24,
+        430.4,
+        534.48
+      ],
+      "comparisonBBox": [
+        927.33,
+        341.38,
+        1276.93,
+        798.31
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        123.24,
+        430.4,
+        534.48
+      ],
+      "comparisonBBox": [
+        777.68,
+        241.65,
+        1197.2,
+        789.97
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        123.24,
+        430.4,
+        534.48
+      ],
+      "comparisonBBox": [
+        902.8,
+        241.65,
+        1322.32,
+        789.97
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        123.24,
+        430.4,
+        534.48
+      ],
+      "comparisonBBox": [
+        732.29,
+        141.93,
+        1221.73,
+        781.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        115.76,
+        123.24,
+        430.4,
+        534.48
+      ],
+      "comparisonBBox": [
+        878.27,
+        141.93,
+        1367.71,
+        781.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "summon",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        117.6,
+        74.25,
+        443.05,
+        543.45
+      ],
+      "comparisonBBox": [
+        825.11,
+        286.94,
+        1186.72,
+        808.28
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        117.6,
+        74.25,
+        443.05,
+        543.45
+      ],
+      "comparisonBBox": [
+        913.28,
+        286.94,
+        1274.89,
+        808.28
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        117.6,
+        74.25,
+        443.05,
+        543.45
+      ],
+      "comparisonBBox": [
+        780.13,
+        176.33,
+        1214.07,
+        801.93
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        117.6,
+        74.25,
+        443.05,
+        543.45
+      ],
+      "comparisonBBox": [
+        885.93,
+        176.33,
+        1319.87,
+        801.93
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        117.6,
+        74.25,
+        443.05,
+        543.45
+      ],
+      "comparisonBBox": [
+        735.16,
+        65.72,
+        1241.41,
+        795.59
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        117.6,
+        74.25,
+        443.05,
+        543.45
+      ],
+      "comparisonBBox": [
+        858.59,
+        65.72,
+        1364.84,
+        795.59
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        101.5,
+        146.7,
+        472.95,
+        544.6
+      ],
+      "comparisonBBox": [
+        807.22,
+        367.44,
+        1219.94,
+        809.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        101.5,
+        146.7,
+        472.95,
+        544.6
+      ],
+      "comparisonBBox": [
+        880.06,
+        367.44,
+        1292.78,
+        809.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        101.5,
+        146.7,
+        472.95,
+        544.6
+      ],
+      "comparisonBBox": [
+        758.67,
+        272.93,
+        1253.93,
+        803.47
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        101.5,
+        146.7,
+        472.95,
+        544.6
+      ],
+      "comparisonBBox": [
+        846.07,
+        272.93,
+        1341.33,
+        803.47
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        101.5,
+        146.7,
+        472.95,
+        544.6
+      ],
+      "comparisonBBox": [
+        710.11,
+        178.42,
+        1287.92,
+        797.38
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        101.5,
+        146.7,
+        472.95,
+        544.6
+      ],
+      "comparisonBBox": [
+        812.08,
+        178.42,
+        1389.89,
+        797.38
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        98.05,
+        103.0,
+        477.55,
+        546.9
+      ],
+      "comparisonBBox": [
+        803.39,
+        318.89,
+        1225.06,
+        812.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        98.05,
+        103.0,
+        477.55,
+        546.9
+      ],
+      "comparisonBBox": [
+        874.94,
+        318.89,
+        1296.61,
+        812.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        98.05,
+        103.0,
+        477.55,
+        546.9
+      ],
+      "comparisonBBox": [
+        754.07,
+        214.67,
+        1260.07,
+        806.53
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        98.05,
+        103.0,
+        477.55,
+        546.9
+      ],
+      "comparisonBBox": [
+        839.93,
+        214.67,
+        1345.93,
+        806.53
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        98.05,
+        103.0,
+        477.55,
+        546.9
+      ],
+      "comparisonBBox": [
+        704.74,
+        110.44,
+        1295.08,
+        800.96
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        98.05,
+        103.0,
+        477.55,
+        546.9
+      ],
+      "comparisonBBox": [
+        804.92,
+        110.44,
+        1395.26,
+        800.96
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        110.7,
+        154.75,
+        493.65,
+        496.3
+      ],
+      "comparisonBBox": [
+        817.44,
+        376.39,
+        1242.94,
+        755.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        110.7,
+        154.75,
+        493.65,
+        496.3
+      ],
+      "comparisonBBox": [
+        857.06,
+        376.39,
+        1282.56,
+        755.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        110.7,
+        154.75,
+        493.65,
+        496.3
+      ],
+      "comparisonBBox": [
+        770.93,
+        283.67,
+        1281.53,
+        739.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        110.7,
+        154.75,
+        493.65,
+        496.3
+      ],
+      "comparisonBBox": [
+        818.47,
+        283.67,
+        1329.07,
+        739.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        110.7,
+        154.75,
+        493.65,
+        496.3
+      ],
+      "comparisonBBox": [
+        724.42,
+        190.94,
+        1320.12,
+        722.24
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        110.7,
+        154.75,
+        493.65,
+        496.3
+      ],
+      "comparisonBBox": [
+        779.88,
+        190.94,
+        1375.58,
+        722.24
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        132.55,
+        150.15,
+        502.85,
+        502.05
+      ],
+      "comparisonBBox": [
+        841.72,
+        371.28,
+        1253.17,
+        762.28
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        132.55,
+        150.15,
+        502.85,
+        502.05
+      ],
+      "comparisonBBox": [
+        846.83,
+        371.28,
+        1258.28,
+        762.28
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        132.55,
+        150.15,
+        502.85,
+        502.05
+      ],
+      "comparisonBBox": [
+        800.07,
+        277.53,
+        1293.8,
+        746.73
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        132.55,
+        150.15,
+        502.85,
+        502.05
+      ],
+      "comparisonBBox": [
+        806.2,
+        277.53,
+        1299.93,
+        746.73
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        132.55,
+        150.15,
+        502.85,
+        502.05
+      ],
+      "comparisonBBox": [
+        758.41,
+        183.79,
+        1334.43,
+        731.19
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        132.55,
+        150.15,
+        502.85,
+        502.05
+      ],
+      "comparisonBBox": [
+        765.57,
+        183.79,
+        1341.59,
+        731.19
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        130.25,
+        67.35,
+        456.85,
+        515.85
+      ],
+      "comparisonBBox": [
+        839.17,
+        279.28,
+        1202.06,
+        777.61
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        130.25,
+        67.35,
+        456.85,
+        515.85
+      ],
+      "comparisonBBox": [
+        897.94,
+        279.28,
+        1260.83,
+        777.61
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        130.25,
+        67.35,
+        456.85,
+        515.85
+      ],
+      "comparisonBBox": [
+        797.0,
+        167.13,
+        1232.47,
+        765.13
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        130.25,
+        67.35,
+        456.85,
+        515.85
+      ],
+      "comparisonBBox": [
+        867.53,
+        167.13,
+        1303.0,
+        765.13
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        130.25,
+        67.35,
+        456.85,
+        515.85
+      ],
+      "comparisonBBox": [
+        754.83,
+        54.99,
+        1262.88,
+        752.66
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        130.25,
+        67.35,
+        456.85,
+        515.85
+      ],
+      "comparisonBBox": [
+        837.12,
+        54.99,
+        1345.17,
+        752.66
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "harvest",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 1,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 1,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 1,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        108.5,
+        125.5,
+        435.2,
+        546.7
+      ],
+      "comparisonBBox": [
+        815.0,
+        343.89,
+        1178.0,
+        811.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 2,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        108.5,
+        125.5,
+        435.2,
+        546.7
+      ],
+      "comparisonBBox": [
+        922.0,
+        343.89,
+        1285.0,
+        811.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        108.5,
+        125.5,
+        435.2,
+        546.7
+      ],
+      "comparisonBBox": [
+        768.0,
+        244.67,
+        1203.6,
+        806.27
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 2,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        108.5,
+        125.5,
+        435.2,
+        546.7
+      ],
+      "comparisonBBox": [
+        896.4,
+        244.67,
+        1332.0,
+        806.27
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        108.5,
+        125.5,
+        435.2,
+        546.7
+      ],
+      "comparisonBBox": [
+        721.0,
+        145.44,
+        1229.2,
+        800.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 2,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        108.5,
+        125.5,
+        435.2,
+        546.7
+      ],
+      "comparisonBBox": [
+        870.8,
+        145.44,
+        1379.0,
+        800.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        116.6,
+        118.3,
+        437.0,
+        537.7
+      ],
+      "comparisonBBox": [
+        824.0,
+        335.89,
+        1180.0,
+        801.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 3,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        116.6,
+        118.3,
+        437.0,
+        537.7
+      ],
+      "comparisonBBox": [
+        920.0,
+        335.89,
+        1276.0,
+        801.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        116.6,
+        118.3,
+        437.0,
+        537.7
+      ],
+      "comparisonBBox": [
+        778.8,
+        235.07,
+        1206.0,
+        794.27
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 3,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        116.6,
+        118.3,
+        437.0,
+        537.7
+      ],
+      "comparisonBBox": [
+        894.0,
+        235.07,
+        1321.2,
+        794.27
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        116.6,
+        118.3,
+        437.0,
+        537.7
+      ],
+      "comparisonBBox": [
+        733.6,
+        134.24,
+        1232.0,
+        786.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 3,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        116.6,
+        118.3,
+        437.0,
+        537.7
+      ],
+      "comparisonBBox": [
+        868.0,
+        134.24,
+        1366.4,
+        786.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        117.5,
+        112.0,
+        421.7,
+        528.7
+      ],
+      "comparisonBBox": [
+        825.0,
+        328.89,
+        1163.0,
+        791.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 4,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        117.5,
+        112.0,
+        421.7,
+        528.7
+      ],
+      "comparisonBBox": [
+        937.0,
+        328.89,
+        1275.0,
+        791.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        117.5,
+        112.0,
+        421.7,
+        528.7
+      ],
+      "comparisonBBox": [
+        780.0,
+        226.67,
+        1185.6,
+        782.27
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 4,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        117.5,
+        112.0,
+        421.7,
+        528.7
+      ],
+      "comparisonBBox": [
+        914.4,
+        226.67,
+        1320.0,
+        782.27
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        117.5,
+        112.0,
+        421.7,
+        528.7
+      ],
+      "comparisonBBox": [
+        735.0,
+        124.44,
+        1208.2,
+        772.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 4,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        117.5,
+        112.0,
+        421.7,
+        528.7
+      ],
+      "comparisonBBox": [
+        891.8,
+        124.44,
+        1365.0,
+        772.64
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        127.4,
+        108.4,
+        440.6,
+        521.5
+      ],
+      "comparisonBBox": [
+        836.0,
+        324.89,
+        1184.0,
+        783.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 5,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        127.4,
+        108.4,
+        440.6,
+        521.5
+      ],
+      "comparisonBBox": [
+        916.0,
+        324.89,
+        1264.0,
+        783.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        127.4,
+        108.4,
+        440.6,
+        521.5
+      ],
+      "comparisonBBox": [
+        793.2,
+        221.87,
+        1210.8,
+        772.67
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 5,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        127.4,
+        108.4,
+        440.6,
+        521.5
+      ],
+      "comparisonBBox": [
+        889.2,
+        221.87,
+        1306.8,
+        772.67
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        127.4,
+        108.4,
+        440.6,
+        521.5
+      ],
+      "comparisonBBox": [
+        750.4,
+        118.84,
+        1237.6,
+        761.44
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 5,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        127.4,
+        108.4,
+        440.6,
+        521.5
+      ],
+      "comparisonBBox": [
+        862.4,
+        118.84,
+        1349.6,
+        761.44
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        109.4,
+        121.9,
+        437.9,
+        541.3
+      ],
+      "comparisonBBox": [
+        816.0,
+        339.89,
+        1181.0,
+        805.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 6,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        109.4,
+        121.9,
+        437.9,
+        541.3
+      ],
+      "comparisonBBox": [
+        919.0,
+        339.89,
+        1284.0,
+        805.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        109.4,
+        121.9,
+        437.9,
+        541.3
+      ],
+      "comparisonBBox": [
+        769.2,
+        239.87,
+        1207.2,
+        799.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 6,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        109.4,
+        121.9,
+        437.9,
+        541.3
+      ],
+      "comparisonBBox": [
+        892.8,
+        239.87,
+        1330.8,
+        799.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        109.4,
+        121.9,
+        437.9,
+        541.3
+      ],
+      "comparisonBBox": [
+        722.4,
+        139.84,
+        1233.4,
+        792.24
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 6,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        109.4,
+        121.9,
+        437.9,
+        541.3
+      ],
+      "comparisonBBox": [
+        866.6,
+        139.84,
+        1377.6,
+        792.24
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        103.1,
+        126.4,
+        425.3,
+        545.8
+      ],
+      "comparisonBBox": [
+        809.0,
+        344.89,
+        1167.0,
+        810.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 7,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        103.1,
+        126.4,
+        425.3,
+        545.8
+      ],
+      "comparisonBBox": [
+        933.0,
+        344.89,
+        1291.0,
+        810.89
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        103.1,
+        126.4,
+        425.3,
+        545.8
+      ],
+      "comparisonBBox": [
+        760.8,
+        245.87,
+        1190.4,
+        805.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 7,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        103.1,
+        126.4,
+        425.3,
+        545.8
+      ],
+      "comparisonBBox": [
+        909.6,
+        245.87,
+        1339.2,
+        805.07
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "action",
+      "stageBBox": [
+        103.1,
+        126.4,
+        425.3,
+        545.8
+      ],
+      "comparisonBBox": [
+        712.6,
+        146.84,
+        1213.8,
+        799.24
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 7,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "action",
+      "stageBBox": [
+        103.1,
+        126.4,
+        425.3,
+        545.8
+      ],
+      "comparisonBBox": [
+        886.2,
+        146.84,
+        1387.4,
+        799.24
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        828.89,
+        332.22,
+        1153.33,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 8,
+      "bossScale": 1.25,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        946.67,
+        332.22,
+        1271.11,
+        781.11
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        784.67,
+        230.67,
+        1174.0,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 8,
+      "bossScale": 1.5,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        926.0,
+        230.67,
+        1315.33,
+        769.33
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": false,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        740.44,
+        129.11,
+        1194.67,
+        757.56
+      ],
+      "contained": true
+    },
+    {
+      "motion": "teleport",
+      "frame": 8,
+      "bossScale": 1.75,
+      "flipped": true,
+      "source": "idle_0",
+      "stageBBox": [
+        121,
+        115,
+        413,
+        519
+      ],
+      "comparisonBBox": [
+        905.33,
+        129.11,
+        1359.56,
+        757.56
+      ],
+      "contained": true
+    }
+  ]
+}

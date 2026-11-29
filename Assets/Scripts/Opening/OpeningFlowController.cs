@@ -5,15 +5,15 @@
 //
 // [이 파일이 하는 일]
 //   검은 바탕에 임시 실패 보고서 2장을 한 글자씩(타자기) 표시합니다.
-//   플레이어가 아무 입력이나 하면 즉시 다음으로 넘어가며,
-//   두 문서를 모두 넘기면(또는 스킵하면) onComplete 를 1회 호출합니다.
+//   입력하면 작성 중인 문서를 끝까지 표시하고, 다음 입력으로 다음 문서에 넘어갑니다.
+//   두 문서를 모두 확인하면 onComplete 를 1회 호출합니다.
 //
 // [계약 — 16-A §1·§6 / 16-B §5·§6]
 //   - 진입 모드는 저장하지 않는 OnboardingEntryMode 로 구분한다.
 //     FirstRun : 완료·스킵 시 이번 실행의 완료 상태 기록 → 본 런으로 이어짐 (호출측 처리)
 //     Review   : 완료 플래그를 쓰지 않고 타이틀로 복귀 (호출측 처리)
 //   - 검은 바탕, 고정폭 타자기 글꼴과 한 글자 작성 효과.
-//   - 플레이어가 아무 입력이나 하면 즉시 스킵한다.
+//   - 작성 중에는 전체 표시, 작성 완료 뒤에는 다음 문서로 이동한다.
 //   - 오프닝은 완료 상태·런 데이터를 직접 바꾸지 않는다 (플래그 저장은 호출측).
 //
 // [문안 — 16-A §6 프로토타입 임시 문안]
@@ -32,6 +32,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using TMPro;
 
 /// <summary>오프닝 진입 모드 — 저장하지 않는 1회용 전달값 (16-A §1).</summary>
@@ -55,6 +56,7 @@ public class OpeningFlowController : MonoBehaviour
     private CanvasGroup _group;
     private GameObject  _root;
     private TMP_Text    _titleText, _bodyText, _hintText;
+    private RectTransform _pageProgress;
     private OnboardingEntryMode _mode;
     private System.Action _onComplete;
     private int  _docIndex;
@@ -63,6 +65,7 @@ public class OpeningFlowController : MonoBehaviour
     private bool _finished;
     private float _inputReadyAt;
     private int _lastInputFrame = -1;
+    private GameObject _selectionBeforeOpening;
 
     private static readonly Color Ink = new Color(0.85f, 0.87f, 0.82f, 1f);
 
@@ -107,6 +110,12 @@ public class OpeningFlowController : MonoBehaviour
         _root.SetActive(true);
         _group.alpha = 1f;
         _group.blocksRaycasts = true;
+        var eventSystem = EventSystem.current;
+        if (eventSystem != null)
+        {
+            _selectionBeforeOpening = eventSystem.currentSelectedGameObject;
+            eventSystem.SetSelectedGameObject(_root);
+        }
         ShowDoc(0);
     }
 
@@ -123,7 +132,7 @@ public class OpeningFlowController : MonoBehaviour
     {
         if (_finished || Time.unscaledTime < _inputReadyAt || _lastInputFrame == Time.frameCount) return;
         _lastInputFrame = Time.frameCount; // Submit and a UI click must not advance twice in one frame.
-        if (_typing) { CompleteTyping(); return; } // 작성 중 → 즉시 전체 표시
+        if (_typing) { NarrationPlayer.Stop(this); CompleteTyping(); return; } // 작성 중 → 즉시 전체 표시
         AdvanceDoc();                              // 이미 표시됨 → 다음 문서 / 종료
     }
 
@@ -153,6 +162,20 @@ public class OpeningFlowController : MonoBehaviour
         _group.alpha = 0f;
         _group.blocksRaycasts = false;
         _root.SetActive(false);
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == _root)
+            EventSystem.current.SetSelectedGameObject(null);
+        if (_mode == OnboardingEntryMode.Review && _selectionBeforeOpening != null)
+            StartCoroutine(RestoreMenuSelection(_selectionBeforeOpening));
+        _selectionBeforeOpening = null;
+    }
+
+    private IEnumerator RestoreMenuSelection(GameObject selection)
+    {
+        // 문서를 닫은 Enter가 타이틀 버튼에도 전달되지 않도록 다음 프레임에 복구한다.
+        yield return null;
+        if (selection != null && selection.activeInHierarchy && EventSystem.current != null &&
+            EventSystem.current.currentSelectedGameObject == null)
+            EventSystem.current.SetSelectedGameObject(selection);
     }
 
     // ── 문서 표시 + 타자기 ──
@@ -160,6 +183,7 @@ public class OpeningFlowController : MonoBehaviour
     {
         _docIndex = Mathf.Clamp(index, 0, Documents.Length - 1);
         var (title, body) = Documents[_docIndex];
+        _pageProgress.anchorMax = new Vector2((float)(_docIndex + 1) / Documents.Length, 1f);
 
         if (_titleText != null) _titleText.text = title;
         if (_bodyText  != null) _bodyText.text  = body;
@@ -229,35 +253,45 @@ public class OpeningFlowController : MonoBehaviour
         _root.transform.SetParent(canvasGo.transform, false);
         Stretch((RectTransform)_root.transform);
 
-        // 검은 바탕 (입력 수신용 raycast target)
-        var bg = _root.AddComponent<Image>();
-        bg.color = Color.black;
-        bg.raycastTarget = true;
+        var backdrop = _root.AddComponent<Image>();
+        backdrop.sprite = FieldGuideArt.Desk;
+        backdrop.color = backdrop.sprite != null ? Color.white : BattleHudTheme.Background;
+        backdrop.raycastTarget = true;
         var advance = _root.AddComponent<Button>();
         advance.transition = Selectable.Transition.None;
         advance.onClick.AddListener(OnInput);
 
-        // 제목 (마스킹 톤 — [기밀] 접두)
-        _titleText = NewText("Title", _root.transform, font, 30, new Color(0.6f, 0.62f, 0.58f, 1f), FontStyles.Bold);
-        var trt = (RectTransform)_titleText.transform;
-        trt.anchorMin = new Vector2(0.5f, 0.5f); trt.anchorMax = new Vector2(0.5f, 0.5f); trt.pivot = new Vector2(0.5f, 0.5f);
-        trt.anchoredPosition = new Vector2(0, 180); trt.sizeDelta = new Vector2(1160, 84);
-        _titleText.alignment = TextAlignmentOptions.Center;
+        var folio = new GameObject("Document", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        folio.transform.SetParent(_root.transform, false);
+        FieldGuideArt.Place(folio.rectTransform, .055f, .19f, .58f, .81f);
+        FieldGuideArt.Frame(folio);
+        folio.raycastTarget = false;
 
-        // 본문
-        _bodyText = NewText("Body", _root.transform, font, 32, Ink, FontStyles.Normal);
-        var brt = (RectTransform)_bodyText.transform;
-        brt.anchorMin = new Vector2(0.5f, 0.5f); brt.anchorMax = new Vector2(0.5f, 0.5f); brt.pivot = new Vector2(0.5f, 0.5f);
-        brt.anchoredPosition = new Vector2(0, 20); brt.sizeDelta = new Vector2(1160, 240);
-        _bodyText.alignment = TextAlignmentOptions.Center;
-        _bodyText.enableWordWrapping = true;
+        _titleText = NewText("Title", folio.transform, font, 52, BattleHudTheme.Text, FontStyles.Bold);
+        FieldGuideArt.Place(_titleText.rectTransform, .08f, .70f, .92f, .91f);
+        _titleText.alignment = TextAlignmentOptions.MidlineLeft;
 
-        // 하단 안내
-        _hintText = NewText("Hint", _root.transform, font, 22, new Color(0.5f, 0.5f, 0.5f, 1f), FontStyles.Italic);
-        var hrt = (RectTransform)_hintText.transform;
-        hrt.anchorMin = new Vector2(0.5f, 0f); hrt.anchorMax = new Vector2(0.5f, 0f); hrt.pivot = new Vector2(0.5f, 0f);
-        hrt.anchoredPosition = new Vector2(0, 60); hrt.sizeDelta = new Vector2(1160, 56);
-        _hintText.alignment = TextAlignmentOptions.Center;
+        var track = new GameObject("PageProgress", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        track.transform.SetParent(folio.transform, false);
+        FieldGuideArt.Place(track.rectTransform, .08f, .68f, .92f, .685f);
+        track.color = new Color(.29f, .29f, .23f);
+        track.raycastTarget = false;
+        var fill = new GameObject("CurrentPage", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        fill.transform.SetParent(track.transform, false);
+        _pageProgress = fill.rectTransform;
+        Stretch(_pageProgress);
+        fill.color = BattleHudTheme.BronzeBright;
+        fill.raycastTarget = false;
+
+        _bodyText = NewText("Body", folio.transform, font, 35, Ink, FontStyles.Normal);
+        FieldGuideArt.Place(_bodyText.rectTransform, .08f, .25f, .91f, .58f);
+        _bodyText.alignment = TextAlignmentOptions.TopLeft;
+        _bodyText.textWrappingMode = TextWrappingModes.Normal;
+        _bodyText.lineSpacing = 9f;
+
+        _hintText = NewText("Hint", folio.transform, font, 24, BattleHudTheme.SecondaryText, FontStyles.Normal);
+        FieldGuideArt.Place(_hintText.rectTransform, .08f, .07f, .92f, .20f);
+        _hintText.alignment = TextAlignmentOptions.MidlineLeft;
 
         _root.SetActive(false);
     }

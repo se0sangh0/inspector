@@ -48,7 +48,7 @@ public static partial class LocalizationTable
         Add("경로: {0}", "Route: {0}");
         Add("관찰: {0}", "Observation: {0}");
         Add("징조: {0}", "Omen: {0}");
-        Add("확인 장소: {0}", "Revealed: {0}");
+        Add("확인 장소: {0}", "Location confirmed: {0}");
         Add("이동 후보 3건이 확인되었습니다. 각 기록의 징조를 비교해 다음 경로를 선택하십시오.", "Three possible destinations have been identified. Compare the omens in each record and choose your next route.");
         Add("현장 기록 갱신: 선택 경로가 수첩에 추가되었습니다.", "Field record updated: The selected route has been added to your notebook.");
     }

@@ -1,0 +1,20 @@
+{
+    "result": "Succeeded",
+    "target": "StandaloneOSX",
+    "architecture": "ARM64",
+    "unityVersion": "6000.3.9f1",
+    "company": "CodexValidation",
+    "product": "INSPECTOR-Reaper-QA",
+    "bundleId": "com.codexvalidation.inspector.reaper20261003",
+    "output": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/_workspace/2026-10-03-reaper-integration/player/INSPECTOR-Reaper-QA.app",
+    "completedUtc": "2026-10-03T07:46:23.8742810Z",
+    "error": "",
+    "development": true,
+    "errors": 0,
+    "warnings": 48,
+    "bytes": 549234217,
+    "scenes": [
+        "Assets/Scenes/GameStartScene.unity",
+        "Assets/Scenes/GamePlayScene.unity"
+    ]
+}

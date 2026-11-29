@@ -33,6 +33,7 @@ public static class EventService
     private sealed class ResolvedChoice
     {
         public EventOutcome outcome;
+        public bool wipedParty;
         public List<LocalizedMessage> summary;
     }
     private static readonly Dictionary<string, ResolvedChoice> _resolved = new();
@@ -41,6 +42,7 @@ public static class EventService
     /// <summary>새 런에서 확정 결과와 표시 요약을 비운다.</summary>
     public static void ResetRun()
     {
+        EventDiscoveryArchive.RetryPending();
         _resolved.Clear();
         _resolving.Clear();
         _effectSummary.Clear();
@@ -56,6 +58,9 @@ public static class EventService
         _effectSummary.AddRange(result.summary);
         return true;
     }
+
+    public static bool WipedParty(EventDefinition evt) =>
+        evt != null && !string.IsNullOrEmpty(evt.id) && _resolved.TryGetValue(evt.id, out var result) && result.wipedParty;
 
     /// <summary>영혼석 코스트를 지불할 수 있는지. (HP/스트레스 코스트는 항상 지불 가능으로 본다)</summary>
     public static bool CanAfford(EventChoice choice)
@@ -130,8 +135,20 @@ public static class EventService
                 if (!string.IsNullOrEmpty(outcome.resultText))
                     lines.Add(Loc.Message("결과: {0}", Loc.Message(outcome.resultText)));
             }
+            var fallen = before.Where(snapshot => snapshot.fellow.isDead).Select(snapshot => snapshot.fellow).ToList();
+            foreach (var fellow in fallen)
+            {
+                var lost = Loc.Message("소실: {0}", RunSessionManager.GetNotebookFellowName(fellow));
+                lines.Add(lost);
+                AddEffectSummary(lost, LogCategory.Death);
+                PartyManager.Instance.RemoveFellow(fellow);
+            }
+            if (fallen.Count > 0)
+                ApplyStress(PartyManager.StressPerFellowDeath * fallen.Count, EventTarget.All);
+
             RunSessionManager.Instance?.AddRecord(RunRecordType.ChoiceResolved, "", lines, dedupKey: $"choice_{evt.id}");
-            _resolved.Add(evt.id, new ResolvedChoice { outcome = outcome, summary = new List<LocalizedMessage>(_effectSummary) });
+            _resolved.Add(evt.id, new ResolvedChoice { outcome = outcome, wipedParty = fallen.Count > 0 && fallen.Count == before.Count, summary = new List<LocalizedMessage>(_effectSummary) });
+            EventDiscoveryArchive.Record(evt, choice, outcome);
             return outcome;
         }
         finally { _resolving.Remove(evt.id); }
@@ -150,7 +167,7 @@ public static class EventService
                     GameLog.Formatted($"영혼석 부족 (필요 {choice.costAmount}).", LogCategory.Default);
                     return false;
                 }
-                GameLog.Formatted($"영혼석 -{choice.costAmount}", LogCategory.Reward);
+                AddEffectSummary(Loc.Message("영혼석 {0}", Signed(-choice.costAmount)), LogCategory.Reward);
                 return true;
 
             case EventCostType.Hp:
@@ -197,10 +214,14 @@ public static class EventService
                 break;
 
             case EventEffectType.SoulStone:
-                if (eff.value > 0) { SoulstoneManager.Instance?.Add(eff.value); GameLog.Formatted($"영혼석 +{eff.value}", LogCategory.Reward); }
-                else if (eff.value < 0) { SoulstoneManager.Instance?.Use(-eff.value); GameLog.Formatted($"영혼석 {eff.value}", LogCategory.Reward); }
-                if (eff.value != 0)
-                    _effectSummary.Add(Loc.Message("영혼석 {0}", (eff.value > 0 ? "+" : "") + eff.value));
+                var wallet = SoulstoneManager.Instance;
+                if (wallet != null && eff.value != 0)
+                {
+                    int previous = wallet.Amount;
+                    if (eff.value > 0) wallet.Add(eff.value);
+                    else wallet.Use(-eff.value);
+                    AddEffectSummary(Loc.Message("영혼석 {0}", Signed(wallet.Amount - previous)), LogCategory.Reward);
+                }
                 break;
 
             case EventEffectType.Stress:
@@ -213,11 +234,11 @@ public static class EventService
 
             // ── P0-04 (16-A §4 EVT-01 계약) ────────────────────────
             case EventEffectType.HpLossNoKill:
-                ApplyHpLossNoKill(Mathf.Abs(eff.value), eff.target);
+                ApplyHp(-Mathf.Abs(eff.value), eff.target, nonlethal: true);
                 break;
 
             case EventEffectType.StressCapped:
-                ApplyStressCapped(Mathf.Abs(eff.value), eff.target);
+                ApplyStress(Mathf.Abs(eff.value), eff.target, ceiling: 99);
                 break;
 
             // ── 미결/별도 연동 필요 — 로그만 남긴다 (TODO) ──
@@ -252,60 +273,40 @@ public static class EventService
         }
     }
 
-    // ── 파티 대상 스트레스 (+면 증가 / -면 감소) ─────────────────
-    private static void ApplyStress(int delta, EventTarget target)
+    private static string Signed(int delta) => delta.ToString("+0;-0;0", System.Globalization.CultureInfo.InvariantCulture);
+
+    private static void AddEffectSummary(LocalizedMessage line, LogCategory category)
+    {
+        _effectSummary.Add(line);
+        GameLogService.Instance?.LogEvent(line, category);
+    }
+
+    private static void ApplyStress(int delta, EventTarget target, int ceiling = 100)
     {
         if (delta == 0) return;
-        var targets = ResolveTargets(target);
-        if (targets.Count == 0) return;
-        foreach (var f in targets) f.currentStress += delta;
-        string sign = delta >= 0 ? "+" : "";
-        _effectSummary.Add(Loc.Message("{0} 스트레스 {1}", TargetLabel(target, targets.Count), sign + delta));
-        GameLog.Formatted($"{targets.Count}명 스트레스 {sign}{delta}", LogCategory.Status);
+        foreach (var fellow in ResolveTargets(target))
+        {
+            int previous = fellow.currentStress;
+            // 이미 상한에 도달한 동료는 증가 효과로 스트레스가 낮아지지 않는다.
+            fellow.currentStress = delta > 0
+                ? Mathf.Max(previous, Mathf.Min(ceiling, previous + delta))
+                : previous + delta;
+            AddEffectSummary(Loc.Message("{0} 스트레스 {1}", RunSessionManager.GetNotebookFellowName(fellow),
+                Signed(fellow.currentStress - previous)), LogCategory.Status);
+        }
     }
 
-    // ── 파티 대상 HP (+면 회복 / -면 피해) ──────────────────────
-    private static void ApplyHp(int delta, EventTarget target)
+    private static void ApplyHp(int delta, EventTarget target, bool nonlethal = false)
     {
         if (delta == 0) return;
-        var targets = ResolveTargets(target);
-        if (targets.Count == 0) return;
-        foreach (var f in targets) f.CurrentHp += delta;
-        string sign = delta >= 0 ? "+" : "";
-        _effectSummary.Add(Loc.Message("{0} HP {1}", TargetLabel(target, targets.Count), sign + delta));
-        GameLog.Formatted($"{targets.Count}명 HP {sign}{delta}", delta >= 0 ? LogCategory.Heal : LogCategory.Damage);
+        foreach (var fellow in ResolveTargets(target))
+        {
+            int previous = fellow.CurrentHp;
+            fellow.CurrentHp = Mathf.Max(nonlethal ? 1 : 0, previous + delta);
+            AddEffectSummary(Loc.Message("{0} HP {1}", RunSessionManager.GetNotebookFellowName(fellow),
+                Signed(fellow.CurrentHp - previous)), delta < 0 ? LogCategory.Damage : LogCategory.Heal);
+        }
     }
-
-    // ── EVT-01 계약형 HP 피해 — 적용 후 HP = max(1, HP - amount) (16-A §4) ──
-    //    이 결과로 동료 사망·전멸을 만들지 않는다. HP 1 동료도 스트레스 증가는 별도 적용된다.
-    private static void ApplyHpLossNoKill(int amount, EventTarget target)
-    {
-        if (amount <= 0) return;
-        var targets = ResolveTargets(target);
-        if (targets.Count == 0) return;
-        foreach (var f in targets)
-            f.CurrentHp = Mathf.Max(1, f.CurrentHp - amount); // setter 가 0 도달 시 사망 처리하므로 최소 1 보장
-        _effectSummary.Add(Loc.Message("{0} HP -{1} (사망 없음)", TargetLabel(target, targets.Count), amount));
-        GameLog.Formatted($"{targets.Count}명 HP -{amount} (사망 없음)", LogCategory.Damage);
-    }
-
-    // ── EVT-01 계약형 스트레스 증가 — 적용 후 = min(99, +amount) (16-A §4) ──
-    //    stressResist 미적용. 이 이벤트에서는 패닉 판정과 스트레스 재설정을 실행하지 않는다
-    //    (패닉은 전투 결과 처리에서만 판정되므로 필드 증가만으로 충분).
-    private static void ApplyStressCapped(int amount, EventTarget target)
-    {
-        if (amount <= 0) return;
-        var targets = ResolveTargets(target);
-        if (targets.Count == 0) return;
-        foreach (var f in targets)
-            f.currentStress = Mathf.Min(99, f.currentStress + amount);
-        _effectSummary.Add(Loc.Message("{0} 스트레스 +{1}", TargetLabel(target, targets.Count), amount));
-        GameLog.Formatted($"{targets.Count}명 스트레스 +{amount}", LogCategory.Status);
-    }
-
-    /// <summary>효과 대상 표기 — 전원/1명 등 집계 라벨 (결과 창 요약용, 현재 언어).</summary>
-    private static LocalizedMessage TargetLabel(EventTarget target, int count)
-        => target == EventTarget.All ? Loc.Message("생존 동료") : Loc.Message("동료 {0}명", count);
 
     /// <summary>효과 대상 동료 목록. ChosenOne 은 (선택 UI 미구현) RandomOne 으로 폴백.</summary>
     private static List<FellowData> ResolveTargets(EventTarget target)

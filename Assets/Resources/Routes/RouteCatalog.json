@@ -52,7 +52,7 @@
     {
       "id": "FARM-A",
       "area": "farmland",
-      "imagePath": "",
+      "imagePath": "Routes/FARM-A_Left_Field_v1",
       "title": "왼편 밭가",
       "environment": "마른 줄기 빽빽한 밭 가장자리가 왼쪽으로 길게 휘어 있다.",
       "omen": "헤집어진 흙 위로 발자국이 이어지고, 앞쪽 줄기들이 바스락거린다."
@@ -60,7 +60,7 @@
     {
       "id": "FARM-B",
       "area": "farmland",
-      "imagePath": "",
+      "imagePath": "Routes/FARM-B_Dry_Furrow_v2",
       "title": "마른 고랑 사잇길",
       "environment": "갈라진 고랑이 곧게 뻗어 있고, 양옆으로 시든 줄기가 빽빽하다.",
       "omen": "고랑 흙이 갓 헤집어져 있고, 앞쪽 어딘가에서 마른 줄기가 사각거린다."
@@ -68,7 +68,7 @@
     {
       "id": "FARM-C",
       "area": "farmland",
-      "imagePath": "",
+      "imagePath": "Routes/FARM-C_Right_Field_v1",
       "title": "오른편 밭고랑",
       "environment": "낮은 둑을 넘어 오른쪽, 마른 줄기가 빽빽이 서 있다.",
       "omen": "줄기가 서걱이고, 헤집어진 흙에 발자국이 찍혀 있다."

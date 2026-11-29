@@ -10,6 +10,9 @@ public partial class NodeSystem
     private readonly Dictionary<int, PreparedRoutes> _preparedRoutes = new();
     private readonly Dictionary<int, RouteCardData> _visitedRoutes = new();
     private readonly List<RouteMapStop> _routeHistory = new();
+    public string CurrentRouteId => _visitedRoutes.TryGetValue(CurrentFloor - 1, out var route) ? route.id : null;
+    public FieldObservation CurrentRouteObservation => UsesRouteCards
+        ? FieldObservationCatalog.GetForRoute(CurrentFloor, CurrentRouteId) : null;
 
     private sealed class PreparedRoutes
     {
@@ -74,7 +77,7 @@ public partial class NodeSystem
     /// <summary>카드만 선택 입력을 제공한다. 진행도 맵은 읽기 전용이다.</summary>
     public void SelectRoute(int row, int column)
     {
-        if (!CanSelectRoute || InvestigatorNotebookController.IsOpen) return;
+        if (!CanSelectRoute || !GameplayInputGate.CanUseFieldControls) return;
         OnNodeClicked(row, column);
     }
 

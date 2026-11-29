@@ -12,8 +12,6 @@
 //   panel.Open() 대신 PanelBlurBackdrop.CaptureThenOpen(panel) 을 호출.
 //   패널이 닫히면(OnClosedEvent) 배경도 자동으로 숨고 RT 를 반납한다.
 //
-// [사용처]
-//   - Church/ChurchPanel.OpenFromNode() — 교회 진입 시 배경 블러
 // ============================================================
 
 using System;
@@ -61,8 +59,9 @@ public class PanelBlurBackdrop : MonoBehaviour
         }
 
         if (_routine != null) StopCoroutine(_routine);
-        if (isActiveAndEnabled) _routine = StartCoroutine(CaptureThenOpenRoutine());
-        else _owner.Open(); // 비활성 폴백 (블러 없이)
+        // 배치 모드에서는 렌더 프레임을 기다리는 코루틴이 재개되지 않는다.
+        if (isActiveAndEnabled && !Application.isBatchMode) _routine = StartCoroutine(CaptureThenOpenRoutine());
+        else _owner.Open();
     }
 
     /// <summary>패널이 그려지기 전 프레임(=뒤 화면)을 캡처·블러해 배경에 깔고 패널을 연다.</summary>

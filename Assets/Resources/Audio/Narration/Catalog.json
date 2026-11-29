@@ -791,6 +791,105 @@
       "sourceKo": "현장 기록 갱신: 선택 경로가 수첩에 추가되었습니다.",
       "koResource": "Audio/Narration/ko/fixed_cad1170358",
       "enResource": ""
+    },
+    {
+      "id": "clue_da0e620ad8",
+      "aliases": [
+        "clue_da0e620ad8"
+      ],
+      "sourceKo": "찢어진 바구니\n찢어진 바구니가 발견된다. 안쪽에서는 평범한 약초와 열매, 땔감이 쏟아져 있다.",
+      "koResource": "Audio/Narration/ko/clue_da0e620ad8",
+      "enResource": ""
+    },
+    {
+      "id": "clue_49af176a43",
+      "aliases": [
+        "clue_49af176a43"
+      ],
+      "sourceKo": "돌을 둘러놓은 비탈\n천막 뒤 비탈에 낮은 돌테두리가 몇 겹으로 이어져 있다. 흙에는 최근 손질한 자국이 있고 덩굴이 잡아매어져 있다.",
+      "koResource": "Audio/Narration/ko/clue_49af176a43",
+      "enResource": ""
+    },
+    {
+      "id": "clue_c66d12bc87",
+      "aliases": [
+        "clue_c66d12bc87"
+      ],
+      "sourceKo": "나뭇가지로 덮은 바위 틈\n전투가 끝난 자리의 바위 틈에 마른 가지로 덮은 구덩이가 있다. 안쪽 자루에는 견과와 말린 과일이 남아 있다.",
+      "koResource": "Audio/Narration/ko/clue_c66d12bc87",
+      "enResource": ""
+    },
+    {
+      "id": "clue_306adad26b",
+      "aliases": [
+        "clue_306adad26b"
+      ],
+      "sourceKo": "나뭇가지로 덮은 바위 틈\n바위 틈에 마른 가지로 덮은 구덩이가 있다. 안쪽 자루에는 견과와 말린 과일이 남아 있다.",
+      "koResource": "Audio/Narration/ko/clue_306adad26b",
+      "enResource": ""
+    },
+    {
+      "id": "clue_a2cf4a74cd",
+      "aliases": [
+        "clue_a2cf4a74cd"
+      ],
+      "sourceKo": "밧줄에 매단 뿔\n야영지 가장자리에 높게 묶은 밧줄과 뿔이 걸려 있다. 밧줄에는 손때 묻은 매듭이 여러 개 남아 있다.",
+      "koResource": "Audio/Narration/ko/clue_a2cf4a74cd",
+      "enResource": ""
+    },
+    {
+      "id": "clue_9022c31472",
+      "aliases": [
+        "clue_9022c31472"
+      ],
+      "sourceKo": "길목의 낮은 장벽\n협곡의 좁은 길목에 통나무와 돌로 쌓은 낮은 장벽이 있다. 바깥쪽 끝은 정리되어 있고 안쪽은 비어 있다.",
+      "koResource": "Audio/Narration/ko/clue_9022c31472",
+      "enResource": ""
+    },
+    {
+      "id": "clue_8161e70503",
+      "aliases": [
+        "clue_8161e70503"
+      ],
+      "sourceKo": "숲을 향한 목책\n천막 바깥에서 숲을 향해 세워진 목책이 확인된다. 목책 위쪽 끝에는 흰 천 조각이 묶여 있다.",
+      "koResource": "Audio/Narration/ko/clue_8161e70503",
+      "enResource": ""
+    },
+    {
+      "id": "clue_b9261922cb",
+      "aliases": [
+        "clue_b9261922cb"
+      ],
+      "sourceKo": "한 방향으로 이어진 바퀴 자국\n천막 사이로 같은 방향의 바퀴 자국과 운반 흔적이 겹쳐 있다. 짐 꾸러미가 길 안쪽으로 흩어져 있다.",
+      "koResource": "Audio/Narration/ko/clue_b9261922cb",
+      "enResource": ""
+    },
+    {
+      "id": "clue_f9e27fcde5",
+      "aliases": [
+        "clue_f9e27fcde5"
+      ],
+      "sourceKo": "덮개로 가린 자리\n전투가 끝난 자리에서 나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.",
+      "koResource": "Audio/Narration/ko/clue_f9e27fcde5",
+      "enResource": ""
+    },
+    {
+      "id": "clue_296cd676a2",
+      "aliases": [
+        "clue_296cd676a2"
+      ],
+      "sourceKo": "덮개로 가린 자리\n나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.",
+      "koResource": "Audio/Narration/ko/clue_296cd676a2",
+      "enResource": ""
+    },
+    {
+      "id": "clue_f20047e1f2",
+      "aliases": [
+        "clue_f20047e1f2"
+      ],
+      "sourceKo": "남겨진 식량과 붕대\n길가에 마른 식량 자루와 절반 소모된 붕대 뭉치가 놓여 있다. 옆에는 물을 데운 흔적과 짚으로 덮은 자리가 있다.",
+      "koResource": "Audio/Narration/ko/clue_f20047e1f2",
+      "enResource": ""
     }
   ]
 }

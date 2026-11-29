@@ -31,17 +31,25 @@ public static class InspectorPlayerBuild
     [MenuItem("Tools/INSPECTOR/Build Windows Release")]
     public static void BuildWindowsRelease() => Run(BuildTarget.StandaloneWindows64, "Windows/INSPECTOR.exe");
 
+    [MenuItem("Tools/INSPECTOR/Build Web Release")]
+    public static void BuildWebRelease() => Run(BuildTarget.WebGL, "WebGL");
+
     private static void Run(BuildTarget target, string defaultOutput)
     {
         int exitCode = 1;
         string originalProduct = PlayerSettings.productName;
+        bool web = target == BuildTarget.WebGL;
+        var targetGroup = BuildPipeline.GetBuildTargetGroup(target);
+        var originalCompression = PlayerSettings.WebGL.compressionFormat;
+        var originalTemplate = PlayerSettings.WebGL.template;
+        bool originalFallback = PlayerSettings.WebGL.decompressionFallback;
         PropertyInfo architectureProperty = null;
         object originalArchitecture = null;
         try
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Stop Play Mode before building.");
-            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
+            if (!BuildPipeline.IsBuildTargetSupported(targetGroup, target))
                 throw new InvalidOperationException("Unity build support is not installed for " + target);
             foreach (string scene in Scenes)
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) == null)
@@ -49,7 +57,14 @@ public static class InspectorPlayerBuild
 
             ValidateRouteContent();
             string architecture = target == BuildTarget.StandaloneOSX ? "Universal" : "x86_64";
-            if (target == BuildTarget.StandaloneOSX)
+            if (web)
+            {
+                architecture = "WebAssembly";
+                PlayerSettings.WebGL.template = "PROJECT:Inspector";
+                PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+                PlayerSettings.WebGL.decompressionFallback = true;
+            }
+            else if (target == BuildTarget.StandaloneOSX)
             {
                 var settings = AppDomain.CurrentDomain.GetAssemblies()
                     .Select(a => a.GetType("UnityEditor.OSXStandalone.UserBuildSettings"))
@@ -70,7 +85,7 @@ public static class InspectorPlayerBuild
 
             // 회사명·앱 식별자·버전 등 저장 계약은 프로젝트 설정을 그대로 사용한다.
             PlayerSettings.productName = "INSPECTOR";
-            string output = Environment.GetEnvironmentVariable("INSPECTOR_BUILD_PATH");
+            string output = Environment.GetEnvironmentVariable(web ? "INSPECTOR_WEB_BUILD_PATH" : "INSPECTOR_BUILD_PATH");
             if (string.IsNullOrWhiteSpace(output)) output = Path.GetFullPath("Builds/" + defaultOutput);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -88,7 +103,7 @@ public static class InspectorPlayerBuild
                 unityVersion = Application.unityVersion,
                 product = PlayerSettings.productName,
                 version = PlayerSettings.bundleVersion,
-                bundleId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Standalone),
+                bundleId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.FromBuildTargetGroup(targetGroup)),
                 output = output,
                 development = (report.summary.options & BuildOptions.Development) != 0,
                 errors = report.summary.totalErrors,
@@ -97,11 +112,11 @@ public static class InspectorPlayerBuild
                 scenes = Scenes,
                 completedUtc = DateTime.UtcNow.ToString("O")
             };
-            string reportPath = Environment.GetEnvironmentVariable("INSPECTOR_BUILD_REPORT");
+            string reportPath = Environment.GetEnvironmentVariable(web ? "INSPECTOR_WEB_BUILD_REPORT" : "INSPECTOR_BUILD_REPORT");
             if (string.IsNullOrWhiteSpace(reportPath)) reportPath = Path.Combine(Path.GetDirectoryName(output), "build-report.json");
             Directory.CreateDirectory(Path.GetDirectoryName(reportPath));
             File.WriteAllText(reportPath, JsonUtility.ToJson(record, true));
-            exitCode = report.summary.result == BuildResult.Succeeded ? 0 : 1;
+            exitCode = report.summary.result == BuildResult.Succeeded && report.summary.totalErrors == 0 ? 0 : 1;
             Debug.Log("[InspectorPlayerBuild] " + record.result + " — " + target + ", development=" + record.development);
         }
         catch (Exception exception)
@@ -111,6 +126,12 @@ public static class InspectorPlayerBuild
         finally
         {
             PlayerSettings.productName = originalProduct;
+            if (web)
+            {
+                PlayerSettings.WebGL.template = originalTemplate;
+                PlayerSettings.WebGL.compressionFormat = originalCompression;
+                PlayerSettings.WebGL.decompressionFallback = originalFallback;
+            }
             if (architectureProperty != null && originalArchitecture != null)
                 architectureProperty.SetValue(null, originalArchitecture);
             if (Application.isBatchMode) EditorApplication.Exit(exitCode);

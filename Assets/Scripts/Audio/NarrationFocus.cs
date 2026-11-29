@@ -29,7 +29,12 @@ public sealed class NarrationFocus : MonoBehaviour, IPointerEnterHandler, IPoint
 
     public void OnPointerEnter(PointerEventData data) { _hovered = true; Read(); }
     public void OnPointerExit(PointerEventData data) { _hovered = false; if (!_selected) NarrationPlayer.Stop(this); }
-    public void OnSelect(BaseEventData data) { _selected = true; Read(); }
+    public void OnSelect(BaseEventData data)
+    {
+        _selected = true;
+        if (data is GameplayInputGate.InitialFocusEvent && NarrationPlayer.IsPlaying) return;
+        Read();
+    }
     public void OnDeselect(BaseEventData data) { _selected = false; if (!_hovered) NarrationPlayer.Stop(this); }
     private void OnDisable() { _hovered = _selected = false; NarrationPlayer.Stop(this); }
 }

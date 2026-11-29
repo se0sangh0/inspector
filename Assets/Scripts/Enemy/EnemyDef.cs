@@ -7,6 +7,7 @@ public class EnemyDef
     public string displayName;
     public string tier;        // "Weak" / "Normal" / "Boss"
     public int    maxHp;
+    public int    tutorialMaxHp;
     public int    attackPower;
     public int    attackCost;
     public string skillId;     // (구) 단일 스킬 — 호환을 위해 보존

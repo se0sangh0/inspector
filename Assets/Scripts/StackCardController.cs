@@ -151,6 +151,8 @@ public class StackCardController : MonoBehaviour
         currentNumber = number;
         stackDelta    = number;
 
+        ConfigureCardLayout();
+
         // 소유자 역할 기반으로 스택 타입 설정
         stackType = (StackType)(int)cardOwner.role;
 
@@ -160,9 +162,11 @@ public class StackCardController : MonoBehaviour
             numberText.text      = number > 0 ? $"+{number}" : $"{number}";
             numberText.color     = StackCardArt.NumberColor;
             numberText.fontStyle = TMPro.FontStyles.Bold;
-            // 카드 안에서 숫자 강조하되 아이콘/설명 공간 확보 위해 축소 + 카드 정중앙 배치. (2026-06-09 디자인 보정)
-            numberText.enableAutoSizing = false;
-            numberText.fontSize         = 54f;
+            // 가로로 넓은 손패에서 3자리 값도 중앙에 맞도록 자동 축소를 허용한다.
+            numberText.enableAutoSizing = true;
+            numberText.fontSizeMax      = 68f;
+            numberText.fontSizeMin      = 34f;
+            numberText.alignment        = TextAlignmentOptions.Center;
         }
 
         // 역할 뱃지 — 문구(딜/탱/힐) 대신 아이콘 표시 (검=딜 / 방패=탱 / 하트=힐). (2026-06-09)
@@ -183,8 +187,10 @@ public class StackCardController : MonoBehaviour
         {
             descText.text  = number > 0 ? Loc.Tr("스택 증가") : Loc.Tr("스택 감소");
             descText.color = CardDescColor;
-            descText.enableAutoSizing = false; // 먼저 고정 해제
-            descText.fontSize = 18f;           // 기준(한국어) 크기 18
+            descText.enableAutoSizing = true;
+            descText.fontSizeMax = 20f;
+            descText.fontSizeMin = 16f;
+            descText.alignment = TextAlignmentOptions.Center;
             Loc.AutoFit(descText);             // 영어("Stack Down" 등)가 더 길어도 카드 안에 맞게 자동 축소
         }
 
@@ -208,6 +214,51 @@ public class StackCardController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 부모가 약 246×156 카드로 배치할 때의 공통 영역을 잡는다.
+    /// 카드 배경·역할별 아이콘과 동작 로직은 SetupCard의 기존 흐름을 유지한다.
+    /// </summary>
+    private void ConfigureCardLayout()
+    {
+        if (numberText != null)
+        {
+            var rect = numberText.rectTransform;
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(0f, 8f);
+            rect.sizeDelta = new Vector2(208f, 88f);
+        }
+        if (roleText != null)
+        {
+            var rect = roleText.rectTransform;
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(8f, -8f);
+            rect.sizeDelta = new Vector2(40f, 40f);
+            roleText.alignment = TextAlignmentOptions.Center;
+            var roleIcon = EnsureRoleIcon(roleText);
+            if (roleIcon != null)
+            {
+                var iconRect = roleIcon.rectTransform;
+                iconRect.anchorMin = Vector2.zero;
+                iconRect.anchorMax = Vector2.one;
+                iconRect.offsetMin = Vector2.zero;
+                iconRect.offsetMax = Vector2.zero;
+            }
+        }
+        if (descText != null)
+        {
+            var rect = descText.rectTransform;
+            rect.anchorMin = new Vector2(0.5f, 0f);
+            rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.pivot = new Vector2(0.5f, 0f);
+            rect.anchoredPosition = new Vector2(0f, 8f);
+            rect.sizeDelta = new Vector2(208f, 32f);
+        }
+    }
+
     /// <summary>손패 한도 초과 시 호출 — 시각 마킹(황금색), 턴 종료 시 랜덤 파괴 대상.</summary>
     public void SetPendingDiscard(bool pending)
     {
@@ -225,6 +276,7 @@ public class StackCardController : MonoBehaviour
     /// <summary>카드 클릭 — 지정/취소 토글 (2026-06-08 발라트로식). 다중 선택 가능.</summary>
     void OnCardClicked()
     {
+        if (!GameplayInputGate.CanUseFieldControls) return;
         if (isUsed) return;
 
         // PlayerCardPlay 페이즈에서만 지정/취소 가능.

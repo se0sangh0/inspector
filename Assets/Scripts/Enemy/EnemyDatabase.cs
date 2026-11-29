@@ -41,13 +41,16 @@ public class EnemyDatabase : Singleton<EnemyDatabase>
     }
 
     /// JSON → 런타임 EnemyData 인스턴스 생성. enemySprite 까지 박아준다.
-    public static EnemyData CreateRuntimeEnemy(EnemyDef def)
+    public static EnemyData CreateRuntimeEnemy(EnemyDef def) => CreateRuntimeEnemy(def, isTutorial: false);
+
+    public static EnemyData CreateRuntimeEnemy(EnemyDef def, bool isTutorial)
     {
         var e = ScriptableObject.CreateInstance<EnemyData>();
         e.id          = def.id;
         e.displayName = def.displayName;
         e.tier        = ParseTier(def.tier);
-        e.maxHp       = def.maxHp > 0 ? def.maxHp : 50;
+        int maxHp = isTutorial && def.tutorialMaxHp > 0 ? def.tutorialMaxHp : def.maxHp;
+        e.maxHp       = maxHp > 0 ? maxHp : 50;
         e.attackPower = def.attackPower;
         e.attackCost  = def.attackCost;
         e.skillId     = def.skillId;

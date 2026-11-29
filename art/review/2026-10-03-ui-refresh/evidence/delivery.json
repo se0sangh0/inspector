@@ -1,0 +1,103 @@
+{
+  "layoutProposalAppliedToGame": true,
+  "actualGameChange": "Compact sidebar, live party summary, retained detail accordions, thin role-stack/turn bar, wide hand cards, actor HP below bars and visible boss name. Real room art and gameplay order retained.",
+  "changedSourceFiles": [
+    "Assets/Scripts/DefaultSetting.cs",
+    "Assets/Scripts/StackCardController.cs",
+    "Assets/Scripts/UI/BattleCardView.cs",
+    "Assets/Scripts/UI/LeftPanelView.cs",
+    "Assets/Scripts/UI/LeftPanelToggle.cs",
+    "Assets/Scripts/UI/BattleHudTheme.cs",
+    "Assets/Scripts/UI/BattleHudLayout.cs",
+    "Assets/Scripts/UI/BattleHudPartySummary.cs",
+    "Assets/Scripts/UI/BattleHudTheme.cs.meta",
+    "Assets/Scripts/UI/BattleHudLayout.cs.meta",
+    "Assets/Scripts/UI/BattleHudPartySummary.cs.meta"
+  ],
+  "sourceVerificationBasis": "Previously verified 4683-file source snapshot, current source hashes of the eight scoped C# files and three new .meta files, and complete rehash of the local validation counterparts. No claim of a fresh full reread of unrelated cloud-placeholder source assets.",
+  "sourceAssetCount": 4689,
+  "sourceMismatches": [],
+  "nativeGuiVerified": true,
+  "nativeLanguages": [
+    "Korean",
+    "English",
+    "TraditionalChinese"
+  ],
+  "nativeResolutions": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "nativeCases": [
+    "Card select/deselect and live stack restoration",
+    "Settings and notebook open/close in three languages",
+    "Sidebar collapse/restore by actual mouse clicks",
+    "Party details and scroll to the fourth member",
+    "Crow HP and life countdown placement",
+    "Harvest updates actor HP and sidebar summary together",
+    "Real turn-one action loop, turn-two redraw and layout preservation",
+    "Deck detail summary by mouse and scrolling"
+  ],
+  "nativeFixtureVersions": {
+    "languageAndNotebook": "v9 English/Traditional Chinese, v11 Korean; final HUD source matches, apart from the later always-visible tab in v9",
+    "collapseSmallResolutionCrowHarvest": "v10; final production HUD sources",
+    "normalTurnLoop": "v11; final production sources, QA pause removed"
+  },
+  "scenarioInjected": true,
+  "isolatedSaveProfile": true,
+  "normalTenFloorCompletion": false,
+  "headlessChecks": 47,
+  "headlessFailures": 0,
+  "headlessErrors": 0,
+  "runtimeErrorMatches": {
+    "NullReferenceException": 0,
+    "MissingReferenceException": 0,
+    "Exception": 0,
+    "Unicode value": 0
+  },
+  "normalBuild": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/\u1102\u1162 \u1103\u1173\u1105\u1161\u110b\u1175\u1107\u1173/\u1100\u116c\u110b\u1175\u1110\u1161\u11b7\u1109\u1161\u1100\u116e\u11a8/\u1100\u116c\u110b\u1175\u1110\u1161\u11b7\u1109\u1161\u1100\u116e\u11a8_\u1100\u1175\u11ba\u1112\u1165\u1107\u1173/Builds/2026-10-03_BattleUI_Applied/macOS/INSPECTOR.app",
+  "development": false,
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "buildErrors": 0,
+  "buildWarnings": 18,
+  "codesignVerified": true,
+  "qaHarnessPresent": false,
+  "assemblySha256": "1ca6837c6a822f946404c7921a734f3015a8dd85f39299df009963ea2e17ea04",
+  "zip": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/\u1102\u1162 \u1103\u1173\u1105\u1161\u110b\u1175\u1107\u1173/\u1100\u116c\u110b\u1175\u1110\u1161\u11b7\u1109\u1161\u1100\u116e\u11a8/\u1100\u116c\u110b\u1175\u1110\u1161\u11b7\u1109\u1161\u1100\u116e\u11a8_\u1100\u1175\u11ba\u1112\u1165\u1107\u1173/Builds/2026-10-03_BattleUI_Applied/INSPECTOR-BattleUI-macOS-Universal.zip",
+  "zipFiles": 453,
+  "zipBytes": 192202898,
+  "zipSha256": "a2c84a59e87ed914e2dc363b4ecf039db6fb1623aec0770e00bd61ee5febcdc6",
+  "zipIntegrity": true,
+  "previewVerified": {
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "horizontalOverflow": false,
+    "assetErrors": 0,
+    "compareModes": 3,
+    "cardSelectionFeedback": true,
+    "viewportReset": true
+  },
+  "sourceChangesVerifiedAfterBuild": true,
+  "commitPushDeployPerformed": false,
+  "sourceMismatchesAfterBuild": [],
+  "actualPreviewImageLoaded": {
+    "width": 1280,
+    "height": 776
+  }
+}

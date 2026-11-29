@@ -38,6 +38,7 @@ public enum RunRecordType
 /// <summary>사건 기록 한 건. 추가 전용 — 생성 후 수정하지 않는다.</summary>
 public class RunRecordEntry
 {
+    public string clueId;
     public RunRecordType type;
     public int    floor;                 // 사건이 일어난 층 (1-base, 불명이면 0)
     public int    node;                  // 노드 선택 위치 (왼1/중2/오3, 0=미상) — 수첩 '제 N구역'
@@ -58,6 +59,51 @@ public class RunRecord
     private readonly HashSet<string> _dedupKeys = new();
 
     public IReadOnlyList<RunRecordEntry> Entries => _entries;
+
+    public RunRecord Clone()
+    {
+        var copy = new RunRecord { SoulstoneGained = SoulstoneGained };
+        foreach (string key in _dedupKeys) copy._dedupKeys.Add(key);
+        foreach (var entry in _entries)
+            copy._entries.Add(new RunRecordEntry
+            {
+                type = entry.type, floor = entry.floor, node = entry.node,
+                clueId = entry.clueId, title = entry.title,
+                lines = new List<LocalizedMessage>(entry.lines)
+            });
+        return copy;
+    }
+
+    public bool AttachObservation(int floor, int node, FieldObservation observation)
+    {
+        for (int i = _entries.Count - 1; i >= 0; i--)
+        {
+            var entry = _entries[i];
+            if (entry.floor != floor || entry.node != node ||
+                (entry.type != RunRecordType.BattleResolved && entry.type != RunRecordType.LocationRevealed)) continue;
+            if (!string.IsNullOrEmpty(entry.clueId)) return entry.clueId == observation.id;
+            entry.clueId = observation.id;
+            entry.lines.Add(Loc.Message(observation.notebookText));
+            return true;
+        }
+        return false;
+    }
+
+    public List<CoreClueRecordSnapshot> CaptureSource()
+    {
+        var snapshots = new List<CoreClueRecordSnapshot>();
+        foreach (var entry in _entries)
+        {
+            var snapshot = new CoreClueRecordSnapshot
+            {
+                type = (int)entry.type, floor = entry.floor, node = entry.node,
+                clueId = entry.clueId, title = entry.title?.CaptureSource()
+            };
+            foreach (var line in entry.lines) snapshot.lines.Add(line.CaptureSource());
+            snapshots.Add(snapshot);
+        }
+        return snapshots;
+    }
 
     /// <summary>시작 자금을 제외하고 이번 런에서 실제로 얻은 영혼석 누계.</summary>
     public int SoulstoneGained { get; private set; }

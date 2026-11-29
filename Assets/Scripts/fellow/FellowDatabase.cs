@@ -216,9 +216,8 @@ public class FellowDatabase : Singleton<FellowDatabase>
         f.attack1Anim   = def.attack1Anim;
         f.attack2Anim   = def.attack2Anim;
 
-        // 이름 생성 폐기 — 캐릭터 식별은 직업명(jobClass)으로 통일.
-        // UI 의 nameText 들이 displayName 을 그대로 읽으므로 여기서 한 번에 직업명으로 채움.
-        f.displayName = !string.IsNullOrEmpty(def.jobClass) ? def.jobClass : def.displayName;
+        // 화면에는 정의된 표시명을 쓰고, 표시명이 없는 이전 데이터만 직업 ID로 대체한다.
+        f.displayName = !string.IsNullOrEmpty(def.displayName) ? def.displayName : def.jobClass;
 
         // 합성 등 외부 지정 starLevel 우선, 없으면 def.starLevel (보통 1), 그것도 0 이하면 1
         f.starLevel     = starLevel > 0 ? starLevel : (def.starLevel > 0 ? def.starLevel : 1);

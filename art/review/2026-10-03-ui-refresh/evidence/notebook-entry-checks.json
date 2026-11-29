@@ -1,0 +1,30 @@
+{
+    "passed": 22,
+    "failed": 0,
+    "scenarioInjected": true,
+    "checks": [
+        "PASS Isolated run initializes",
+        "PASS Actual gameplay sidebar exists",
+        "PASS Existing sidebar click target is retained",
+        "PASS Notebook label follows Korean",
+        "PASS Notebook label fits its button in Korean",
+        "PASS Notebook label follows English",
+        "PASS Notebook label fits its button in English",
+        "PASS Notebook label follows TraditionalChinese",
+        "PASS Notebook label fits its button in TraditionalChinese",
+        "PASS Notebook label follows Korean",
+        "PASS Notebook label fits its button in Korean",
+        "PASS Notebook icon preserves pointer access",
+        "PASS Re-enabling the sidebar does not duplicate icons",
+        "PASS Existing sidebar button opens the actual investigator notebook",
+        "PASS Notebook blocks gameplay input",
+        "PASS Legacy numeric log remains closed",
+        "PASS Close hides the notebook and consumes its closing input",
+        "PASS Gameplay input returns after the close guard",
+        "PASS Reading leaves run records and combat HP unchanged",
+        "PASS Sidebar notebook entry respects the FirstAction guard",
+        "PASS Sidebar notebook entry respects the SecondAction guard",
+        "PASS Notebook entry returns during card selection"
+    ],
+    "errors": []
+}

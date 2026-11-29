@@ -13135,7 +13135,7 @@ PrefabInstance:
     - target: {fileID: 3021780264812277147, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b6f9a9f10f7f0455d9c5e6e1153a137b, type: 3}
+      objectReference: {fileID: 21300000, guid: 04fddd166ecb5e11bfb3c122b8cc96c3, type: 3}
     - target: {fileID: 3021780264812277147, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -13283,7 +13283,7 @@ PrefabInstance:
     - target: {fileID: 6045731221133948255, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b6f9a9f10f7f0455d9c5e6e1153a137b, type: 3}
+      objectReference: {fileID: 21300000, guid: 04fddd166ecb5e11bfb3c122b8cc96c3, type: 3}
     - target: {fileID: 6045731221133948255, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -13299,7 +13299,7 @@ PrefabInstance:
     - target: {fileID: 6642663290747954110, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: a8e760a3e95d5407b8df5bea4f34d9dc, type: 3}
+      objectReference: {fileID: 21300000, guid: 14c7168b55b45a95b7fcff3fc4c364b4, type: 3}
     - target: {fileID: 6642663290747954110, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -13335,7 +13335,7 @@ PrefabInstance:
     - target: {fileID: 9032362701847439404, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b6f9a9f10f7f0455d9c5e6e1153a137b, type: 3}
+      objectReference: {fileID: 21300000, guid: 04fddd166ecb5e11bfb3c122b8cc96c3, type: 3}
     - target: {fileID: 9032362701847439404, guid: 4877713b5e2a249c28229205d1d0839e, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -14817,10 +14817,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleBackground
   normalSpritePath: RemakeV1/Backgrounds/Battle_Canyon_Floor4_v1
-  bossSpritePath: BackGround/Battle_Boss
+  bossSpritePath: RemakeV1/FieldGuide/Sanctum
   worldBackground: {fileID: 1468175465}
   worldSortingOrder: -100
-  backgroundBrightness: 0.28
+  backgroundBrightness: 0.9
   normalBackgroundBrightness: 0.85
 --- !u!224 &1498114392 stripped
 RectTransform:

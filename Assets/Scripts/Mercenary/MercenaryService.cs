@@ -216,15 +216,27 @@ public class MercenaryService : Singleton<MercenaryService>
     // ----------------------------------------------------------
 
     /// <summary>예비대 동료를 파티 빈 슬롯에 합류시킨다. (만석이면 false)</summary>
-    public bool TryAssignReserveToParty(int reserveIndex)
+    public bool TryAssignReserveToParty(int reserveIndex) => TryAssignReserveToParty(reserveIndex, -1);
+
+    /// <summary>예비대 동료를 지정 슬롯에 배치한다. -1이면 첫 빈 슬롯을 사용한다.</summary>
+    public bool TryAssignReserveToParty(int reserveIndex, int targetSlot)
     {
         var f = GetReserve(reserveIndex);
         if (f == null) return false;
+        if (f.isDead) return false;
         if (PartyManager.Instance == null) return false;
         if (PartyManager.Instance.CompanionCount >= 4) return false;
 
+        if (targetSlot >= 0 && PartyManager.Instance.GetFellowAtSlot(targetSlot) != null) return false;
         _reserves.RemoveAt(reserveIndex);
-        PartyManager.Instance.RecruitFellow(f);
+        bool recruited = targetSlot >= 0
+            ? PartyManager.Instance.TryRecruitFellowAtSlot(f, targetSlot)
+            : PartyManager.Instance.TryRecruitFellow(f);
+        if (!recruited)
+        {
+            _reserves.Insert(reserveIndex, f);
+            return false;
+        }
         RecordRecruitment("파티 편성 — 교체", Loc.Message("{0} 예비대 → 파티 합류", RunSessionManager.GetNotebookFellowName(f)));
         return true;
     }
@@ -232,12 +244,16 @@ public class MercenaryService : Singleton<MercenaryService>
     /// <summary>파티 동료를 예비대로 빼낸다. (예비대 만석이면 false)</summary>
     public bool TryMovePartyToReserve(FellowData partyFellow)
     {
-        if (partyFellow == null) return false;
+        if (partyFellow == null || partyFellow.isDead || _reserves.Contains(partyFellow)) return false;
         if (ReservesFull) return false;
         if (PartyManager.Instance == null) return false;
 
-        PartyManager.Instance.RemoveFellow(partyFellow);
         _reserves.Add(partyFellow);
+        if (!PartyManager.Instance.TryDetachFellow(partyFellow))
+        {
+            _reserves.Remove(partyFellow);
+            return false;
+        }
         RecordRecruitment("파티 편성 — 교체", Loc.Message("{0} 파티 → 예비대 보관", RunSessionManager.GetNotebookFellowName(partyFellow)));
         return true;
     }
@@ -246,13 +262,18 @@ public class MercenaryService : Singleton<MercenaryService>
     public bool TrySwapPartyAndReserve(FellowData partyFellow, int reserveIndex)
     {
         var reserveFellow = GetReserve(reserveIndex);
-        if (partyFellow == null || reserveFellow == null) return false;
+        if (partyFellow == null || partyFellow.isDead || reserveFellow == null || reserveFellow.isDead) return false;
         if (PartyManager.Instance == null) return false;
 
-        PartyManager.Instance.RemoveFellow(partyFellow);
+        if (_reserves.Contains(partyFellow)) return false;
         _reserves.RemoveAt(reserveIndex);
         _reserves.Add(partyFellow);
-        PartyManager.Instance.RecruitFellow(reserveFellow);
+        if (!PartyManager.Instance.TryReplaceFellow(partyFellow, reserveFellow))
+        {
+            _reserves.Remove(partyFellow);
+            _reserves.Insert(reserveIndex, reserveFellow);
+            return false;
+        }
         RecordRecruitment("파티 편성 — 교체", Loc.Message("{0} ↔ {1} 교체", RunSessionManager.GetNotebookFellowName(partyFellow), RunSessionManager.GetNotebookFellowName(reserveFellow)));
         return true;
     }
@@ -282,6 +303,21 @@ public class MercenaryService : Singleton<MercenaryService>
             return false;
         }
 
+        // 사망 보관소나 다른 시스템이 소유한 동료는 합성 재료가 될 수 없다.
+        var activeParty = PartyManager.Instance?.GetActiveFellows();
+        if (inputs.Any(f => f.isDead || (!_reserves.Contains(f) && (activeParty == null || !activeParty.Contains(f)))))
+        {
+            Debug.Log("[Mercenary·합성] 실패 — 파티 또는 예비대에 없는 동료가 포함됨");
+            return false;
+        }
+
+        int reserveInputs = inputs.Count(f => _reserves.Contains(f));
+        if (_reserves.Count - reserveInputs + 1 > ReservesCapacity)
+        {
+            Debug.Log("[Mercenary·합성] 실패 — 결과를 보관할 예비대 슬롯이 없음");
+            return false;
+        }
+
         // 같은 성급 3명만 합성 가능 (기획 백로그 §4)
         int baseStar = inputs[0].starLevel;
         if (inputs.Any(f => f.starLevel != baseStar))
@@ -308,11 +344,21 @@ public class MercenaryService : Singleton<MercenaryService>
 
         result = FellowDatabase.CreateRuntimeFellow(def, resultAff, resultStar);
 
-        // 입력 3명 제거 — 예비대 우선 시도, 없으면 파티원으로 간주해 PartyManager 에서 제거
-        foreach (var f in inputs) RemoveFellowFromAnySource(f);
-
-        // 결과 예비대 추가
+        var reserveSnapshot = _reserves.ToList();
+        var partyInputs = activeParty == null
+            ? new List<FellowData>()
+            : inputs.Where(f => activeParty.Contains(f)).ToList();
+        foreach (var f in inputs.Where(f => _reserves.Contains(f))) _reserves.Remove(f);
         _reserves.Add(result);
+
+        // 파티 입력은 한 번에 분리해 중간 콜백으로 부분 상태를 노출하지 않는다.
+        if (partyInputs.Count > 0 && !PartyManager.Instance.TryDetachFellows(partyInputs))
+        {
+            _reserves.Clear();
+            _reserves.AddRange(reserveSnapshot);
+            result = null;
+            return false;
+        }
 
         Debug.Log($"┌─ [Mercenary·합성 성공] {baseStar}★ ×3 → {resultStar}★");
         Debug.Log($"│  입력: {string.Join(" / ", inputs.Select(f => $"{f.role}·{f.AffinityLabel}·{f.starLevel}★"))}");
@@ -322,11 +368,17 @@ public class MercenaryService : Singleton<MercenaryService>
         return true;
     }
 
-    /// <summary>예비대 우선 제거 → 없으면 파티원으로 간주해 PartyManager 에서 제거.</summary>
-    private void RemoveFellowFromAnySource(FellowData f)
+    internal const string LastReserveNotice = "마지막 동료는 방출하거나 판매할 수 없습니다.";
+
+    internal bool IsLastAvailableReserve(FellowData fellow)
+        => fellow != null && PartyManager.Instance != null && PartyManager.Instance.CompanionCount == 0 &&
+           _reserves.Count == 1 && _reserves[0] == fellow;
+
+    private bool RejectLastReserve(FellowData fellow)
     {
-        if (_reserves.Remove(f)) return;
-        if (PartyManager.Instance != null) PartyManager.Instance.RemoveFellow(f);
+        if (!IsLastAvailableReserve(fellow)) return false;
+        GameLog.Event(LastReserveNotice, LogCategory.Default);
+        return true;
     }
 
     /// <summary>
@@ -335,7 +387,7 @@ public class MercenaryService : Singleton<MercenaryService>
     /// </summary>
     public bool DismissReserve(FellowData fellow)
     {
-        if (fellow == null) return false;
+        if (fellow == null || RejectLastReserve(fellow)) return false;
         if (!_reserves.Remove(fellow)) return false;
 
         // 방출 트랜잭션 기록 (16-A §4: 예비대 방출·판매 시 RecruitmentResolved 한 건)
@@ -351,7 +403,7 @@ public class MercenaryService : Singleton<MercenaryService>
     /// </summary>
     public int TrySellReserve(FellowData fellow)
     {
-        if (fellow == null) return 0;
+        if (fellow == null || RejectLastReserve(fellow)) return 0;
         if (!_reserves.Remove(fellow)) return 0;
 
         int refund = Mathf.Max(1, fellow.recruitCost / 3);

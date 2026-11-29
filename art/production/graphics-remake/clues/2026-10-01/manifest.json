@@ -1,0 +1,60 @@
+{
+  "createdAt": "2026-10-01",
+  "assetType": "core_clue_illustrations_layer8",
+  "generatedWith": "built-in image_gen",
+  "sourceFile": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/_workspace/2026-10-01-core-clues/content-source.json",
+  "layer": 8,
+  "references": [
+    "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/Assets/Resources/RemakeV1/Clues/OBS_TORN_BASKET_v1.png",
+    "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/Assets/Resources/RemakeV1/Clues/OBS_COVERED_ROCK_GAP_v1.png"
+  ],
+  "assets": [
+    {
+      "id": "OBS_SHRINE_WHEEL_TRACKS",
+      "title": "한 방향으로 이어진 바퀴 자국",
+      "routeCatalogId": "FARM-A",
+      "file": "OBS_SHRINE_WHEEL_TRACKS_v1.png",
+      "absolutePath": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/art/production/graphics-remake/clues/2026-10-01/OBS_SHRINE_WHEEL_TRACKS_v1.png",
+      "sha256": "cc3b8b9a87f5c6d5a560f5699c024002a16f40c8bd6382bbb3659b1b2a957c54",
+      "size": [1024, 1536],
+      "sourceObjects": ["바퀴 자국", "운반 흔적", "짐 꾸러미"],
+      "sourceScreen": "천막 사이로 같은 방향의 바퀴 자국과 운반 흔적이 겹쳐 있다. 짐 꾸러미가 길 안쪽으로 흩어져 있다.",
+      "sourceNotebook": "주변 탐색 결과 한 방향으로 이어진 바퀴 자국과 운반 흔적을 확인함.",
+      "status": "generated_visual_review_passed_pending_root_review",
+      "visualReview": "Same-direction wheel tracks, hauling traces, and ordinary cargo bundles are legible in the central safe area; no people, creatures, text, shrine, or blood."
+    },
+    {
+      "id": "OBS_COVERED_SPACE",
+      "title": "덮개로 가린 자리",
+      "routeCatalogId": "FARM-B",
+      "file": "OBS_COVERED_SPACE_v1.png",
+      "absolutePath": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/art/production/graphics-remake/clues/2026-10-01/OBS_COVERED_SPACE_v1.png",
+      "sha256": "87c2db5bab4731d04b4b113288f78607d9adf11393956e5b7f4fd72e45037d3d",
+      "size": [1024, 1536],
+      "sourceObjects": ["나무", "덮개로 가린 공간", "좁은 출입구", "웅크린 자국"],
+      "sourceScreen": "전투가 끝난 자리에서 나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.",
+      "sourceNotebook": "주변 탐색 결과 덮개로 가린 공간과 좁아진 안쪽 출입구를 확인함.",
+      "status": "generated_visual_review_passed_pending_root_review",
+      "visualReview": "Branch-and-cloth cover, narrow dark entrance, and shallow ground impression are legible in the central safe area; no figures, creatures, text, or hidden interior."
+    },
+    {
+      "id": "OBS_FOOD_AND_BANDAGES",
+      "title": "남겨진 식량과 붕대",
+      "routeCatalogId": "FARM-C",
+      "file": "OBS_FOOD_AND_BANDAGES_v1.png",
+      "absolutePath": "/Users/seosangho/Library/CloudStorage/GoogleDrive-hirasawa224@gmail.com/내 드라이브/괴이탐사국/괴이탐사국_깃허브/art/production/graphics-remake/clues/2026-10-01/OBS_FOOD_AND_BANDAGES_v1.png",
+      "sha256": "e6408ac86f2de9079e37d1afb102cf0b6d083965478cdbe58979a8201d84d3d1",
+      "size": [1024, 1536],
+      "sourceObjects": ["마른 식량 자루", "절반 소모된 붕대 뭉치", "물을 데운 흔적", "짚으로 덮은 자리"],
+      "sourceScreen": "길가에 마른 식량 자루와 절반 소모된 붕대 뭉치가 놓여 있다. 옆에는 물을 데운 흔적과 짚으로 덮은 자리가 있다.",
+      "sourceNotebook": "주변 탐색 결과 잔여 식량·소모된 붕대, 물을 데운 흔적과 짚으로 덮은 자리를 확인함.",
+      "status": "generated_visual_review_passed_pending_root_review",
+      "visualReview": "Dry food sacks, partly used clean cloth bandages, heated-water trace, and straw-covered place are legible in the central safe area; no blood, figures, text, or added clue."
+    }
+  ],
+  "integration": "Not copied to Assets and not connected to runtime by this task.",
+  "unverified": [
+    "ROOT final selection and Unity sprite import are pending.",
+    "Runtime crop and screen display are not verified."
+  ]
+}

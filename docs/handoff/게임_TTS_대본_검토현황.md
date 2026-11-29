@@ -1,19 +1,27 @@
 # 게임 TTS 대본 검토 현황
 
-- 2026-09-27 현재: 정적 문안 87개 중 Claude 수정·원문 대조 검토 69개 완료, 18개 미완료.
-- Gemini 3.8 문단별 오타 검사 69개 완료. 이 중 띄어쓰기 지적 1건은 국립국어원 근거 대조로 원문을 유지했다.
-- Codex 의미 확인 68개 완료. `evt_unfamiliar_log_choice_0`은 같은 사건 본문의 시간 맥락을 추가해 Claude가 읽기 지시를 다시 확인해야 한다.
-- Algenib WAV 46개 제작·Unity 연결, 41개 미제작. 완성 WAV도 전체 발음 청취 검수는 미완료다.
-- Claude Opus 5.5·추론 최대 사용. 이전 세션 초기화 시각은 지났지만, 2026-09-28 현재 Claude Code 조직 구독 접근 차단과 웹 무료 계정의 Opus 사용 제한으로 중단됐다.
-- AI Studio 웹 TTS도 사용량 한도에 도달했다. 초기화 시각은 화면에 나오지 않았다.
-- 아래는 낭독 대본이다. 게임 화면 원문과 번역 키는 별도로 유지한다.
-- 영어 연출은 대본과 분리해서 AI Studio Style 입력란에 넣는다.
+2026년 10월 2일 현재 한국어 정적 내레이션 98개의 의미 검토와 WAV 제작·Unity 로드를 마쳤습니다.
+총 길이는 15분 47.92초입니다. 누락·형식·해시 오류, 완전 무음과 PCM 최대치 샘플은 없습니다.
+전체 발음·말투·잘림 청취 검수는 아직 하지 않았습니다.
+
+기존 87개에 2·5·8층 단서의 전투·비전투 문안 11개를 추가했습니다.
+새 11개는 하위 GPT 작업자와 Gemini 3.8로 한 문단씩 검토했고, 낭독 원문은 유지했습니다.
+Gemini의 띄어쓰기 제안 2건은 발음과 의미가 같아 승인 원문을 유지한 이유를 검토 기록에 남겼습니다.
+이전 의미 확인 68개와 후속 검토 19개는 보존했습니다. 새 Claude 호출은 하지 않았습니다.
+
+AI Studio 웹에서 Gemini 3.8 Flash TTS와 Algenib을 사용했습니다.
+각 클립의 대사·별도 연출·ID·다운로드 해시를 비교한 뒤 게임에 넣었습니다.
+API 키와 유료 업그레이드는 사용하지 않았습니다.
+
+영어 연출은 대사와 분리해 Style 입력란에 넣습니다.
+게임 화면 원문과 낭독 대본을 아래에서 구분합니다.
+[최신 빌드·검증·미확인 항목](핵심단서_2_5_8층_적용_2026-10-02.md)을 먼저 확인합니다.
 
 ## 의미 확인이 끝난 낭독 대본
 
 ### opening_01
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 이전 탐사 결과
@@ -35,7 +43,7 @@
 
 ### opening_02
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 후속 투입 통보
@@ -57,7 +65,7 @@
 
 ### combat_guide
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 전투 안내.
@@ -81,7 +89,7 @@
 
 ### route_R02-A
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 발자국이 남은 숲길
@@ -103,7 +111,7 @@
 
 ### route_R02-A_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 발자국이 남은 숲길
@@ -125,7 +133,7 @@
 
 ### route_R02-B
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 천막의 흔적
@@ -147,7 +155,7 @@
 
 ### route_R02-B_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 천막의 흔적
@@ -169,7 +177,7 @@
 
 ### route_R02-C
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 젖은 숲 가장자리
@@ -191,7 +199,7 @@
 
 ### route_R02-C_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 젖은 숲 가장자리
@@ -213,7 +221,7 @@
 
 ### route_R03-A
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 수레가 선 길
@@ -235,7 +243,7 @@
 
 ### route_R03-A_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 수레가 선 길
@@ -257,7 +265,7 @@
 
 ### route_R03-B
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 흰 천 표식
@@ -279,7 +287,7 @@
 
 ### route_R03-B_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 흰 천 표식
@@ -301,7 +309,7 @@
 
 ### route_R03-C
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 갈라진 비탈
@@ -323,7 +331,7 @@
 
 ### route_R03-C_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 갈라진 비탈
@@ -345,7 +353,7 @@
 
 ### route_FARM-A
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 왼편 밭가
@@ -367,7 +375,7 @@
 
 ### route_FARM-A_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 왼편 밭가
@@ -389,7 +397,7 @@
 
 ### route_FARM-B
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 마른 고랑 사잇길
@@ -411,7 +419,7 @@
 
 ### route_FARM-B_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 마른 고랑 사잇길
@@ -433,7 +441,7 @@
 
 ### route_FARM-C
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 오른편 밭고랑
@@ -455,7 +463,7 @@
 
 ### route_FARM-C_warning
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 오른편 밭고랑
@@ -477,7 +485,7 @@
 
 ### observation_OBS_TORN_BASKET
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 찢어진 바구니
@@ -497,7 +505,7 @@
 
 ### observation_OBS_FOREST_BARRICADE
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 숲을 향한 목책
@@ -517,7 +525,7 @@
 
 ### evt_cold_camp_intro
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 식어 있는 야영지
@@ -537,7 +545,7 @@
 
 ### evt_cold_camp_choice_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 휴식하기
@@ -555,7 +563,7 @@
 
 ### evt_cold_camp_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 일행은 화덕에 새 불을 지피고 잠시 쉰 뒤, 다시 나아간다.
@@ -573,7 +581,7 @@
 
 ### evt_cold_camp_choice_1
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 흩어져서 살펴보기
@@ -591,7 +599,7 @@
 
 ### evt_cold_camp_choice_1_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 일행이 흩어져 물건을 조사하던 중, 짐 뒤에 있던 괴생물체를 쫓아낸다. 회수한 물건에서 영혼석을 확보한다.
@@ -609,7 +617,7 @@
 
 ### evt_cold_camp_choice_2
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 지나치기
@@ -627,7 +635,7 @@
 
 ### evt_cold_camp_choice_2_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 일행은 기록에 없는 휴식처를 그대로 지나친다.
@@ -645,7 +653,7 @@
 
 ### evt_field_altar_intro
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 임시 상납소
@@ -665,7 +673,7 @@
 
 ### evt_field_altar_choice_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 영혼석을 바친다
@@ -683,7 +691,7 @@
 
 ### evt_field_altar_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “이상하리만큼 마음이 편해졌다. 그게 제일 이상했다.”
@@ -701,7 +709,7 @@
 
 ### evt_field_altar_choice_1
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 접수구를 뒤진다
@@ -719,7 +727,7 @@
 
 ### evt_field_altar_choice_1_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “앞사람의 상납분이다. 장부에는 이미 ‘수령 완료’라고 적혀 있었다.”
@@ -737,7 +745,7 @@
 
 ### evt_field_altar_choice_1_result_1
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “접수구 안쪽에서, 손이 아닌 것이 손목을 잡았다.”
@@ -755,7 +763,7 @@
 
 ### evt_field_altar_choice_2
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 무시한다
@@ -773,7 +781,7 @@
 
 ### evt_field_altar_choice_2_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 변화 없음.
@@ -791,7 +799,7 @@
 
 ### evt_supply_cache_intro
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 봉인된 보급 상자
@@ -811,7 +819,7 @@
 
 ### evt_supply_cache_choice_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 규정 해제 코드를 시도한다
@@ -829,7 +837,7 @@
 
 ### evt_supply_cache_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “코드가 맞았다. 당신이 이 코드를 어떻게 알고 있었는지는, 넘어가자.”
@@ -847,7 +855,7 @@
 
 ### evt_supply_cache_choice_0_result_1
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “‘권한 없음.’ 상자가 조금 더 단단해진 것 같다.”
@@ -865,7 +873,7 @@
 
 ### evt_supply_cache_choice_1
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 강제로 연다
@@ -883,7 +891,7 @@
 
 ### evt_supply_cache_choice_1_result_0
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “경첩이 아니라, 이빨이 부러지는 소리가 났다.”
@@ -901,7 +909,7 @@
 
 ### evt_supply_cache_choice_2
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 놓아둔다
@@ -919,7 +927,7 @@
 
 ### evt_crow_watcher_intro
 
-상태: 문단 검토 완료 · 음성 제작·Unity 연결, 청취 미검증
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 지켜보는 까마귀
@@ -939,7 +947,7 @@
 
 ### evt_crow_watcher_choice_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 먹이를 준다
@@ -957,7 +965,7 @@
 
 ### evt_crow_watcher_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “까마귀는 먹이를 먹지 않았다. 다만 세는 것을 멈추었다.”
@@ -975,7 +983,7 @@
 
 ### evt_crow_watcher_choice_1
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 쫓아낸다
@@ -993,7 +1001,7 @@
 
 ### evt_crow_watcher_choice_1_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “그것은 웃는 것처럼 울었다.”
@@ -1011,7 +1019,7 @@
 
 ### evt_crow_watcher_choice_2
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 마주 본다
@@ -1029,7 +1037,7 @@
 
 ### evt_crow_watcher_choice_2_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “까마귀 눈에 낫이 비쳤다. 이 방에는 낫이 없다.”
@@ -1047,7 +1055,7 @@
 
 ### evt_crow_watcher_choice_2_result_1
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “먼저 눈을 돌린 쪽은 당신이었다.”
@@ -1065,7 +1073,7 @@
 
 ### evt_scratch_marks_intro
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 벽에 새겨진 눈금
@@ -1085,7 +1093,7 @@
 
 ### evt_scratch_marks_choice_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 마지막 눈금을 긋는다
@@ -1103,7 +1111,7 @@
 
 ### evt_scratch_marks_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “마흔여덟째를 새긴다. 손끝에 전해지는 감촉이 낯설지 않다.”
@@ -1121,7 +1129,7 @@
 
 ### evt_scratch_marks_choice_0_result_1
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 마흔여덟째를 긋는다. 동료들이 한 걸음 물러선다.
@@ -1139,7 +1147,7 @@
 
 ### evt_scratch_marks_choice_1
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 흔적을 통째로 긁어 지운다
@@ -1157,7 +1165,7 @@
 
 ### evt_scratch_marks_choice_1_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “숫자가 사라진다. 모두가 안심한 표정이다. 나만 왠지 손끝이 허전하다.”
@@ -1175,7 +1183,7 @@
 
 ### evt_scratch_marks_choice_2
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 지나친다
@@ -1193,7 +1201,7 @@
 
 ### evt_deploy_order_intro
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 격리 해제 승인서
@@ -1213,7 +1221,7 @@
 
 ### evt_deploy_order_choice_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 서류를 챙긴다
@@ -1231,7 +1239,7 @@
 
 ### evt_deploy_order_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 주머니에 접어 넣는다. 문구 하나가 눈에 박힌다. ‘피험자는 절차에 동의하였으며, 기억 소거는 표준 규정에 따른 것임.’
@@ -1249,7 +1257,7 @@
 
 ### evt_deploy_order_choice_1
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 찢어 버린다
@@ -1267,7 +1275,7 @@
 
 ### evt_deploy_order_choice_1_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “찢는다. 또 찢는다. 종이 조각이 흩어진다. 동료가 묻는다. ‘뭐였어?’ 대답하지 않는다. 목구멍까지 올라온 말을 삼킨다.”
@@ -1285,7 +1293,7 @@
 
 ### evt_unfamiliar_log_intro
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 두 개의 진입 기록
@@ -1303,9 +1311,27 @@
 
 </details>
 
+### evt_unfamiliar_log_choice_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+세 시 사십칠 분 기록을 뜯어낸다
+```
+
+연출: Brief and decisive; low, even voice with no dramatic stress. Read 03:47 as “세 시 사십칠 분” and add no AM, PM, 새벽, or other modifier.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+03:47 기록을 뜯어낸다
+```
+
+</details>
+
 ### evt_unfamiliar_log_choice_0_result_0
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 “종이를 뜯어 주머니에 넣는다. 손이 떨린다. 내 서명은 분명한데, 내 기억은 아니다.”
@@ -1323,7 +1349,7 @@
 
 ### evt_unfamiliar_log_choice_1
 
-상태: 문단 검토 완료 · 음성 미제작
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
 ```text
 기록을 정독한다
@@ -1339,38 +1365,550 @@
 
 </details>
 
-## 맥락 보완 재검토 대기
+### evt_unfamiliar_log_choice_1_result_0
 
-### evt_unfamiliar_log_choice_0
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
 
-원문과 현재 낭독 초안: `03:47 기록을 뜯어낸다`
+```text
+“기록에 따르면 나는 뭔가를 ‘회수’했다. 회수물란은 비어 있다. 공란의 잉크 색이 주변보다 진하다. 누군가 지운 흔적이다.”
+```
 
-선택지 단독 요청에서 시간 읽기가 미확정으로 표시됐다. 같은 사건 본문에는 새벽 진입 기록임이 명확하고, 그 본문의 Claude 연출에는 03:47 읽기가 이미 있다. 사용자에게 세계관 결정을 다시 요청할 사안으로 처리하지 않고, 다음 Claude 호출에 본문 맥락을 함께 제공해 보류 지시를 해소한다. 보류 문구를 TTS 연출 입력에 넣지 않는다.
+연출: Quiet, clinical first-person report. Set the quoted '회수' slightly apart, as the record's word. Brief beat before the last line, then deliver it flat with no dramatic swell.
 
-## 아직 완료하지 못한 문단
+<details><summary>수정 전 원문</summary>
 
-- `evt_unfamiliar_log_choice_1_result_0`
-- `evt_forgotten_altar_intro`
-- `evt_forgotten_altar_choice_0`
-- `evt_forgotten_altar_choice_0_result_0`
-- `evt_forgotten_altar_choice_1_result_0`
-- `evt_forgotten_altar_choice_2_result_0`
-- `evt_hand_in_the_rift_intro`
-- `evt_hand_in_the_rift_choice_0`
-- `evt_hand_in_the_rift_choice_0_result_0`
-- `evt_hand_in_the_rift_choice_0_result_1`
-- `evt_hand_in_the_rift_choice_1_result_0`
-- `fixed_20c307a800`
-- `fixed_1068afeef1`
-- `fixed_eac2ac956e`
-- `fixed_9cc0efd378`
-- `fixed_caa001c01d`
-- `fixed_e6763c6eb0`
-- `fixed_cad1170358`
+```text
+“기록에 따르면 나는 뭔가를 ‘회수’했다. 회수물 란은 비어 있다. 공란의 잉크 색이 주변보다 진하다. 누군가 지운 흔적이다.”
+```
 
-## 검수 근거
+</details>
 
-- 개별 Claude 응답·실제 모델·해시: `_workspace/2026-09-27-game-tts/claude-revision/`
-- Gemini 원본 응답·실제 모델: `_workspace/2026-09-27-game-tts/gemini-script-qa/`
-- 의미 확인: `_workspace/2026-09-27-game-tts/codex-integration-review.json`
-- “마주 본다” 유지 근거: [국립국어원 온라인가나다](https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=98&pageIndex=1&qna_seq=327051)
+### evt_forgotten_altar_intro
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+잊힌 봉납 제단
+돌 제단 위, 말라붙은 핏자국이 영혼석 몇 점과 나란히 놓여 있다. 누군가 바치고 갔는지, 바치려다 도망쳤는지는 알 수 없다.
+```
+
+연출: Read the title as a brief heading, then pause. Calm, low, report-like delivery with restrained unease. Take a small beat at the comma in the last sentence and end flat, without emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+잊힌 봉납 제단
+돌 제단 위, 말라붙은 핏자국이 영혼석 몇 점과 나란히 놓여 있다. 누군가 바치고 갔는지, 바치려다 도망쳤는지는 알 수 없다.
+```
+
+</details>
+
+### evt_forgotten_altar_choice_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+피를 바친다
+```
+
+연출: Low, measured, restrained official-record delivery. Read the choice clearly and without dramatic emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+피를 바친다
+```
+
+</details>
+
+### evt_forgotten_altar_choice_0_result_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+“상처가 아물지 않는다. 대신 손안의 돌이 체온을 빨아들이듯 따뜻해진다.”
+```
+
+연출: Low, measured, restrained official-record delivery. Keep the contrast between the wound and the warming stone clear, with brief pauses between sentences.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+“상처가 아물지 않는다. 대신 손안의 돌이 체온을 빨아들이듯 따뜻해진다.”
+```
+
+</details>
+
+### evt_forgotten_altar_choice_1_result_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+“돌이 제단에 닿자 바스러진다. 동시에 상처가 거짓말처럼 사라진다. 다만, 기분 좋은 일은 아니다.”
+```
+
+연출: Low, measured, restrained official-record delivery. Use short pauses after each sentence and keep the final judgment flat.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+“돌이 제단에 닿자 바스러진다. 동시에 상처가 거짓말처럼 사라진다. 다만, 기분 좋은 일은 아니다.”
+```
+
+</details>
+
+### evt_forgotten_altar_choice_2_result_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+“당연한 거래처럼 보였다. 그게 더 신경 쓰인다.”
+```
+
+연출: Low, measured, restrained official-record delivery. Leave a brief pause between the two sentences, then end with restrained unease.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+“당연한 거래처럼 보였다. 그게 더 신경 쓰인다.”
+```
+
+</details>
+
+### evt_hand_in_the_rift_intro
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+갈라진 틈새의 손
+복도 벽에 난 균열, 그 틈새로 사람의 손이 뻗어 나와 있다. 손바닥을 위로 향한 채, 무언가를 기다리는 자세다.
+```
+
+연출: Read the title as a brief heading, then pause. Calm, low, report-like delivery with restrained unease. Keep the final sentence measured and observational.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+갈라진 틈새의 손
+복도 벽에 난 균열, 그 틈새로 사람의 손이 뻗어 나와 있다. 손바닥을 위로 향한 채, 무언가를 기다리는 자세다.
+```
+
+</details>
+
+### evt_hand_in_the_rift_choice_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+손을 잡는다
+```
+
+연출: Low, measured, restrained official-record delivery. Read the choice clearly without dramatic emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+손을 잡는다
+```
+
+</details>
+
+### evt_hand_in_the_rift_choice_0_result_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+“손이 부드럽게 돌을 쥐여주고 틈새 너머로 사라진다. 손바닥에 남은 온기. 사람 체온이다.”
+```
+
+연출: Low, measured, restrained official-record delivery. Keep the fragmentary rhythm and give the final sentence a quiet, matter-of-fact emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+“손이 부드럽게 돌을 쥐여주고 틈새 너머로 사라진다. 손바닥에 남은 온기. 사람 체온이다.”
+```
+
+</details>
+
+### evt_hand_in_the_rift_choice_0_result_1
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+“손이 움켜잡는다. 손목을 타고 올라온 한기가 머릿속 어딘가를 만진다. 놓아도, 만져진 기억은 남는다.”
+```
+
+연출: Low, measured, restrained official-record delivery. Use restrained unease and brief pauses between sentences; do not heighten the final line.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+“손이 움켜잡는다. 손목을 타고 올라온 한기가 머릿속 어딘가를 만진다. 놓아도, 만져진 기억은 남는다.”
+```
+
+</details>
+
+### evt_hand_in_the_rift_choice_1_result_0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+“손은 아직 기다리고 있다.”
+```
+
+연출: Low, measured, restrained official-record delivery. Keep the sentence quiet and unresolved, without dramatic emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+“손은 아직 기다리고 있다.”
+```
+
+</details>
+
+### fixed_20c307a800
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+전투 승리
+```
+
+연출: Low, measured, restrained official-record delivery. State the result clearly without celebratory emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+전투 승리
+```
+
+</details>
+
+### fixed_1068afeef1
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+임무 완수
+```
+
+연출: Low, measured, restrained official-record delivery. Read the completion status clearly and without triumphal emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+임무 완수
+```
+
+</details>
+
+### fixed_eac2ac956e
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+임무 실패
+```
+
+연출: Low, measured, restrained official-record delivery. State the failed status plainly without dramatic emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+임무 실패
+```
+
+</details>
+
+### fixed_9cc0efd378
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+성소로 향한다
+```
+
+연출: Low, measured, restrained official-record delivery. Read the route action clearly and without urgency.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+성소로 향한다
+```
+
+</details>
+
+### fixed_caa001c01d
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+그들은 무엇을 지키고 있었나.
+```
+
+연출: Low, measured, restrained official-record delivery. Keep the question quiet and unresolved, without dramatic emphasis.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+그들은 무엇을 지키고 있었나.
+```
+
+</details>
+
+### fixed_e6763c6eb0
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+이동 후보 3건이 확인되었습니다. 각 기록의 징조를 비교해 다음 경로를 선택하십시오.
+```
+
+연출: Low, measured, restrained official-record delivery. Keep the instruction clear and even, with a brief pause between sentences. Read '3건' naturally as '세 건'.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+이동 후보 3건이 확인되었습니다. 각 기록의 징조를 비교해 다음 경로를 선택하십시오.
+```
+
+</details>
+
+### fixed_cad1170358
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+현장 기록 갱신: 선택 경로가 수첩에 추가되었습니다.
+```
+
+연출: Low, measured, restrained official-record delivery. Keep the update factual and even.
+
+<details><summary>수정 전 원문</summary>
+
+```text
+현장 기록 갱신: 선택 경로가 수첩에 추가되었습니다.
+```
+
+</details>
+
+### clue_da0e620ad8
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+찢어진 바구니
+찢어진 바구니가 발견된다. 안쪽에서는 평범한 약초와 열매, 땔감이 쏟아져 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+찢어진 바구니
+찢어진 바구니가 발견된다. 안쪽에서는 평범한 약초와 열매, 땔감이 쏟아져 있다.
+```
+
+</details>
+
+### clue_49af176a43
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+돌을 둘러놓은 비탈
+천막 뒤 비탈에 낮은 돌테두리가 몇 겹으로 이어져 있다. 흙에는 최근 손질한 자국이 있고 덩굴이 잡아매어져 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+돌을 둘러놓은 비탈
+천막 뒤 비탈에 낮은 돌테두리가 몇 겹으로 이어져 있다. 흙에는 최근 손질한 자국이 있고 덩굴이 잡아매어져 있다.
+```
+
+</details>
+
+### clue_c66d12bc87
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+나뭇가지로 덮은 바위 틈
+전투가 끝난 자리의 바위 틈에 마른 가지로 덮은 구덩이가 있다. 안쪽 자루에는 견과와 말린 과일이 남아 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+나뭇가지로 덮은 바위 틈
+전투가 끝난 자리의 바위 틈에 마른 가지로 덮은 구덩이가 있다. 안쪽 자루에는 견과와 말린 과일이 남아 있다.
+```
+
+</details>
+
+### clue_306adad26b
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+나뭇가지로 덮은 바위 틈
+바위 틈에 마른 가지로 덮은 구덩이가 있다. 안쪽 자루에는 견과와 말린 과일이 남아 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+나뭇가지로 덮은 바위 틈
+바위 틈에 마른 가지로 덮은 구덩이가 있다. 안쪽 자루에는 견과와 말린 과일이 남아 있다.
+```
+
+</details>
+
+### clue_a2cf4a74cd
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+밧줄에 매단 뿔
+야영지 가장자리에 높게 묶은 밧줄과 뿔이 걸려 있다. 밧줄에는 손때 묻은 매듭이 여러 개 남아 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+밧줄에 매단 뿔
+야영지 가장자리에 높게 묶은 밧줄과 뿔이 걸려 있다. 밧줄에는 손때 묻은 매듭이 여러 개 남아 있다.
+```
+
+</details>
+
+### clue_9022c31472
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+길목의 낮은 장벽
+협곡의 좁은 길목에 통나무와 돌로 쌓은 낮은 장벽이 있다. 바깥쪽 끝은 정리되어 있고 안쪽은 비어 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+길목의 낮은 장벽
+협곡의 좁은 길목에 통나무와 돌로 쌓은 낮은 장벽이 있다. 바깥쪽 끝은 정리되어 있고 안쪽은 비어 있다.
+```
+
+</details>
+
+### clue_8161e70503
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+숲을 향한 목책
+천막 바깥에서 숲을 향해 세워진 목책이 확인된다. 목책 위쪽 끝에는 흰 천 조각이 묶여 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+숲을 향한 목책
+천막 바깥에서 숲을 향해 세워진 목책이 확인된다. 목책 위쪽 끝에는 흰 천 조각이 묶여 있다.
+```
+
+</details>
+
+### clue_b9261922cb
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+한 방향으로 이어진 바퀴 자국
+천막 사이로 같은 방향의 바퀴 자국과 운반 흔적이 겹쳐 있다. 짐 꾸러미가 길 안쪽으로 흩어져 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+한 방향으로 이어진 바퀴 자국
+천막 사이로 같은 방향의 바퀴 자국과 운반 흔적이 겹쳐 있다. 짐 꾸러미가 길 안쪽으로 흩어져 있다.
+```
+
+</details>
+
+### clue_f9e27fcde5
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+덮개로 가린 자리
+전투가 끝난 자리에서 나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+덮개로 가린 자리
+전투가 끝난 자리에서 나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.
+```
+
+</details>
+
+### clue_296cd676a2
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+덮개로 가린 자리
+나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+덮개로 가린 자리
+나무와 덮개로 가린 공간이 나타난다. 안쪽 출입구는 좁게 막혀 있고 바닥에 웅크린 자국이 남아 있다.
+```
+
+</details>
+
+### clue_f20047e1f2
+
+상태: 문단 검토 완료 · 음성 제작·Unity 로드 확인 · 청취 미확인
+
+```text
+남겨진 식량과 붕대
+길가에 마른 식량 자루와 절반 소모된 붕대 뭉치가 놓여 있다. 옆에는 물을 데운 흔적과 짚으로 덮은 자리가 있다.
+```
+
+연출: Low, measured, restrained official-record delivery. Pause briefly after the heading. No dramatization.
+
+<details><summary>게임 화면 원문</summary>
+
+```text
+남겨진 식량과 붕대
+길가에 마른 식량 자루와 절반 소모된 붕대 뭉치가 놓여 있다. 옆에는 물을 데운 흔적과 짚으로 덮은 자리가 있다.
+```
+
+</details>

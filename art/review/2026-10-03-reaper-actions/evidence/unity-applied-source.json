@@ -1,0 +1,134 @@
+{
+  "files": [
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Harvest.png",
+      "sha256": "eb08a217b7d1d6902d526bad150e8790d489a88900e227c37f2d1ac28f9a928b"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Harvest.png.meta",
+      "sha256": "bd1b1203ffb7c5fccaa5154f28a90a3b1f7dad8778bb0a36b5d2f1a28578a5a7"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Idle.png",
+      "sha256": "4fe2fd1db46a79fc4c6d7d873a8930983026e96b95c6995808d1acc0ff0cb09f"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Idle.png.meta",
+      "sha256": "892f5cd40c23489b99c4cca3ecb5a7ed7535073c542863583c40c66f4eadd980"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Portrait.png",
+      "sha256": "324637e9badc1da03a93b9b6939bdd445aa2c5f19c35ed74f4cc11aa2b08bbeb"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Portrait.png.meta",
+      "sha256": "d5969a2833c77a9406ba656b2d3ca7e29b24b7d09287158f8007f39e952027a2"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Summon.png",
+      "sha256": "165ec5e8677ff17551f2d323b47fdec16371e607461205ba9cb3f3b2614019a9"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Summon.png.meta",
+      "sha256": "2a9a0bbf70011e9acbf97e08725ac5c2016566ccf25c45986103318655c4ea38"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Swing.png",
+      "sha256": "59aff696f7313609a46256b8e3f4ed2b54a91961134dc91c33dcd9d4dd51e647"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Swing.png.meta",
+      "sha256": "c5cbe38b62500a935507592fc0b77478807aa954643515d0cc722184f6dfe1a9"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Teleport.png",
+      "sha256": "89190dde5833934c5b7535804b1ed8430f8cc65581c8c936872401bd7dc88b60"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper/Teleport.png.meta",
+      "sha256": "62a50eb48cd4a626323b004033aac5b1943832fe113912898ff69dbbda684f5a"
+    },
+    {
+      "path": "Assets/Resources/RemakeV1/Enemies/Reaper.meta",
+      "sha256": "0ed8153bf0d4faa6aff197b2018fecafc00d50e8a8e4b714fc483296caf980e0"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack1.anim",
+      "sha256": "274b94e596323e181ed15cd7fbd4f9017c6e057d53cf91e472a0e966b0300bec"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack1.anim.meta",
+      "sha256": "6d773d9dc1ebd3d0d0fbfc3cce872bdf2893f37b5d1dd51fffaf5721c560fc49"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack2.anim",
+      "sha256": "645a6495c161380078a49a2230a3556e17bece51ff0fee10837e6fa2d5c1409a"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack2.anim.meta",
+      "sha256": "12dfbbaeb850cff4ccc08a62e0e513d3f40fb9e268271d893dbbe56d0ce70d9c"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack3.anim",
+      "sha256": "5f3a1d043ff9cb9a2a90d53267898685593c7c097f28695e233d2e8487c906e7"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack3.anim.meta",
+      "sha256": "d70ea039d936c18841ee8986af25434f9dbccddd5194c1ef24fe5a1c4cf49931"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack4.anim",
+      "sha256": "80b5cdccc81034945c53f7e5af5b7a5bc3ea5f3d3568cb511f228173f97f927e"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Attack4.anim.meta",
+      "sha256": "130d0d6af777860d74068b5b6c33f1302e16897e04739ec6c545ba26e4722846"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Idle.anim",
+      "sha256": "169f21a3126e5ea49b96f468f24cc6abfc8957a55f2c1fc236dfed043fb4455f"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Idle.anim.meta",
+      "sha256": "9c0cee6a6710ab926c5ab9b97ff75da0a91eb5440ac51bb8a5d81d87b14499f3"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Reaper.controller",
+      "sha256": "c8e7e43e2bfad81ef62cdd3299b21ad8d2c85776c128eb9c28b06c7220650098"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper/Reaper.controller.meta",
+      "sha256": "859aaeff11310d005905879bbcf9d359d9652115271b3e6be309e98bb6136ac3"
+    },
+    {
+      "path": "Assets/Resources/Animators/Enemies/Reaper.meta",
+      "sha256": "1a6c657bd19d2b635b3f489ea21f684517f4a918db739b9b010270bfbd4ee0b0"
+    },
+    {
+      "path": "Assets/Resources/Data/enemies.json",
+      "sha256": "52b839350272d38225dd4b82c8629b62ef2cacbed8998d93d1982f8254373490"
+    },
+    {
+      "path": "Assets/Editor/ReaperVisualBuilder.cs",
+      "sha256": "831fb3c72786b63cae7b143083fd89558aae33ed58e5bbd5a9b329be709ad937"
+    },
+    {
+      "path": "Assets/Editor/ReaperVisualBuilder.cs.meta",
+      "sha256": "078f770f3e7fff4c54aa18eb2364aba5bfed6f988db06bc31b35ff3f0be0174e"
+    },
+    {
+      "path": "Assets/Scripts/DefaultSetting.cs",
+      "sha256": "aec122adc6b39323b881939f90ae63d67b628243be1dbaac4c4ce1291f0b0dba"
+    }
+  ],
+  "dataBeforeSha256": "b770500a929a41ac72a048936389ad5b4b95213678d14d17cd195792f3c917aa",
+  "changedEnemyFields": [
+    "animatorPath",
+    "spritePath",
+    "visualScale"
+  ],
+  "gameplayStatsChanged": false,
+  "qaHarnessCopiedToSource": false,
+  "formationInsetWorldUnits": 0.75,
+  "nativeGuiVerified": true
+}

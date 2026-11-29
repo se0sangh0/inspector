@@ -1,0 +1,27 @@
+{
+  "normalBuild": true,
+  "development": false,
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "codesignVerified": true,
+  "qaHarnessPresent": false,
+  "zip": "Builds/2026-10-03_Reaper_Clean/INSPECTOR-Reaper-macOS-Universal.zip",
+  "zipBytes": 192193397,
+  "zipFiles": 453,
+  "zipIntegrity": true,
+  "zipSha256": "2a955997ab698bd44f970c7ddc441271109e37cff082f3f2349096a8d64a1dad",
+  "sourceAssetsVerified": 4683,
+  "sourceAssetsChangedDuringBuild": [],
+  "nativeGuiVerified": true,
+  "nativeGuiEvidence": "art/review/2026-10-03-reaper-actions/evidence/unity-native-ui-verified.json",
+  "buildResult": "Succeeded",
+  "buildDiagnosticErrors": 0,
+  "buildWarnings": 1,
+  "buildDiagnostics": "No missing-meta or C# compiler errors in clean build or editor reopen.",
+  "sourceVerificationBasis": "Previously verified 4683-asset snapshot plus current DefaultSetting.cs; clone hashes match. Full source reread stopped on an unrelated Drive placeholder.",
+  "formationInsetIncluded": true,
+  "packageCacheFixEvidence": "art/review/2026-10-03-reaper-actions/evidence/unity-package-cache-fix.json",
+  "gameAssemblyUnchangedAfterCacheFix": true
+}

@@ -26,6 +26,8 @@
 // ============================================================
 
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -97,8 +99,11 @@ public class RecruitPanel : PanelBase
     // ----------------------------------------------------------
     private void RebuildAll()
     {
+        if (_toastRoutine != null) StopCoroutine(_toastRoutine);
+        _toastRoutine = null;
         RefreshHeader();
         RebuildCandidates();
+        ShowStockStatus();
     }
 
     private void RefreshHeader()
@@ -133,6 +138,8 @@ public class RecruitPanel : PanelBase
     // ----------------------------------------------------------
     private void RebuildCandidates()
     {
+        var selection = EventSystem.current?.currentSelectedGameObject;
+        bool restore = selection != null && candidatesParent != null && selection.transform.IsChildOf(candidatesParent);
         ClearCardList(_candidateCards);
         if (fellowCardPrefab == null || candidatesParent == null) return;
         if (MercenaryService.Instance == null) return;
@@ -147,6 +154,7 @@ public class RecruitPanel : PanelBase
             _candidateCards.Add(card);
         }
         RefreshCandidateButtonsAffordability();
+        if (restore && !GameplayInputGate.FocusFirst(candidatesParent)) GameplayInputGate.FocusFirst(transform);
     }
 
     private void RefreshCandidateButtonsAffordability()
@@ -159,6 +167,14 @@ public class RecruitPanel : PanelBase
             bool canAfford = f != null && SoulstoneManager.Instance.Amount >= f.recruitCost;
             _candidateCards[i].SetInteractable(canAfford);
         }
+    }
+
+    private void ShowStockStatus()
+    {
+        if (statusLabel == null) return;
+        var list = MercenaryService.Instance?.Candidates;
+        bool allHired = list != null && list.Count > 0 && list.All(candidate => candidate == null);
+        Loc.Set(statusLabel, allHired ? "모든 후보를 고용했습니다." : string.Empty);
     }
 
     // ----------------------------------------------------------
@@ -199,7 +215,7 @@ public class RecruitPanel : PanelBase
     private System.Collections.IEnumerator ClearToastAfter(float seconds)
     {
         yield return new WaitForSeconds(seconds);
-        if (statusLabel != null) statusLabel.text = string.Empty;
+        ShowStockStatus();
         _toastRoutine = null;
     }
 
@@ -220,7 +236,11 @@ public class RecruitPanel : PanelBase
     private static void ClearCardList(List<FellowCardView> list)
     {
         foreach (var c in list)
-            if (c != null) Destroy(c.gameObject);
+            if (c != null)
+            {
+                c.gameObject.SetActive(false);
+                Destroy(c.gameObject);
+            }
         list.Clear();
     }
 }

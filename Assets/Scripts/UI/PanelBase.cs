@@ -24,6 +24,10 @@ public abstract class PanelBase : MonoBehaviour
     /// <summary>패널이 완전히 닫힌 직후 발생. 메인 ↔ 서브 전환 등에서 외부 구독.</summary>
     public event System.Action OnClosedEvent;
 
+    private bool _openingOrOpen;
+    internal bool CoversGameplay => isActiveAndEnabled &&
+        (_openingOrOpen || (canvasGroup != null && canvasGroup.alpha > 0f));
+
     // SerializedObjectNotCreatableException 방지: SetActive(false) 호출 안 함.
     // 대신 CanvasGroup alpha=0 + blocksRaycasts=false 로 가시성·입력 모두 차단.
     protected virtual void Awake()
@@ -52,6 +56,7 @@ public abstract class PanelBase : MonoBehaviour
         }
 
         // 열리는 팝업/패널은 같은 부모 안에서 맨 앞(마지막 sibling)으로 — 좌패널 등에 가려지는 z-순서 버그 방지
+        _openingOrOpen = true;
         transform.SetAsLastSibling();
 
         if (canvasGroup != null)
@@ -65,6 +70,7 @@ public abstract class PanelBase : MonoBehaviour
             {
                 canvasGroup.interactable   = true;
                 canvasGroup.blocksRaycasts = true;
+                if (!GameplayInputGate.IsBlocked) GameplayInputGate.FocusFirst(transform);
             });
         }
         else
@@ -75,10 +81,12 @@ public abstract class PanelBase : MonoBehaviour
         // OnOpened 가 예외를 던져도 페이드/입력 상태는 유지 — 화면 잠금 방지
         try { OnOpened(); Loc.Localize(gameObject); }
         catch (System.Exception e) { Debug.LogException(e); }
+        if (canvasGroup == null && !GameplayInputGate.IsBlocked) GameplayInputGate.FocusFirst(transform);
     }
 
     public virtual void Close()
     {
+        _openingOrOpen = false;
         if (canvasGroup != null)
         {
             canvasGroup.DOKill();

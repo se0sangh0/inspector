@@ -1,0 +1,834 @@
+[
+  {
+    "file": "reaper_harvest_8f_v1.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 64.04,
+    "sha256": "b232f899025d71db872d405748e409a74127b091d41f7457b3594c5f0bfcdd1a",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          32,
+          80,
+          346,
+          512
+        ],
+        "edgePixelsAlpha128": 4,
+        "gutter12PixelsAlpha128": 101
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          18,
+          32,
+          384,
+          512
+        ],
+        "edgePixelsAlpha128": 19,
+        "gutter12PixelsAlpha128": 280
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          0,
+          102,
+          384,
+          512
+        ],
+        "edgePixelsAlpha128": 41,
+        "gutter12PixelsAlpha128": 627
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          0,
+          83,
+          351,
+          512
+        ],
+        "edgePixelsAlpha128": 26,
+        "gutter12PixelsAlpha128": 403
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          31,
+          0,
+          384,
+          449
+        ],
+        "edgePixelsAlpha128": 27,
+        "gutter12PixelsAlpha128": 521
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          0,
+          0,
+          384,
+          448
+        ],
+        "edgePixelsAlpha128": 61,
+        "gutter12PixelsAlpha128": 797
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          0,
+          0,
+          354,
+          474
+        ],
+        "edgePixelsAlpha128": 37,
+        "gutter12PixelsAlpha128": 330
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          14,
+          0,
+          332,
+          478
+        ],
+        "edgePixelsAlpha128": 3,
+        "gutter12PixelsAlpha128": 6
+      }
+    ]
+  },
+  {
+    "file": "reaper_harvest_8f_v2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 72.56,
+    "sha256": "eb08a217b7d1d6902d526bad150e8790d489a88900e227c37f2d1ac28f9a928b",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          58,
+          102,
+          323,
+          468
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          50,
+          59,
+          333,
+          467
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          25,
+          124,
+          348,
+          470
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          27,
+          84,
+          357,
+          470
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          36,
+          118,
+          369,
+          415
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          46,
+          113,
+          368,
+          419
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          63,
+          38,
+          347,
+          428
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          54,
+          74,
+          327,
+          433
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      }
+    ]
+  },
+  {
+    "file": "reaper_summon_8f_v1.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 65.04,
+    "sha256": "165ec5e8677ff17551f2d323b47fdec16371e607461205ba9cb3f3b2614019a9",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          19,
+          39,
+          357,
+          486
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          18,
+          40,
+          357,
+          486
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          16,
+          40,
+          355,
+          486
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          10,
+          40,
+          352,
+          486
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 5
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          17,
+          36,
+          356,
+          483
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          12,
+          36,
+          353,
+          483
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          12,
+          36,
+          354,
+          483
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          13,
+          36,
+          354,
+          483
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      }
+    ]
+  },
+  {
+    "file": "reaper_summon_8f_v2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 66.24,
+    "sha256": "337a6dfbb6c7dc9893a0eb8c52612fea246134437d702d1d96853472a3588701",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          42,
+          63,
+          363,
+          503
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 8
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          12,
+          63,
+          335,
+          503
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 6
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          24,
+          63,
+          342,
+          503
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 4
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          9,
+          63,
+          338,
+          501
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 7
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          38,
+          37,
+          371,
+          472
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          12,
+          37,
+          345,
+          471
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          12,
+          36,
+          349,
+          472
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          13,
+          36,
+          346,
+          472
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      }
+    ]
+  },
+  {
+    "file": "reaper_swing_8f_v1.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 61.32,
+    "sha256": "8ea8a99c8bfa0899a5e53de3307aaedc1ec70f841dcd0833544ec633bac99073",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          20,
+          29,
+          380,
+          511
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 333
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          3,
+          32,
+          382,
+          509
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 252
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          12,
+          7,
+          384,
+          511
+        ],
+        "edgePixelsAlpha128": 23,
+        "gutter12PixelsAlpha128": 630
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          0,
+          39,
+          367,
+          511
+        ],
+        "edgePixelsAlpha128": 24,
+        "gutter12PixelsAlpha128": 416
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          30,
+          108,
+          384,
+          474
+        ],
+        "edgePixelsAlpha128": 194,
+        "gutter12PixelsAlpha128": 2394
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          0,
+          107,
+          384,
+          474
+        ],
+        "edgePixelsAlpha128": 313,
+        "gutter12PixelsAlpha128": 3765
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          0,
+          16,
+          384,
+          492
+        ],
+        "edgePixelsAlpha128": 128,
+        "gutter12PixelsAlpha128": 1553
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          0,
+          27,
+          357,
+          492
+        ],
+        "edgePixelsAlpha128": 7,
+        "gutter12PixelsAlpha128": 47
+      }
+    ]
+  },
+  {
+    "file": "reaper_swing_8f_v2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 77.04,
+    "sha256": "59aff696f7313609a46256b8e3f4ed2b54a91961134dc91c33dcd9d4dd51e647",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          60,
+          112,
+          319,
+          452
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          56,
+          109,
+          330,
+          452
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          76,
+          93,
+          309,
+          457
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          17,
+          112,
+          342,
+          456
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          50,
+          130,
+          379,
+          402
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 64
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          82,
+          127,
+          367,
+          408
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          65,
+          53,
+          342,
+          414
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          52,
+          72,
+          317,
+          416
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      }
+    ]
+  },
+  {
+    "file": "reaper_teleport_8f_v1.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 62.11,
+    "sha256": "89190dde5833934c5b7535804b1ed8430f8cc65581c8c936872401bd7dc88b60",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          18,
+          27,
+          374,
+          495
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 6
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          18,
+          27,
+          381,
+          495
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 146
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          18,
+          28,
+          374,
+          494
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 14
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          17,
+          28,
+          355,
+          491
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          18,
+          27,
+          366,
+          486
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          16,
+          27,
+          381,
+          493
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 138
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          16,
+          27,
+          374,
+          493
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 4
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          17,
+          27,
+          373,
+          493
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 3
+      }
+    ]
+  },
+  {
+    "file": "reaper_teleport_8f_v2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentPercent": 63.44,
+    "sha256": "bcbe8d152e850c367b2ea51e6ef72db061925fd0b556ac352b443f5d43f4b109",
+    "frames": [
+      {
+        "frame": 1,
+        "bboxAlpha128": [
+          38,
+          33,
+          371,
+          480
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 2,
+        "bboxAlpha128": [
+          31,
+          35,
+          381,
+          480
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 149
+      },
+      {
+        "frame": 3,
+        "bboxAlpha128": [
+          30,
+          35,
+          378,
+          481
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 87
+      },
+      {
+        "frame": 4,
+        "bboxAlpha128": [
+          25,
+          35,
+          358,
+          473
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 5,
+        "bboxAlpha128": [
+          37,
+          21,
+          378,
+          457
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 129
+      },
+      {
+        "frame": 6,
+        "bboxAlpha128": [
+          32,
+          21,
+          384,
+          465
+        ],
+        "edgePixelsAlpha128": 6,
+        "gutter12PixelsAlpha128": 188
+      },
+      {
+        "frame": 7,
+        "bboxAlpha128": [
+          30,
+          20,
+          367,
+          467
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      },
+      {
+        "frame": 8,
+        "bboxAlpha128": [
+          25,
+          20,
+          362,
+          467
+        ],
+        "edgePixelsAlpha128": 0,
+        "gutter12PixelsAlpha128": 0
+      }
+    ]
+  }
+]

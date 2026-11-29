@@ -80,8 +80,9 @@ public class TutorialGuidePanel : MonoBehaviour
     public void Show(string message, TutorialManager.DialogueId id)
     {
         if (TutorialManager.Instance == null || !TutorialManager.Instance.IsTutorial) return;
-        if (messageText != null) messageText.text = message;
+        if (messageText != null) Loc.Set(messageText, message);
         SetVisible(true);
+        Loc.Localize(gameObject);
         ApplyHighlight(id);
     }
 

@@ -86,11 +86,11 @@
       "skillGroup": "광역",
       "targeting": "AllAllies",
       "effectType": "Harvest",
-      "power": 50,
+      "power": 35,
       "weight": 0,
       "costAmount": 0,
       "isRanged": true,
-      "description": "HP 50% 이하 시 1회 강제. 각 아군에게 50 데미지. 실드가 먼저 흡수하고, 실드 초과분 합계만큼 보스 HP를 회복한다.",
+      "description": "HP 50% 이하 시 1회 강제. 각 아군에게 35 데미지. 실드가 먼저 흡수하고, 실드 초과분 합계만큼 보스 HP를 회복한다.",
       "spritePath": ""
     },
     {

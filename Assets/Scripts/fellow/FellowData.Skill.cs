@@ -40,6 +40,7 @@ public partial class FellowData
     // ── 공개 프로퍼티 ────────────────────────────────────────────
     /// <summary>스킬이 하나 이상 배정되어 있는지 여부</summary>
     public bool HasSkills => _persistedSkillIds != null && _persistedSkillIds.Length > 0;
+    public event System.Action OnSkillsChanged;
 
     // ── 스킬 배정 ────────────────────────────────────────────────
     /// <summary>
@@ -50,6 +51,7 @@ public partial class FellowData
     {
         _persistedSkillIds = ids ?? new string[0];
         RefreshSkillInfo();
+        OnSkillsChanged?.Invoke();
     }
 
     // ── 스킬 초기화 (사망 시) ────────────────────────────────────
@@ -61,6 +63,7 @@ public partial class FellowData
     {
         _persistedSkillIds = new string[0];
         _skillSummary      = "(사망 — 스킬 초기화됨)";
+        OnSkillsChanged?.Invoke();
         Debug.Log($"[FellowData] {(!string.IsNullOrEmpty(displayName) ? displayName : positionStack.ToString())} 스킬 초기화 (사망)");
     }
 

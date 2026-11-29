@@ -66,6 +66,8 @@ public class LeftPanelToggle : MonoBehaviour
     // hover fade — Update 에서 목표 alpha 를 갱신, 현재 alpha 를 부드럽게 보간.
     private float _hoverAlphaTarget = 1f;
 
+    public void KeepTabVisible() => hoverRevealRadius = 0f;
+
     private void Awake()
     {
         if (panel == null) panel = transform.parent as RectTransform;
@@ -111,6 +113,13 @@ public class LeftPanelToggle : MonoBehaviour
             else            _blockGos.Add(p.gameObject);
         }
         _magicShop = FindFirstObjectByType<MagicStoneShopPanel>(FindObjectsInactive.Include);
+    }
+
+    // 사건 창은 씬 로드가 끝난 뒤 처음 진입할 때 만들어진다.
+    internal void TrackBlockingPanel(CanvasGroup group)
+    {
+        if (group != null && _blockCgs != null && !_blockCgs.Contains(group))
+            _blockCgs.Add(group);
     }
 
     private void Update()

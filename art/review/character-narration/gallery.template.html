@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캐릭터와 나레이션 · 괴이탐사국</title>
+<style>
+:root{color-scheme:light;--ink:#212723;--muted:#515e55;--rule:#c7cbc1;--paper:#f5f3eb;--accent:#285045}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(1184px,calc(100% - 64px));margin:auto}header{background:#1d302a;color:#faf7ea;border-bottom:4px solid #ab805b}
+.brand{margin:0;font-size:15px;color:#d3dbcd;font-weight:650}header .wrap{padding:27px 0 28px}h1{font:600 clamp(32px,4vw,50px)/1.2 "Nanum Myeongjo","AppleMyungjo",serif;letter-spacing:-.045em;margin:10px 0 0}
+nav{display:flex;gap:28px;margin-top:18px;border-bottom:1px solid var(--rule)}nav a{display:inline-block;text-decoration:none;color:var(--muted);padding:12px 1px 10px;border-bottom:3px solid transparent;font-weight:650}
+nav a[aria-current=page]{border-color:var(--accent);color:var(--ink)}nav small{font-size:.88em;margin-left:4px;font-variant-numeric:tabular-nums}
+main{padding-bottom:48px}h2{font-size:22px;margin:0 0 4px}section{padding-top:24px}.intro{color:var(--muted);margin:0;font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px}
+input[type=search],select{border:1px solid #9ca79b;border-radius:5px;background:#fffef8;color:var(--ink);font:inherit;padding:7px 11px;min-height:42px}
+input[type=search]{width:min(310px,100%)}label.check{font-size:14px;display:flex;gap:5px;align-items:center}.results{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px;align-items:start}
+.card,.entry{background:#fffdf6;border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-width:0}
+.specimen{height:142px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,#535f54,#35483f);border-bottom:1px solid var(--rule)}
+.specimen img{width:136px;height:136px;object-fit:contain;image-rendering:pixelated}.card-body,.entry{padding:16px}
+.kind,dt{font-weight:650;color:var(--accent);font-size:13px}
+h3{font-size:21px;line-height:1.34;margin:4px 0}code{font:12px/1.5 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+p{margin:11px 0}.card-body p,.sources,.entry p{font-size:14px}
+a{color:#264c41;text-underline-offset:3px}.sources{margin:8px 0 14px}
+details{border-top:1px solid #dde0d6;font-size:14px}summary{padding:9px 0;cursor:pointer;color:var(--accent);font-weight:600}ul{margin:0 0 12px;padding-left:18px}
+.entries{display:grid;gap:12px}.entry-top{display:flex;align-items:center;justify-content:space-between;gap:20px}.entry h3{font-size:19px}audio{width:min(295px,100%);max-width:100%;height:40px;flex-shrink:0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px 26px;border-top:1px solid #e1e3d9;padding-top:11px;margin:12px 0 0}dd{margin:3px 0 0;white-space:pre-line;font-size:15px}.remark{color:#7b452c}
+.empty{padding:36px 0;color:var(--muted)}[hidden]{display:none!important}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a45530;outline-offset:3px}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}.entry-top{flex-direction:column;align-items:stretch;gap:12px}.toolbar input[type=search]{width:100%}.results{margin-left:0}.entry audio{width:100%}header .wrap{padding:20px 0}nav{margin-top:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="brand">괴이탐사국</p><h1>캐릭터와 나레이션</h1></div></header>
+<main class="wrap">
+<nav aria-label="자료 종류"><a href="#characters">캐릭터 <small>{{CHARACTER_COUNT}}</small></a><a href="#narration">나레이션 <small>{{AUDIO_COUNT}}</small></a></nav>
+<section id="characters" aria-label="캐릭터"><h2>캐릭터 이미지</h2><p class="intro">전투에 사용하는 첫 대기 프레임과 캐릭터별 원본 시트를 확인할 수 있습니다.</p>
+<div class="toolbar"><input type="search" aria-label="캐릭터 검색" placeholder="캐릭터 이름, 직업, 파일명 검색"><select aria-label="캐릭터 구분"><option value="">동료와 적 전체</option>{{CHARACTER_OPTIONS}}</select><output class="results" aria-live="polite"></output></div>
+<div class="grid">{{CHARACTERS}}</div><p class="empty" hidden>조건에 맞는 캐릭터가 없습니다.</p></section>
+<section id="narration" aria-label="나레이션"><h2>한국어 나레이션</h2><p class="intro">총 {{DURATION}} · {{DIFFERENT}}개 항목에서 화면 문구와 낭독 대본을 비교할 수 있습니다.</p>
+<div class="toolbar"><input type="search" aria-label="나레이션 검색" placeholder="대사, 사건명, 음성 ID 검색"><select aria-label="재생 장면"><option value="">모든 장면</option>{{AUDIO_OPTIONS}}</select><label class="check"><input type="checkbox">문구가 다른 항목만</label><output class="results" aria-live="polite"></output></div>
+<div class="entries">{{NARRATION}}</div><p class="empty" hidden>조건에 맞는 나레이션이 없습니다.</p></section>
+</main>
+<script>
+const panels = [...document.querySelectorAll("main section")];
+function pauseWithin(container) {
+  container.querySelectorAll("audio").forEach(player => { if (!player.paused) player.pause(); });
+}
+function showSection() {
+  const active = panels.find(panel => "#" + panel.id === location.hash) || panels[0];
+  for (const panel of panels) {
+    panel.hidden = panel !== active;
+    if (panel.hidden) pauseWithin(panel);
+  }
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.hash === "#" + active.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+for (const panel of panels) {
+  const query = panel.querySelector("input[type=search]");
+  const group = panel.querySelector("select");
+  const changedOnly = panel.querySelector("input[type=checkbox]");
+  const items = [...panel.querySelectorAll(".item")];
+  const catalog = items.map(item => item.textContent.normalize("NFC").toLowerCase());
+  function filter() {
+    const search = query.value.trim().normalize("NFC").toLowerCase();
+    let count = 0;
+    items.forEach((item, index) => {
+      item.hidden = !catalog[index].includes(search) ||
+        (group.value !== "" && item.dataset.group !== group.value) ||
+        (changedOnly?.checked && item.dataset.diff !== "1");
+      if (item.hidden) pauseWithin(item);
+      else count++;
+    });
+    panel.querySelector(".empty").hidden = count > 0;
+    panel.querySelector("output").textContent = count + " / " + items.length + "개";
+  }
+  query.addEventListener("input", filter);
+  group.addEventListener("change", filter);
+  changedOnly?.addEventListener("change", filter);
+  filter();
+}
+document.addEventListener("play", event => {
+  if (event.target.tagName === "AUDIO") {
+    for (const player of document.querySelectorAll("audio")) {
+      if (player !== event.target && !player.paused) player.pause();
+    }
+  }
+}, true);
+for (const link of document.querySelectorAll("nav a")) {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    showSection();
+  });
+}
+window.addEventListener("popstate", showSection);
+window.addEventListener("hashchange", showSection);
+showSection();
+</script>
+</body></html>

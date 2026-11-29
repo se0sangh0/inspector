@@ -30,7 +30,7 @@ public class BattleResultScreen : MonoBehaviour
     // 패배(미사용) 경로만 자동 진행 유지. 승리는 아무 키/클릭 대기.
     private const float AutoAdvanceDelay = 2.5f;
 
-    private static readonly Color Gold = new Color(1f, 0.84f, 0.4f, 1f);
+    private static readonly Color Gold = BattleHudTheme.BronzeBright;
     private static readonly Color Red  = new Color(0.86f, 0.12f, 0.12f, 1f);
 
     public static void ShowVictory(int soulstone, System.Action onNext)
@@ -76,9 +76,7 @@ public class BattleResultScreen : MonoBehaviour
 
         var panel = NewImage("Panel", _victory.transform);
         var prt = panel.rectTransform; prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f); prt.pivot = new Vector2(0.5f, 0.5f); prt.sizeDelta = new Vector2(660, 460);
-        var p1 = Resources.Load<Sprite>("UI/panel_1");
-        if (p1 != null) { panel.sprite = p1; panel.type = Image.Type.Sliced; panel.color = Color.white; }
-        else panel.color = new Color(0.12f, 0.12f, 0.16f, 0.98f);
+        FieldGuideArt.Frame(panel);
         // 팝업(패널) 클릭 시 진행 — '다음으로' 버튼 대체 (기획자 피드백: 빈 공간 → 팝업 화면)
         var panelBtn = panel.gameObject.AddComponent<Button>(); panelBtn.transition = Selectable.Transition.None;
         panelBtn.onClick.AddListener(ProceedVictory);
@@ -144,6 +142,7 @@ public class BattleResultScreen : MonoBehaviour
     // 진행 — 아무 키/딤 클릭이 같은 경로 (중복은 activeSelf, 표시 직후 잔여 입력은 아밍 시각으로 차단)
     private void ProceedVictory()
     {
+        if (GameplayInputGate.IsBlocked) return;
         if (_victory == null || !_victory.activeSelf) return;
         if (Time.unscaledTime < _victoryArmTime) return; // 표시 직후 잔여 키 입력 무시
         var cb = _onNext; Hide(); cb?.Invoke();
@@ -151,6 +150,7 @@ public class BattleResultScreen : MonoBehaviour
 
     private void ProceedDefeat()
     {
+        if (GameplayInputGate.IsBlocked) return;
         if (_defeat == null || !_defeat.activeSelf) return;
         var cb = _onContinue; Hide(); cb?.Invoke();
     }

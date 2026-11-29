@@ -6,7 +6,7 @@
 // [이 파일이 하는 일]
 //   현재 파티에 있는 동료(FellowData) 목록을 관리합니다.
 //   - 동료 모집 (RecruitFellow)
-//   - 동료 사망/이탈 (RemoveFellow) — 스킬도 함께 초기화됨
+//   - 동료 사망 (RemoveFellow)과 살아 있는 동료 분리 (TryDetachFellow)
 //   - 현재 살아있는 동료 목록 조회 (GetActiveFellows)
 //
 // [스킬 영속 구조]
@@ -38,6 +38,8 @@ using UnityEngine;
 /// </summary>
 public class PartyManager : Singleton<PartyManager>
 {
+    public const int StressPerFellowDeath = 20;
+
     // ----------------------------------------------------------
     // [_activeFellows] — 현재 살아있는 동료 FellowData 목록
     // ----------------------------------------------------------
@@ -90,6 +92,11 @@ public class PartyManager : Singleton<PartyManager>
         return _activeFellows.Where(f => f != null).ToList();
     }
 
+    public FellowData GetFellowAtSlot(int slotIndex)
+    {
+        return slotIndex >= 0 && slotIndex < _activeFellows.Count ? _activeFellows[slotIndex] : null;
+    }
+
     // [통합 후] GetActiveCompanions 제거 — GetActiveFellows() 가 동일한 역할 (FellowData 직접 반환).
 
     /// <summary>
@@ -97,12 +104,24 @@ public class PartyManager : Singleton<PartyManager>
     /// 빈 슬롯(사망으로 null) 이 있으면 그 슬롯에 채워 인덱스를 유지한다.
     /// 빈 슬롯이 없으면 끝에 추가.
     /// </summary>
-    public void RecruitFellow(FellowData fellow)
+    public void RecruitFellow(FellowData fellow) => TryRecruitFellow(fellow);
+
+    public bool TryRecruitFellow(FellowData fellow)
     {
+        if (fellow == null || fellow.isDead)
+        {
+            Debug.LogWarning("[PartyManager] 사망했거나 비어 있는 동료는 파티에 합류할 수 없습니다.");
+            return false;
+        }
+        if (_deadFellowArchive.Contains(fellow))
+        {
+            Debug.LogWarning($"[PartyManager] 사망 보관소의 동료는 부활 절차 없이 합류할 수 없습니다: {fellow.displayName}");
+            return false;
+        }
         if (_activeFellows.Contains(fellow))
         {
             Debug.LogWarning($"[PartyManager] 이미 파티에 있는 동료: {(!string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.name)}");
-            return;
+            return false;
         }
 
         // 빈 슬롯(사망자 자리) 우선 채움 — 슬롯 인덱스 유지
@@ -113,35 +132,100 @@ public class PartyManager : Singleton<PartyManager>
                 _activeFellows[i] = fellow;
                 Debug.Log($"[PartyManager] 동료 합류 (빈 슬롯 {i}): {(!string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.name)}");
                 OnPartyChanged?.Invoke();
-                return;
+                return true;
             }
         }
 
         _activeFellows.Add(fellow);
         Debug.Log($"[PartyManager] 동료 합류: {(!string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.name)} | 현재 {CompanionCount}명");
         OnPartyChanged?.Invoke();
+        return true;
+    }
+
+    /// <summary>예비대 동료를 지정한 실제 슬롯에 배치한다.</summary>
+    public bool TryRecruitFellowAtSlot(FellowData fellow, int slotIndex)
+    {
+        if (fellow == null || fellow.isDead || slotIndex < 0 || slotIndex >= 4) return false;
+        if (_deadFellowArchive.Contains(fellow) || _activeFellows.Contains(fellow)) return false;
+        while (_activeFellows.Count <= slotIndex) _activeFellows.Add(null);
+        if (_activeFellows[slotIndex] != null) return false;
+        _activeFellows[slotIndex] = fellow;
+        OnPartyChanged?.Invoke();
+        return true;
     }
 
     /// <summary>
-    /// 동료를 파티에서 제거하고 보관소에 저장한다. (사망 또는 이탈 시 BattleManager 가 호출)
-    /// 슬롯 인덱스를 보존하기 위해 리스트에서 빼지 않고 해당 자리를 null 로 표시한다.
+    /// 사망한 파티 동료만 해당 슬롯에서 꺼내 교회 부활 목록에 넣는다.
     /// </summary>
     public void RemoveFellow(FellowData fellow)
     {
-        if (fellow == null) return;
+        if (fellow == null || !fellow.isDead || fellow.CurrentHp > 0) return;
+        int index = _activeFellows.IndexOf(fellow);
+        if (index < 0) return;
 
-        // 멱등 가드 — 이미 archive 에 있으면 중복 호출. ProcessDeathAndStress 가 매 턴 같은 사망 fellow 를
-        // 다시 처리하더라도 archive 가 부풀지 않도록 skip.
-        if (_deadFellowArchive.Contains(fellow)) return;
-
-        fellow.ClearSkills();
-
-        int idx = _activeFellows.IndexOf(fellow);
-        if (idx >= 0) _activeFellows[idx] = null;  // 자리만 비움
+        _activeFellows[index] = null;
         _deadFellowArchive.Add(fellow);
-
-        Debug.Log($"[PartyManager] 동료 사망/이탈 (슬롯 {idx}): {(!string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.name)} | 잔여: {CompanionCount}명 | 보관: {_deadFellowArchive.Count}명");
+        fellow.deathHandled = true;
+        fellow.ClearSkills();
+        Debug.Log($"[PartyManager] 동료 사망 (슬롯 {index}): {fellow.displayName} | 잔여: {CompanionCount}명");
         OnPartyChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// 살아 있는 동료를 사망 처리 없이 현재 파티에서 분리한다.
+    /// 예비대 이동·합성 재료처럼 동료의 HP, 스킬, 사망 보관소 상태를 유지해야 하는
+    /// 호출자가 사용한다. 이미 파티에 없거나 사망한 동료면 false를 반환한다.
+    /// </summary>
+    public bool TryDetachFellow(FellowData fellow)
+    {
+        if (fellow == null || fellow.isDead) return false;
+
+        int index = _activeFellows.IndexOf(fellow);
+        if (index < 0) return false;
+
+        _activeFellows[index] = null;
+        OnPartyChanged?.Invoke();
+        return true;
+    }
+
+    /// <summary>
+    /// 살아 있는 동료 여러 명을 사망 처리 없이 한 번에 분리한다.
+    /// 모든 입력을 먼저 확인한 뒤 슬롯을 변경하고 파티 변경 콜백을 한 번만 발생시킨다.
+    /// </summary>
+    public bool TryDetachFellows(IReadOnlyList<FellowData> fellows)
+    {
+        if (fellows == null || fellows.Count == 0) return false;
+
+        var indices = new List<int>(fellows.Count);
+        for (int i = 0; i < fellows.Count; i++)
+        {
+            var fellow = fellows[i];
+            if (fellow == null || fellow.isDead) return false;
+            int index = _activeFellows.IndexOf(fellow);
+            if (index < 0 || indices.Contains(index)) return false;
+            indices.Add(index);
+        }
+
+        foreach (var index in indices) _activeFellows[index] = null;
+        OnPartyChanged?.Invoke();
+        return true;
+    }
+
+    /// <summary>
+    /// 살아 있는 동료를 같은 파티 슬롯의 다른 살아 있는 동료로 치환한다.
+    /// 슬롯을 비우지 않으므로 예비대 교체 시 원래 배치를 유지한다.
+    /// </summary>
+    public bool TryReplaceFellow(FellowData outgoing, FellowData incoming)
+    {
+        if (outgoing == null || incoming == null || outgoing == incoming || incoming.isDead) return false;
+        if (_deadFellowArchive.Contains(incoming) || _activeFellows.Contains(incoming)) return false;
+
+        int index = _activeFellows.IndexOf(outgoing);
+        if (index < 0 || outgoing.isDead) return false;
+
+        _activeFellows[index] = incoming;
+        OnPartyChanged?.Invoke();
+        return true;
     }
 
     // ----------------------------------------------------------
@@ -251,6 +335,7 @@ public class PartyManager : Singleton<PartyManager>
         _deadFellowArchive.Remove(fellow);
 
         fellow.isDead         = false;
+        fellow.deathHandled   = false;
         int maxHp             = fellow.maxHp > 0 ? fellow.maxHp : 100;
         fellow.CurrentHp      = Mathf.Max(1, Mathf.RoundToInt(maxHp * Mathf.Clamp01(hpRatio)));
         fellow.shield         = 0;

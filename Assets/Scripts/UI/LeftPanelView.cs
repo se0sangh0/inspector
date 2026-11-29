@@ -5,7 +5,7 @@
 //   - 파티 카드(최대 4슬롯) 표시 — CardSlotView 4개 위임
 //   - 덱 구성 요약 — 성향별 그룹(파티에 존재하는 성향만)
 //   - 캐릭별 스트레스 행 (이름 + Bar + 점수)
-//   - 하단 버튼 — 설정 / 로그 (도움말 제거됨)
+//   - 하단 버튼 — 설정 / 조사관 수첩 (도움말 제거됨)
 //
 // ── 갱신 트리거 ────────────────────────────────────────────────
 //   - OnEnable 시 PartyManager.Instance.GetActiveFellows() 로 멤버 동기화
@@ -56,10 +56,13 @@ public class LeftPanelView : MonoBehaviour
     private readonly List<FellowData> _bound = new();
 
     // ──────────────────────────────────────────────────────────────
+    private void Awake() => BattleHudLayout.Apply(this);
+
     private void OnEnable()
     {
         ApplySystemIcons();
         WireButtons();
+        SubscribeClueProgress(true);
         Refresh();
         SubscribeParty(true);
         SubscribeCurrency(true);
@@ -70,12 +73,15 @@ public class LeftPanelView : MonoBehaviour
     private void Start()
     {
         Refresh();
+        SubscribeClueProgress(true);
+        CoreClueCollectionPanel.EnsureSidebarButton(transform);
         SubscribeParty(true);    // PartyManager 가 Start 에 늦게 등장한 경우 대비
         SubscribeCurrency(true); // SoulstoneManager/ManastoneManager 도 동일
     }
 
     private void OnDisable()
     {
+        SubscribeClueProgress(false);
         SubscribeParty(false);
         SubscribeCurrency(false);
         UnbindAll();
@@ -122,6 +128,16 @@ public class LeftPanelView : MonoBehaviour
         if (subscribe) PartyManager.Instance.OnPartyChanged += Refresh;
     }
 
+    private void SubscribeClueProgress(bool subscribe)
+    {
+        var session = RunSessionManager.Instance;
+        if (session == null) return;
+        session.ClueProgressChanged -= OnClueProgressChanged;
+        if (subscribe) session.ClueProgressChanged += OnClueProgressChanged;
+    }
+
+    private void OnClueProgressChanged() => CoreClueCollectionPanel.EnsureSidebarButton(transform);
+
     private void WireButtons()
     {
         if (partyEditButton != null)
@@ -136,8 +152,8 @@ public class LeftPanelView : MonoBehaviour
         }
         if (logButton != null)
         {
-            logButton.onClick.RemoveListener(OpenLog);
-            logButton.onClick.AddListener(OpenLog);
+            logButton.onClick.RemoveListener(OpenNotebook);
+            logButton.onClick.AddListener(OpenNotebook);
         }
     }
 
@@ -146,9 +162,9 @@ public class LeftPanelView : MonoBehaviour
         if (PopupManager.Instance != null) PopupManager.Instance.OpenSetting();
     }
 
-    private void OpenLog()
+    private void OpenNotebook()
     {
-        if (PopupManager.Instance != null) PopupManager.Instance.OpenLog();
+        InvestigatorNotebookController.Open();
     }
 
     // PartyEditPanel.Open() 내부에 전투 노드 진입 시 차단 가드 있음 (A-6).
@@ -165,6 +181,13 @@ public class LeftPanelView : MonoBehaviour
     private void ApplySystemIcons()
     {
         SystemIconArt.EnsureCenteredLeadingIcon(settingButton, "icon_settings");
+        SystemIconArt.EnsureCenteredLeadingIcon(logButton, "icon_notebook");
+        if (logButton != null)
+        {
+            var label = logButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) Loc.Bind(label, () => Loc.Tr("조사관 수첩"));
+        }
+        CoreClueCollectionPanel.EnsureSidebarButton(transform);
         // LeftPanel.prefab의 재화 행은 Icon / NameText / ValueText 직계 구조다.
         SystemIconArt.ApplyToNamedChild(soulstoneText != null ? soulstoneText.transform.parent : null, "Icon", "icon_soulstone");
         SystemIconArt.ApplyToNamedChild(manastoneText != null ? manastoneText.transform.parent : null, "Icon", "icon_magicstone");

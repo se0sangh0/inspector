@@ -52,7 +52,7 @@ public class EnemySpawner : MonoBehaviour
             var def = EnemyDatabase.Instance.GetEnemy(tutId);
             if (def != null)
             {
-                bm.enemies = new List<EnemyData> { EnemyDatabase.CreateRuntimeEnemy(def) };
+                bm.enemies = new List<EnemyData> { EnemyDatabase.CreateRuntimeEnemy(def, isTutorial: true) };
                 Debug.Log($"[EnemySpawner] 튜토리얼 모드 — {tutId} 1마리 고정 스폰 (RoomType={tutRoom})");
                 return;
             }

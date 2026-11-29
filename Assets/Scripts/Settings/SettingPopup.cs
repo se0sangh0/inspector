@@ -70,6 +70,7 @@ public class SettingPopup : PanelBase
     [Tooltip("TMP_Dropdown — 비워 두면 화면모드 드롭다운을 복제해 런타임에 자동 생성합니다.")]
     [SerializeField] private TMP_Dropdown languageDropdown;
     private TMP_Dropdown _langDrop; // 실제 사용 핸들 (인스펙터 값 또는 런타임 복제)
+    private TMP_Text _webDisplayNote;
 
     [Header("버튼")]
     [SerializeField] private Button toMainButton;
@@ -89,7 +90,7 @@ public class SettingPopup : PanelBase
         ConfigureLayout();
         SystemIconArt.EnsureGlyphOnlyIcon(closeButton, "icon_close", 40f);
 
-        if (screenModeDropdown != null)
+        if (!IsWebGLPlayer && screenModeDropdown != null)
         {
             // 옵션을 매번 다시 채워서 prefab 에 옵션이 비어 있어도 안전. 라벨은 현재 언어로.
             screenModeDropdown.ClearOptions();
@@ -102,7 +103,7 @@ public class SettingPopup : PanelBase
             screenModeDropdown.SetValueWithoutNotify(savedIdx);
         }
 
-        if (resolutionDropdown != null)
+        if (!IsWebGLPlayer && resolutionDropdown != null)
         {
             resolutionDropdown.ClearOptions();
             var opts = new List<TMP_Dropdown.OptionData>(Resolutions.Length);
@@ -113,6 +114,8 @@ public class SettingPopup : PanelBase
             savedIdx = Mathf.Clamp(savedIdx, 0, Resolutions.Length - 1);
             resolutionDropdown.SetValueWithoutNotify(savedIdx);
         }
+
+        ApplyDisplaySettingsVisibility(IsWebGLPlayer);
 
         // 씬 컨텍스트별 ToMainButton 처리.
         // GameStartScene 에서는 GameStartScene 의 Exit 버튼과 중복이라 숨김.
@@ -167,6 +170,7 @@ public class SettingPopup : PanelBase
         {
             new TMP_Dropdown.OptionData("한국어"),
             new TMP_Dropdown.OptionData("English"),
+            new TMP_Dropdown.OptionData("繁體中文"),
         });
         _langDrop.SetValueWithoutNotify((int)LocalizationManager.Current);
         _langDrop.RefreshShownValue();
@@ -233,6 +237,48 @@ public class SettingPopup : PanelBase
             label.alignment = TextAlignmentOptions.MidlineLeft;
             Loc.Set(label, "언어");
         }
+    }
+
+    private static bool IsWebGLPlayer => Application.platform == RuntimePlatform.WebGLPlayer;
+
+    private void ApplyDisplaySettingsVisibility(bool browserSized)
+    {
+        bool showDesktopSettings = !browserSized;
+        SetDisplaySettingVisible(screenModeDropdown, showDesktopSettings);
+        SetDisplaySettingVisible(resolutionDropdown, showDesktopSettings);
+
+        var panel = transform.Find("Panel") as RectTransform;
+        if (!showDesktopSettings && panel != null)
+        {
+            if (_webDisplayNote == null)
+            {
+                var go = new GameObject("WebDisplayNote", typeof(RectTransform));
+                go.transform.SetParent(panel, false);
+                _webDisplayNote = go.AddComponent<TextMeshProUGUI>();
+                _webDisplayNote.font = TMP_Settings.defaultFontAsset;
+                _webDisplayNote.fontSize = 30;
+                _webDisplayNote.color = Color.white;
+                _webDisplayNote.raycastTarget = false;
+                _webDisplayNote.alignment = TextAlignmentOptions.MidlineLeft;
+            }
+            PlaceSettingControl(panel, _webDisplayNote.rectTransform, new Vector2(0, -590), new Vector2(1040, 60));
+            Loc.Set(_webDisplayNote, "브라우저 창 크기에 맞춤");
+            _webDisplayNote.gameObject.SetActive(true);
+        }
+        else if (_webDisplayNote != null)
+        {
+            _webDisplayNote.gameObject.SetActive(false);
+        }
+    }
+
+    private static void SetDisplaySettingVisible(TMP_Dropdown dropdown, bool visible)
+    {
+        if (dropdown == null) return;
+        dropdown.gameObject.SetActive(visible);
+        var label = dropdown.transform.parent != null
+            ? dropdown.transform.parent.Find(dropdown.name + "Heading")
+            : null;
+        if (label != null) label.gameObject.SetActive(visible);
     }
 
     private static void LayoutSettingRow(RectTransform panel, Component control, float y)
@@ -321,6 +367,7 @@ public class SettingPopup : PanelBase
 
     private void OnScreenModeChanged(int idx)
     {
+        if (IsWebGLPlayer) return;
         idx = Mathf.Clamp(idx, 0, ScreenModes.Length - 1);
         var res = GetCurrentResolution();
         Screen.SetResolution(res.x, res.y, ScreenModes[idx]);
@@ -329,16 +376,18 @@ public class SettingPopup : PanelBase
 
     private void OnResolutionChanged(int idx)
     {
+        if (IsWebGLPlayer) return;
         idx = Mathf.Clamp(idx, 0, Resolutions.Length - 1);
         var res = Resolutions[idx];
         Screen.SetResolution(res.x, res.y, Screen.fullScreenMode);
         PlayerPrefs.SetInt(KEY_RESOLUTION, idx);
     }
 
-    // 언어 변경 — 0=한국어 / 1=영어. 즉시 전 화면 재번역 (LocalizationManager).
+    // 저장된 언어 번호는 유지하고 화면의 표시만 갱신한다.
     private void OnLanguageChanged(int idx)
     {
-        LocalizationManager.SetLanguage((Language)Mathf.Clamp(idx, 0, 1));
+        LocalizationManager.SetLanguage(LocalizationManager.ValidateLanguage(idx));
+        if (_webDisplayNote != null) Loc.Set(_webDisplayNote, "브라우저 창 크기에 맞춤");
         if (screenModeDropdown != null)
         {
             for (int i = 0; i < screenModeDropdown.options.Count && i < ScreenModeLabels.Length; i++)

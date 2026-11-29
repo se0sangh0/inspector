@@ -443,32 +443,13 @@ public partial class BattleManager
     /// </summary>
     private void ProcessDeathAndStress()
     {
-        // 이번 턴 "새로" 죽은 동료만 처리 — deathHandled 로 1회만 (매 턴 재처리 방지, #9/#6).
-        var dyingAllies = allies.Where(a => a.isDead && a.CurrentHp <= 0 && !a.deathHandled).ToList();
+        ProcessAllyDeaths();
 
-        foreach (var ally in dyingAllies)
-        {
-            ally.isDead = true;
-            ally.deathHandled = true; // 중복 처리(스트레스 반복·손패 재파괴) 방지
-            GameLog.Formatted($"{ally.displayName ?? ally.positionStack.ToString()}이(가) 쓰러졌다.", LogCategory.Death);
-            Debug.Log($"[사망] {ally.positionStack} 사망 처리됨.");
-
-            GameManager.Instance?.RemoveCardsOfFellow(ally);
-            PartyManager.Instance?.RemoveFellow(ally);
-
-            foreach (var survivor in allies.Where(a => !a.isDead))
-            {
-                survivor.currentStress = Mathf.Min(100, survivor.currentStress + 20);
-                TriggerPanicIfNeeded(survivor);
-                GameLog.Formatted($"{survivor.displayName ?? survivor.positionStack.ToString()}의 스트레스 +20 (동료 사망)", LogCategory.Status);
-                Debug.Log($"[스트레스] {survivor.positionStack} +20 (동료 사망 패널티) → {survivor.currentStress}");
-            }
-        }
-
-        var dyingEnemies = enemies.Where(e => e.isDead && e.CurrentHp <= 0).ToList();
+        var dyingEnemies = enemies.Where(e => e != null && e.isDead && e.CurrentHp <= 0 && !e.deathHandled).ToList();
         Debug.Log($"[ProcessDeath] 이번 턴 사망한 적: {dyingEnemies.Count}명");
         foreach (var enemy in dyingEnemies)
         {
+            enemy.deathHandled = true;
             Debug.Log($"  └ {enemy.displayName} | HP:{enemy.CurrentHp} | isDead:{enemy.isDead}");
             // 기획 §15 보상 — 적 처치 시 영혼석 드롭 (고블린 8 / 약탈자 12 / 보스 20)
             // 영혼석은 즉시 가산한다. Pool 이 있으면 지급 후 수거 연출을 재생한다.
@@ -499,6 +480,31 @@ public partial class BattleManager
                 GameLog.Formatted($"{s.displayName}이(가) 보스와 함께 사라졌다.", LogCategory.Death);
                 Debug.Log($"  └ [보스 동반 사망] {s.displayName} — 보스 사망에 의해 강제 제거");
                 s.CurrentHp = 0; // setter 가 isDead=true + OnDied 처리
+            }
+        }
+    }
+
+    private void ProcessAllyDeaths()
+    {
+        // 이번 턴 "새로" 죽은 동료만 처리 — deathHandled 로 1회만 (매 턴 재처리 방지, #9/#6).
+        var dyingAllies = allies.Where(a => a.isDead && a.CurrentHp <= 0 && !a.deathHandled).ToList();
+
+        foreach (var ally in dyingAllies)
+        {
+            ally.isDead = true;
+            ally.deathHandled = true; // 중복 처리(스트레스 반복·손패 재파괴) 방지
+            GameLog.Formatted($"{ally.displayName ?? ally.positionStack.ToString()}이(가) 쓰러졌다.", LogCategory.Death);
+            Debug.Log($"[사망] {ally.positionStack} 사망 처리됨.");
+
+            GameManager.Instance?.RemoveCardsOfFellow(ally);
+            PartyManager.Instance?.RemoveFellow(ally);
+
+            foreach (var survivor in allies.Where(a => !a.isDead))
+            {
+                survivor.currentStress = Mathf.Min(100, survivor.currentStress + PartyManager.StressPerFellowDeath);
+                TriggerPanicIfNeeded(survivor);
+                GameLog.Formatted($"{survivor.displayName ?? survivor.positionStack.ToString()}의 스트레스 +20 (동료 사망)", LogCategory.Status);
+                Debug.Log($"[스트레스] {survivor.positionStack} +20 (동료 사망 패널티) → {survivor.currentStress}");
             }
         }
     }

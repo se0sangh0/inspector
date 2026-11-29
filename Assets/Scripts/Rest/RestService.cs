@@ -7,8 +7,8 @@
 //   §04_스트레스_디버프_표 §기본 회복 — "화톳불/휴식 노드: -15"
 //   §02_MVP_노드_설계 §화톳불 — "체력/스트레스 회복, 다음 전투 전 정비"
 //
-// [수치 정책 — P0-04 갱신 (16-A §4 5층 화톳불)]
-//   기본 회복 = 생존 동료 전원 HP +30. HP 30 은 H2 정식 확정 전 시험값.
+// [화톳불 회복 — 일반 탐사와 교육 모드]
+//   생존 동료는 일반 탐사와 교육 모드의 회복량에 따라 최대 HP까지 회복한다.
 //   스트레스 -15 는 기존 직렬화 시험값 유지 (16 §4: 명시 테스트값·현재 값 사용).
 //
 // [사용처]
@@ -22,7 +22,13 @@ using UnityEngine;
 public static class RestService
 {
     /// <summary>화톳불 기본 HP 회복량. 16-A §4 — H2 정식 확정 전 시험값.</summary>
-    public const int HpRecoveryAmount = 30;
+    public const int HpRecoveryAmount = 90;
+    private const int TutorialHpRecoveryAmount = 30;
+
+    public static int CurrentHpRecoveryAmount =>
+        TutorialManager.Instance != null && TutorialManager.Instance.IsTutorial
+            ? TutorialHpRecoveryAmount
+            : HpRecoveryAmount;
 
     /// <summary>화톳불 스트레스 회복량 (기존 시험값 유지).</summary>
     public const int RecoveryAmount = 15;
@@ -61,7 +67,7 @@ public static class RestService
             // HP 회복 — CurrentHp setter 가 OnHpChanged 발생 → 슬라이더 자동 갱신
             int maxHp     = f.maxHp > 0 ? f.maxHp : 100;
             int beforeHp  = f.CurrentHp;
-            f.CurrentHp   = Mathf.Min(maxHp, beforeHp + HpRecoveryAmount);
+            f.CurrentHp   = Mathf.Min(maxHp, beforeHp + CurrentHpRecoveryAmount);
             int hpGained  = f.CurrentHp - beforeHp;
 
             // 스트레스 회복

@@ -66,6 +66,10 @@ public static class SystemIconArt
         label.transform.SetParent(content, false);
         label.transform.SetAsLastSibling();
         label.raycastTarget = false;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        var labelSize = label.GetComponent<LayoutElement>() ?? label.gameObject.AddComponent<LayoutElement>();
+        labelSize.minWidth = 140f;
+        labelSize.minHeight = labelSize.preferredHeight = 48f;
         LayoutRebuilder.MarkLayoutForRebuild(content);
         return true;
     }

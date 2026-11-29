@@ -1,0 +1,62 @@
+{
+  "sourceChange": "Assets/Scripts/UI/LeftPanelView.cs",
+  "sourceSha256": "4698a23b7ee18044caae0de7389ffd873f442306e9dae431bd607010322151ec",
+  "actualGameChange": "Legacy sidebar log entry now opens the investigator notebook, with notebook icon and dynamic translated label.",
+  "layoutProposalAppliedToGame": false,
+  "nativeGuiVerified": true,
+  "nativeLanguages": [
+    "Korean",
+    "English",
+    "TraditionalChinese"
+  ],
+  "nativeCases": [
+    "Sidebar label and icon",
+    "Open actual notebook",
+    "Close and return with same hand and HP",
+    "Language cycle Korean-English-TraditionalChinese-Korean"
+  ],
+  "runtimeErrorMatches": {
+    "NullReferenceException": 0,
+    "MissingReferenceException": 0,
+    "Exception": 0,
+    "Unicode value": 0
+  },
+  "scenarioInjected": true,
+  "normalTenFloorCompletion": false,
+  "headlessChecks": 22,
+  "headlessFailures": 0,
+  "headlessErrors": 0,
+  "previewVerified": {
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "horizontalOverflow": false,
+    "assetErrors": 0,
+    "compareModes": 3,
+    "cardSelectionFeedback": true,
+    "viewportReset": true
+  },
+  "normalBuild": true,
+  "development": false,
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "buildErrors": 0,
+  "buildWarnings": 17,
+  "codesignVerified": true,
+  "qaHarnessPresent": false,
+  "zip": "Builds/2026-10-03_BattleUI_FirstPass/INSPECTOR-BattleUI-macOS-Universal.zip",
+  "zipFiles": 453,
+  "zipBytes": 192215958,
+  "zipSha256": "c248b02d61c1dc12c69fce4f797161d3d1b95dc8c45652098c65f4dae78a70dd",
+  "zipIntegrity": true,
+  "sourceVerificationBasis": "Existing 4683-asset baseline plus updated LeftPanelView; clone hash check confirmed this is the only gameplay source difference."
+}
