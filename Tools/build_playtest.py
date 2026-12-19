@@ -27,6 +27,8 @@ import zipfile
 
 DESKTOP = "6000.3.9f1"
 WEB = "6000.6.0f1"
+WEB_SETTINGS = Path(__file__).resolve().parent / "WebGL"
+WEB_FILES = ("Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/ProjectVersion.txt")
 SCENES = ["Assets/Scenes/GameStartScene.unity", "Assets/Scenes/GamePlayScene.unity"]
 WORKFLOW = ".github/workflows/deploy-pages.yml"
 REPOSITORY = "se0sangh0/inspector"
@@ -47,7 +49,7 @@ def read_git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
 
 
-def snapshot(repo, commit, project):
+def snapshot(repo, commit, project, editor):
     project.mkdir()
     with subprocess.Popen(["git", "-C", str(repo), "archive", commit,
                            "Assets", "Packages", "ProjectSettings"], stdout=subprocess.PIPE) as archive:
@@ -56,8 +58,16 @@ def snapshot(repo, commit, project):
         finally:
             archive.stdout.close()
         require(archive.wait() == 0, "Could not export the committed project.")
+    configure_editor(project, editor)
+
+
+def configure_editor(project, editor):
+    # Keep desktop pins from the requested revision, even when rebuilding an older release.
+    if editor == WEB:
+        for relative in WEB_FILES:
+            shutil.copyfile(WEB_SETTINGS / relative, project / relative)
     version = (project / "ProjectSettings/ProjectVersion.txt").read_text().splitlines()
-    require("m_EditorVersion: " + DESKTOP in version, "Unexpected project editor version.")
+    require("m_EditorVersion: " + editor in version, "Unexpected project editor version.")
 
 
 def check_player(label, player, report_path):
@@ -70,7 +80,8 @@ def check_player(label, player, report_path):
     require(report.get("bytes", 0) > 0, f"{label} build report is empty.")
     if label == "macOS-Universal":
         binary = player / "Contents/MacOS/INSPECTOR"
-        subprocess.run(["lipo", str(binary), "-verify_arch", "x86_64", "arm64"], check=True)
+        archs = subprocess.check_output(["lipo", "-archs", str(binary)], text=True).split()
+        require(set(archs) == {"x86_64", "arm64"}, "Expected both Mac architectures.")
         subprocess.run(["codesign", "--verify", "--deep", "--strict", str(player)], check=True)
         return
     if label == "Windows-x64":
@@ -94,15 +105,24 @@ def check_player(label, player, report_path):
         require(wasm.read(8) == b"\0asm\x01\0\0\0", "Invalid gzip WebAssembly player.")
 
 
-def make_zip(label, player, output):
-    package = output / ("INSPECTOR-" + label + ".zip")
-    if label == "macOS-Universal":
-        source, flags, member = player, ["--sequesterRsrc", "--keepParent"], "INSPECTOR.app/Contents/MacOS/INSPECTOR"
-    elif label == "Windows-x64":
-        source, flags, member = player.parent, ["--norsrc"], player.name
-    else:
-        source, flags, member = player, ["--norsrc"], "index.html"
-    subprocess.run(["ditto", "-c", "-k", *flags, str(source), str(package)], check=True)
+def package_name(label, tag):
+    match = re.fullmatch(r"web-playtest-([0-9a-f]{12})", tag)
+    require(match, "Expected a release tag with a 12-digit commit prefix.")
+    return f"INSPECTOR-{label}-{match[1]}.zip"
+
+
+def make_zip(label, player, output, tag):
+    package = output / package_name(label, tag)
+    with tempfile.TemporaryDirectory(dir=output) as staging:
+        if label == "macOS-Universal":
+            source, flags, member = player, ["--sequesterRsrc", "--keepParent"], "INSPECTOR.app/Contents/MacOS/INSPECTOR"
+        elif label == "Windows-x64":
+            source, flags, member = Path(staging) / "Windows", ["--norsrc"], player.name
+            excluded = shutil.ignore_patterns("*DoNotShip", "build-report.json", ".DS_Store")
+            shutil.copytree(player.parent, source, ignore=excluded)
+        else:
+            source, flags, member = player, ["--norsrc"], "index.html"
+        subprocess.run(["ditto", "-c", "-k", *flags, str(source), str(package)], check=True)
     with zipfile.ZipFile(package) as archive:
         require(archive.getinfo(member).file_size > 0, f"{package.name} has the wrong package layout.")
         corrupt = archive.testzip()
@@ -115,12 +135,18 @@ def make_zip(label, player, output):
 
 
 def pages_patch(original, tag, digest):
-    # Only replace the two pins consumed by the existing production workflow.
-    tag_pattern = r"(gh release download )web-playtest-[\w.-]+( --repo \"\$GITHUB_REPOSITORY\" --pattern INSPECTOR-WebGL\.zip)"
-    sha_pattern = r"(echo ')[0-9a-f]{64}(  INSPECTOR-WebGL\.zip' \| sha256sum --check)"
-    updated, tags = re.subn(tag_pattern, lambda m: m[1] + tag + m[2], original)
-    updated, hashes = re.subn(sha_pattern, lambda m: m[1] + digest + m[2], updated)
-    require(tags == hashes == 1, "Expected the release download and SHA-256 pins in main's Pages workflow.")
+    package = package_name("WebGL", tag)
+    require(re.fullmatch(r"[0-9a-f]{64}", digest), "Expected a SHA-256 digest.")
+    # Match one complete install step. Never patch inconsistent download, check and unzip pins.
+    install = re.compile(
+        r'(?m)^([ \t]*gh release download )web-playtest-[\w.-]+( --repo "\$GITHUB_REPOSITORY" --pattern )'
+        r'(?P<old>INSPECTOR-WebGL(?:-[0-9a-f]{12})?\.zip)'
+        r"(\n[ \t]*echo ')[0-9a-f]{64}  (?P=old)"
+        r"(' \| sha256sum --check\n[ \t]*unzip -q )(?P=old)(?= -d )"
+    )
+    updated, count = install.subn(lambda m: m[1] + tag + m[2] + package + m[4] + digest
+                                  + "  " + package + m[5] + package, original)
+    require(count == 1, "Expected a single consistent WebGL install step in main's Pages workflow.")
     return "".join(difflib.unified_diff(original.splitlines(True), updated.splitlines(True),
                                         "a/" + WORKFLOW, "b/" + WORKFLOW))
 
@@ -156,7 +182,7 @@ def main():
         for version in (DESKTOP, WEB):
             with tempfile.TemporaryDirectory(prefix="unity-", dir=work) as folder:
                 project = Path(folder) / "project"
-                snapshot(repo, commit, project)
+                snapshot(repo, commit, project, version)
                 for label, build_version, _, build_target, method, relative in TARGETS:
                     if version != build_version:
                         continue
@@ -171,12 +197,12 @@ def main():
                                     "-executeMethod", "InspectorPlayerBuild." + method, "-logFile", str(log)],
                                    env=env, check=True)
                     check_player(label, player, report)
-                    name, sums_value = make_zip(label, player, packages)
+                    name, sums_value = make_zip(label, player, packages, tag)
                     sums[name] = sums_value
         checksums = "".join(digest + "  " + name + "\n" for name, digest in sums.items())
         (packages / "SHA256SUMS").write_text(checksums)
         subprocess.run(["shasum", "-a", "256", "-c", "SHA256SUMS"], cwd=packages, check=True)
-        (packages / "pages.patch").write_text(pages_patch(workflow, tag, sums["INSPECTOR-WebGL.zip"]))
+        (packages / "pages.patch").write_text(pages_patch(workflow, tag, sums[package_name("WebGL", tag)]))
         command = ["gh", "release", "create", tag, "--repo", REPOSITORY, "--target", commit, "--prerelease",
                    "--latest=false", "--title", f"INSPECTOR · {commit[:12]}", "--notes", f"Build {commit}",
                    *sums, "SHA256SUMS"]

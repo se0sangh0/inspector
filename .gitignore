@@ -120,6 +120,8 @@ venv/
 !/Assets/Resources/**/*.json
 !/Packages/manifest.json
 !/Packages/packages-lock.json
+!/Tools/WebGL/Packages/manifest.json
+!/Tools/WebGL/Packages/packages-lock.json
 !/art/**/*.json
 !/.claude/schemas/*.json
 # 에디터의 개인 MCP 설정은 저장소에 올리지 않는다.
