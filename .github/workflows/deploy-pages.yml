@@ -40,9 +40,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         working-directory: ${{ runner.temp }}
         run: |
-          gh release download web-playtest-2026-11-28 --repo "$GITHUB_REPOSITORY" --pattern INSPECTOR-WebGL.zip
-          echo '1cef68aef071781eaa7ce552b6b5af6b2e534f2c91aabfbfb534baef86134423  INSPECTOR-WebGL.zip' | sha256sum --check
-          unzip -q INSPECTOR-WebGL.zip -d "$GITHUB_WORKSPACE/site/preview/play"
+          gh release download web-playtest-2026-11-28 --repo "$GITHUB_REPOSITORY" --pattern INSPECTOR-WebGL-aad354bc9bf5.zip
+          echo 'a20eaec3f191f1117dda505e92b84004ab916c9038190b5e016bc50315468964  INSPECTOR-WebGL-aad354bc9bf5.zip' | sha256sum --check
+          unzip -q INSPECTOR-WebGL-aad354bc9bf5.zip -d "$GITHUB_WORKSPACE/site/preview/play"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
