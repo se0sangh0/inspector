@@ -139,6 +139,9 @@ public partial class BattleManager
         Debug.Log($"│  설명: {skill.description}");
         Debug.Log($"└─────────────────────────────────────────");
 
+        if (skill.id == "enemy_skill_goblin_poison" || skill.id == "enemy_skill_raider_throw")
+            StartCoroutine(ShowThrownWeapon(enemy, skill.id, targets, meleeImpactDelay));
+
         // 타격 순간(전진 후 휘두를 때) 데미지 적용 — 아군 근접과 동일 타이밍 (기존: 모션 종료 후 1.25s 라 늦게 들어갔음)
         yield return new WaitForSeconds(meleeImpactDelay);
         foreach (var t in targets)
@@ -155,6 +158,29 @@ public partial class BattleManager
                 GameLog.Formatted($"{t.displayName ?? t.positionStack.ToString()}이(가) 중독되었다! ({skill.dotPower}×{skill.dotTurns}턴)", LogCategory.Status);
                 Debug.Log($"[DoT 부착] {t.displayName} ← {skill.dotPower}/턴 × {skill.dotTurns}턴");
             }
+        }
+    }
+
+    // Attack2의 세 번째 키에서 손을 놓는다. 연출은 판정 코루틴을 기다리게 하지 않는다.
+    private IEnumerator ShowThrownWeapon(EnemyData caster, string skillId, List<FellowData> targets, float impactDelay)
+    {
+        const float release = 0.2236111f;
+        if (impactDelay <= release) yield break;
+
+        float impactTime = Time.time + impactDelay;
+        yield return new WaitForSeconds(release);
+        float remaining = impactTime - Time.time;
+        if (remaining <= 0f || caster == null || caster.isDead) yield break;
+
+        var views = Object.FindObjectsByType<BattleCardView>(FindObjectsSortMode.None);
+        var origin = System.Array.Find(views, view => view.Enemy == caster);
+        if (origin == null) yield break;
+        foreach (var target in targets)
+        {
+            if (target == null || target.isDead) continue;
+            var recipient = System.Array.Find(views, view => view.Fellow == target);
+            if (recipient != null)
+                SkillEffectFx.Play(skillId, origin.transform.position, recipient.transform.position, travel: remaining);
         }
     }
 

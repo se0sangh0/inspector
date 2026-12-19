@@ -120,10 +120,14 @@ public class BattleCardSprites : MonoBehaviour
         }
     }
 
-    /// <summary>스킬 인덱스의 트리거 발동. 해당 트리거가 없으면 아래 인덱스로 폴백 (… → 1번).</summary>
+    /// <summary>전용 트리거가 없으면 동료는 기본 공격, 적은 가장 가까운 하위 공격을 재생한다.</summary>
     private void TriggerAttackImmediate(int skillIndex)
     {
-        for (int i = Mathf.Clamp(skillIndex, 0, 3); i >= 0; i--)
+        int startIndex = Mathf.Clamp(skillIndex, 0, _hasAttack.Length - 1);
+        if (!_isEnemyFaction && (startIndex != skillIndex || !_hasAttack[startIndex]))
+            startIndex = 0;
+
+        for (int i = startIndex; i >= 0; i--)
             if (_hasAttack[i]) { _animator.SetTrigger(_attackHashes[i]); return; }
     }
 

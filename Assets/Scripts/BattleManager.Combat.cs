@@ -580,19 +580,19 @@ public partial class BattleManager
         if (motionCat == MotionCategory.Ranged)
         {
             yield return new WaitForSeconds(rangedCastWindup);
-            if (hasFx) SkillEffectFx.Play(skill.id, GetUnitFxPos(user), GetPrimaryEnemyFxPos(user));
-            float travel = hasFx ? SkillEffectFx.GetDuration(skill.id) : rangedDefaultTravel;
+            if (hasFx) PlaySkillFx(user, skill, rangedDefaultTravel);
+            float travel = SkillEffectFx.RangedTravelTime(skill.id, rangedDefaultTravel);
             yield return new WaitForSeconds(travel);   // 투사체가 적에 도달/이펙트 종료 후 데미지
         }
         else if (motionCat == MotionCategory.Melee)
         {
             yield return new WaitForSeconds(meleeImpactDelay);  // 전진 후 휘두르는 순간
-            if (hasFx) SkillEffectFx.Play(skill.id, GetUnitFxPos(user), GetPrimaryEnemyFxPos(user)); // 휘두름과 동시
+            if (hasFx) PlaySkillFx(user, skill); // 휘두름과 동시
         }
         else // Stationary (힐/실드/버프)
         {
             yield return new WaitForSeconds(stationaryImpactDelay);
-            if (hasFx) SkillEffectFx.Play(skill.id, GetUnitFxPos(user), GetPrimaryEnemyFxPos(user));
+            if (hasFx) PlaySkillFx(user, skill);
         }
 
         // 스킬 전용음 — 부여된 스킬은 타격 순간에 전용음이 '디폴트 타격음 대신' 1회 재생 (DealDamageToEnemy 가 소비).
@@ -640,24 +640,66 @@ public partial class BattleManager
     }
 
     // ── 스킬 이펙트 위치 헬퍼 (2026-06-10) — 유닛에 바인딩된 BattleCardView 의 월드 위치 ──
-    private Vector3 GetUnitFxPos(FellowData u)
+    private void PlaySkillFx(FellowData user, SkillData skill, float travel = 0f)
     {
-        if (u != null)
-            foreach (var v in Object.FindObjectsByType<BattleCardView>(FindObjectsSortMode.None))
-                if (v != null && v.Fellow == u) return v.transform.position;
-        return Vector3.zero;
-    }
-    private Vector3 GetPrimaryEnemyFxPos(FellowData fallbackUser)
-    {
-        var live = enemies.Where(e => e != null && !e.isDead).ToList();
-        if (live.Count > 0)
+        var views = Object.FindObjectsByType<BattleCardView>(FindObjectsSortMode.None);
+        var caster = System.Array.Find(views, view => view.Fellow == user);
+        if (caster == null) return;
+
+        // 실제 판정과 같은 대상마다 한 번만 재생한다. 중복 View가 있어도 한 번만 그린다.
+        void PlayAt(BattleCardView recipient)
         {
-            var t = live[0];
-            foreach (var v in Object.FindObjectsByType<BattleCardView>(FindObjectsSortMode.None))
-                if (v != null && v.Enemy == t) return v.transform.position;
+            if (recipient != null)
+                SkillEffectFx.Play(skill.id, caster.transform.position, recipient.transform.position, travel: travel);
         }
-        return GetUnitFxPos(fallbackUser);
+
+        var livingAllies = allies.Where(ally => ally != null && !ally.isDead);
+        var livingEnemies = enemies.Where(enemy => enemy != null && !enemy.isDead);
+        string targeting = skill.effectType == "Heal" ? HealTargeting(user, skill) : skill.targeting;
+
+        if (targeting == "AllAllies" || skill.effectType == "MixedDamageShield")
+            foreach (var ally in livingAllies)
+                PlayAt(System.Array.Find(views, view => view.Fellow == ally));
+
+        if (targeting == "AllEnemies")
+        {
+            foreach (var enemy in livingEnemies)
+                PlayAt(System.Array.Find(views, view => view.Enemy == enemy));
+        }
+        else if (targeting == "Self")
+        {
+            PlayAt(caster);
+        }
+        else if (targeting == "SingleAlly")
+        {
+            var ally = LowestHpAlly(livingAllies);
+            if (ally != null) PlayAt(System.Array.Find(views, view => view.Fellow == ally));
+        }
+        else
+        {
+            var enemy = SelectSingleEnemy(livingEnemies, targeting);
+            if (enemy != null) PlayAt(System.Array.Find(views, view => view.Enemy == enemy));
+        }
     }
+
+    private static FellowData LowestHpAlly(IEnumerable<FellowData> living)
+        => living.OrderBy(AllyHpRatio).FirstOrDefault();
+
+    private static EnemyData SelectSingleEnemy(IEnumerable<EnemyData> living, string targeting)
+    {
+        switch (targeting)
+        {
+            // LINQ OrderBy is stable. Keep the current roster order inside each rank.
+            case "SingleEnemy":    return living.OrderBy(e => e.tier == EnemyTier.Boss).FirstOrDefault();
+            case "LowestHpEnemy":  return living.OrderBy(EnemyHpRatio).FirstOrDefault();
+            case "HighestHpEnemy": return living.OrderByDescending(EnemyHpRatio).FirstOrDefault();
+            default:               return null;
+        }
+    }
+
+    private static string HealTargeting(FellowData user, SkillData skill)
+        => user.role == CompanionRole.Support && user.hasSevereDebuff && skill.targeting == "AllAllies"
+            ? "SingleAlly" : skill.targeting;
 
     /// <summary>
     /// MixedDamageShield 의 보조 실드 — AllAllies 에 skill.shieldPower 실드 부여.
@@ -729,10 +771,7 @@ public partial class BattleManager
             //   비-보스끼리는 원본 인덱스 순. 보스밖에 안 남으면 보스 타격.
             case "SingleEnemy":
                 {
-                    var front = liveEnemies
-                        .OrderBy(e => e.tier == EnemyTier.Boss ? 1 : 0)
-                        .ThenBy(e => enemies.IndexOf(e))
-                        .First();
+                    var front = SelectSingleEnemy(liveEnemies, skill.targeting);
                     // 거합집중/처형인 (오펜더, 기획 §16) — 단일 타격 직전 배율
                     int hitPower = ApplySingleHitPassives(user, front, power);
                     DealDamageToEnemy(front, hitPower);
@@ -744,7 +783,7 @@ public partial class BattleManager
             // 예외 타겟팅 — 체력 비율 최저 적 (보스 처형 등 향후 스킬에서 사용)
             case "LowestHpEnemy":
                 {
-                    var target = liveEnemies.OrderBy(e => EnemyHpRatio(e)).First();
+                    var target = SelectSingleEnemy(liveEnemies, skill.targeting);
                     DealDamageToEnemy(target, power);
                 }
                 break;
@@ -752,7 +791,7 @@ public partial class BattleManager
             // 예외 타겟팅 — 체력 비율 최고 적 (보스 우선 공격 등 향후 스킬에서 사용)
             case "HighestHpEnemy":
                 {
-                    var target = liveEnemies.OrderByDescending(e => EnemyHpRatio(e)).First();
+                    var target = SelectSingleEnemy(liveEnemies, skill.targeting);
                     DealDamageToEnemy(target, power);
                 }
                 break;
@@ -960,12 +999,9 @@ public partial class BattleManager
         }
 
         // ── 서포터 중증 디버프 (기획 §04) — 광역 회복 → 단일 회복(최저 HP) 강제 ──
-        string targeting = skill.targeting;
-        if (user.role == CompanionRole.Support && user.hasSevereDebuff && targeting == "AllAllies")
-        {
+        string targeting = HealTargeting(user, skill);
+        if (targeting != skill.targeting)
             Debug.Log($"[중증디버프·서포터] {user.positionStack} 광역 회복 → 단일 회복으로 약화");
-            targeting = "SingleAlly";
-        }
 
         switch (targeting)
         {
@@ -979,7 +1015,7 @@ public partial class BattleManager
             // 기획 §02 §자동 타겟팅 §아군 지원 — "HP 비율 최저 아군 우선" (혼자 생존 시 자기 자신)
             case "SingleAlly":
                 if (liveAllies.Count == 0) break;
-                var healTarget = liveAllies.OrderBy(a => AllyHpRatio(a)).First();
+                var healTarget = LowestHpAlly(liveAllies);
                 healTarget.CurrentHp += power;
                 UpdateAllyHpUI(healTarget);
                 GameLog.Formatted($"{healTarget.displayName ?? healTarget.positionStack.ToString()}의 HP +{power} 회복.", LogCategory.Heal);
@@ -1062,7 +1098,7 @@ public partial class BattleManager
             // 기획 §02 §자동 타겟팅 §아군 지원 — "HP 비율 최저 아군 우선" (정책 통일)
             case "SingleAlly":
                 if (liveAllies.Count == 0) break;
-                var shieldTarget = liveAllies.OrderBy(a => AllyHpRatio(a)).First();
+                var shieldTarget = LowestHpAlly(liveAllies);
                 shieldTarget.shield += power;
                 shieldTarget.OnShieldChanged?.Invoke();
                 GameLog.Formatted($"{shieldTarget.displayName ?? shieldTarget.positionStack.ToString()}의 실드 +{power}.", LogCategory.Shield);
