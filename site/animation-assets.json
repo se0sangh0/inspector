@@ -1,7 +1,7 @@
 {
-  "date": "2026-09-10",
-  "scope": "Landing page web derivatives; user explicitly requested use of the normalized animations. No Unity approval inferred.",
-  "source_storage": "Source paths refer to the local art production workspace. This landing release publishes the WebP derivatives; source-art batches are maintained separately.",
+  "date": "2026-12-19",
+  "scope": "Landing page previews. The 8-frame 2026-09-10 showcase and new Unity-derived cycles are presentation assets.",
+  "source_storage": "Original normalized artwork is in art/production. The additional Unity sheets and playback durations come from the listed Assets/Resources PNGs and animation clips. The web previews show the full source-sheet cycles.",
   "items": [
     {
       "id": "caster_idle_8f",
@@ -242,6 +242,236 @@
         2
       ],
       "frame_count": 8
+    },
+    {
+      "id": "attacker_idle_4f",
+      "source": "Assets/Resources/RemakeV1/Characters/Attacker/Idle.png",
+      "source_sha256": "7ac15222df42acbd14fd8b8bb568d076ac394c3314dd6c17bc481a0ee9921151",
+      "sheet": "assets/animations/attacker-idle.webp",
+      "sheet_bytes": 213242,
+      "sheet_sha256": "cecd245c3ad2511359f430c870717664412449d8c52a2f2061d33aaa25b2d778",
+      "poster": "assets/animations/attacker-idle-poster.webp",
+      "poster_bytes": 53034,
+      "poster_sha256": "34c3629d505a22705798544c0d4befba2da5fedbed95c89ce5db90040e32e5ba",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "frame_count": 4,
+      "clip": "Assets/Resources/Animators/Fellows/Attacker/Idle.anim",
+      "duration_ms": 767
+    },
+    {
+      "id": "attacker_attack_4f",
+      "source": "Assets/Resources/RemakeV1/Characters/Attacker/Attack.png",
+      "source_sha256": "aa724395b3ee911b63ef20983e94dd3ab2c9bb7417f716c4e9f430d741ded795",
+      "sheet": "assets/animations/attacker-attack.webp",
+      "sheet_bytes": 206168,
+      "sheet_sha256": "b3b7f487998faf563795d08c49bb27938b27ee92a6e6d4258b1e5c887f155150",
+      "poster": "assets/animations/attacker-attack-poster.webp",
+      "poster_bytes": 52772,
+      "poster_sha256": "272b9d8eb402597443d9e9a2ddb995ca95ece5809a74fadf412bc0851b7a2f7e",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "frame_count": 4,
+      "clip": "Assets/Resources/Animators/Fellows/Attacker/Attack.anim",
+      "duration_ms": 517
+    },
+    {
+      "id": "crow_idle_4f",
+      "source": "Assets/Resources/Animators/Enemies/Crow/Crow_Idle.png",
+      "source_sha256": "5d2bd000d7f1aed8ec0108346e5fb82481b54fc780b01f9ffa69ce1017e7bc02",
+      "sheet": "assets/animations/crow-idle.webp",
+      "sheet_bytes": 168092,
+      "sheet_sha256": "43784bbd5a5cf14a201a2559ac75efca5d8832a2f06a9b58425809e024da9d7f",
+      "poster": "assets/animations/crow-idle-poster.webp",
+      "poster_bytes": 39574,
+      "poster_sha256": "267f618251342dd8f9b84a7454728fee9d11e70c72c41f5fe328a98a253fc2ac",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        384
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "frame_count": 4,
+      "clip": "Assets/Resources/Animators/Enemies/Crow/Idle.anim",
+      "duration_ms": 517
+    },
+    {
+      "id": "reaper_idle_8f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Reaper/Idle.png",
+      "source_sha256": "4fe2fd1db46a79fc4c6d7d873a8930983026e96b95c6995808d1acc0ff0cb09f",
+      "sheet": "assets/animations/reaper-idle.webp",
+      "sheet_bytes": 647356,
+      "sheet_sha256": "0221de2ded0723d600d9747140475d444585ac1531cf8fe9bfca7ae3fb84e21a",
+      "poster": "assets/animations/reaper-idle-poster.webp",
+      "poster_bytes": 80514,
+      "poster_sha256": "bf6c08631eee20e102ec630db249f58836c5b8891829274c3c0ecbe808d662c2",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "frame_count": 8,
+      "clip": "Assets/Resources/Animators/Enemies/Reaper/Idle.anim",
+      "duration_ms": 1600
+    },
+    {
+      "id": "reaper_swing_8f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Reaper/Swing.png",
+      "source_sha256": "59aff696f7313609a46256b8e3f4ed2b54a91961134dc91c33dcd9d4dd51e647",
+      "sheet": "assets/animations/reaper-swing.webp",
+      "sheet_bytes": 1287292,
+      "sheet_sha256": "548c802c99ec4b230cc6a72b46f9be474a3df3431d932e6c796cec12aaa5ff3e",
+      "poster": "assets/animations/reaper-swing-poster.webp",
+      "poster_bytes": 152204,
+      "poster_sha256": "526a42b7755266b72ddd11227b4695bc7a46a058fdf2c02b0fbb6027ce3690ae",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "frame_count": 8,
+      "clip": "Assets/Resources/Animators/Enemies/Reaper/Attack1.anim",
+      "duration_ms": 1000
+    },
+    {
+      "id": "reaper_summon_8f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Reaper/Summon.png",
+      "source_sha256": "165ec5e8677ff17551f2d323b47fdec16371e607461205ba9cb3f3b2614019a9",
+      "sheet": "assets/animations/reaper-summon.webp",
+      "sheet_bytes": 1514300,
+      "sheet_sha256": "2b7823c391c3a171f9846d55eb1018e975ae3e3118e3ad2c816667c39eb38e27",
+      "poster": "assets/animations/reaper-summon-poster.webp",
+      "poster_bytes": 186840,
+      "poster_sha256": "8a8888161b215e524832b7817ad5f06aa252c75e7cd4e6a5b481ecec6ed4010d",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "frame_count": 8,
+      "clip": "Assets/Resources/Animators/Enemies/Reaper/Attack2.anim",
+      "duration_ms": 1350
+    },
+    {
+      "id": "reaper_teleport_8f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Reaper/Teleport.png",
+      "source_sha256": "89190dde5833934c5b7535804b1ed8430f8cc65581c8c936872401bd7dc88b60",
+      "sheet": "assets/animations/reaper-teleport.webp",
+      "sheet_bytes": 1572882,
+      "sheet_sha256": "b8678e6ef7b9945740d6e18cae10cd2f63f256cad765525b686439c564178dad",
+      "poster": "assets/animations/reaper-teleport-poster.webp",
+      "poster_bytes": 193814,
+      "poster_sha256": "b512ba7f9f37a9e0e822aad242480e2ce40b686fa6a8605c49e66146249f8b6c",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "frame_count": 8,
+      "clip": "Assets/Resources/Animators/Enemies/Reaper/Attack3.anim",
+      "duration_ms": 650
+    },
+    {
+      "id": "reaper_harvest_8f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Reaper/Harvest.png",
+      "source_sha256": "eb08a217b7d1d6902d526bad150e8790d489a88900e227c37f2d1ac28f9a928b",
+      "sheet": "assets/animations/reaper-harvest.webp",
+      "sheet_bytes": 1398036,
+      "sheet_sha256": "117b81ff1ed7da356417c55b3778d7c0718ed25932b03f68f085d061117d0098",
+      "poster": "assets/animations/reaper-harvest-poster.webp",
+      "poster_bytes": 165264,
+      "poster_sha256": "080a042d910d65557281b982e1eed40e0c100444ee54d41258d54425d9a6e86b",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "frame_count": 8,
+      "clip": "Assets/Resources/Animators/Enemies/Reaper/Attack4.anim",
+      "duration_ms": 1000
+    },
+    {
+      "id": "goblin_ranged_4f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Goblin/RangedAttack.png",
+      "source_sha256": "0ae70e6ebd94d6d78b7e09ae715d6823b1630cfb303e9f4dba5a6628b54745af",
+      "sheet": "assets/animations/goblin-ranged.webp",
+      "sheet_bytes": 574622,
+      "sheet_sha256": "7efaf5aa6a24c5f5032632608627b414c917ba6faaef081233bd17b996ab4dfc",
+      "poster": "assets/animations/goblin-ranged-poster.webp",
+      "poster_bytes": 142442,
+      "poster_sha256": "43cbeb7a909fa0f49f5f3dd45977972b48b932a1343844bffbf0c5f060b5870d",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        384,
+        512
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "frame_count": 4,
+      "clip": "Assets/Resources/Animators/Enemies/Goblin/Attack2.anim",
+      "duration_ms": 517
+    },
+    {
+      "id": "raider_ranged_4f",
+      "source": "Assets/Resources/RemakeV1/Enemies/Raider/RangedAttack.png",
+      "source_sha256": "3e0de7d37e4ed03c86fddad2ddc2a287d83dbcbe70a806070ffe222605ba5f54",
+      "sheet": "assets/animations/raider-ranged.webp",
+      "sheet_bytes": 494136,
+      "sheet_sha256": "be387dba33532bd1cf3a04d404afe2ae304468520823cf68d2cc0b7ce74ba337",
+      "poster": "assets/animations/raider-ranged-poster.webp",
+      "poster_bytes": 123872,
+      "poster_sha256": "db464d8ea46e443016b5468aaf267b2226d646a3c42c2c03d2ec3ec72bf28291",
+      "rgba_pixels_identical": true,
+      "frame_size": [
+        512,
+        512
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "frame_count": 4,
+      "clip": "Assets/Resources/Animators/Enemies/Raider/Attack2.anim",
+      "duration_ms": 517
     }
   ]
 }

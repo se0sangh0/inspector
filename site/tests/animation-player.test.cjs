@@ -112,3 +112,64 @@ test('switching away from a failed motion restores the play label', () => {
   assert.equal(f.play.textContent, 'play');
   assert.equal(f.player.dataset.error, 'false');
 });
+
+test('short cycles stay on row one and wrap at their Unity durations', () => {
+  for (const [name, motion, ms] of [['attacker','idle',767], ['attacker','attack',517], ['crow','idle',517]]) {
+    const f = fixture();
+    f.player.dataset.character = name;
+    f.motion(motion);
+    f.click();
+    f.images[0].onload();
+    for (let frame = 0; frame <= 4; frame++) {
+      f.tick(Math.ceil(frame * ms / 4));
+      assert.equal(f.player.dataset.frame, String(frame % 4));
+      assert.match(f.sheet.style.backgroundPosition, / 0%$/);
+    }
+  }
+});
+
+test('enemy release and hold use the original nonuniform key times', () => {
+  for (const name of ['goblin', 'raider']) {
+    const f = fixture();
+    f.player.dataset.character = name;
+    f.player.dataset.motion = 'ranged';
+    f.click();
+    assert.match(f.images[0].src, new RegExp(name + '-ranged.webp$'));
+    f.images[0].onload();
+    for (const [ms, frame] of [[141,0],[142,1],[223,1],[224,2],[306,3],[516,3],[517,0]]) {
+      f.tick(ms);
+      assert.equal(f.player.dataset.frame, String(frame));
+    }
+  }
+});
+
+test('all Reaper previews reach pose eight and wrap without spilling into a third row', () => {
+  for (const [motion, ms] of Object.entries({idle:1600, swing:1000, summon:1350, teleport:650, harvest:1000})) {
+    const f = fixture();
+    f.player.dataset.character = 'reaper';
+    f.player.dataset.motion = motion;
+    f.click(); f.images[0].onload();
+    f.tick(ms - 1);
+    assert.equal(f.sheet.style.backgroundPosition, '100% 100%');
+    f.tick(ms);
+    assert.equal(f.sheet.style.backgroundPosition, '0% 0%');
+  }
+});
+
+test('all shipped animation files match their manifest and expose both sheet and poster', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../animation-assets.json'), 'utf8'));
+  const crypto = require('node:crypto');
+  const names = new Set();
+  for (const item of manifest.items) {
+    assert.equal(item.frame_count, item.grid[0] * item.grid[1]);
+    assert.equal(names.has(item.sheet), false);
+    names.add(item.sheet);
+    for (const type of ['sheet', 'poster']) {
+      const data = fs.readFileSync(path.join(__dirname, '../preview', item[type]));
+      assert.equal(data.byteLength, item[type + '_bytes']);
+      const expected = item[type + '_sha256'];
+      if (expected) assert.equal(crypto.createHash('sha256').update(data).digest('hex'), expected);
+    }
+  }
+  assert.equal(names.size, 22);
+});

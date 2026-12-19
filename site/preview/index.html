@@ -301,18 +301,18 @@
     #inspector-expo-mockup .inspector-hero-background {
       object-fit: cover;
       object-position: 50% 50%;
-      filter: brightness(0.66) saturate(0.78);
+      filter: saturate(0.9);
     }
 
     #inspector-expo-mockup .inspector-hero-shade {
       background:
         linear-gradient(90deg, rgb(15 17 21 / 0.48), transparent 42%, rgb(15 17 21 / 0.25)),
-        linear-gradient(180deg, rgb(15 17 21 / 0.08), rgb(15 17 21 / 0.7));
+        linear-gradient(180deg, transparent 30%, rgb(15 17 21 / 0.45));
     }
 
     #inspector-expo-mockup .inspector-hero-unit {
       position: absolute;
-      bottom: 4%;
+      bottom: 9%;
       width: 29%;
       height: auto;
       object-fit: contain;
@@ -1419,6 +1419,93 @@
       }
     }
 
+
+    #inspector-expo-mockup [data-character="attacker"] .inspector-sprite-sheet,
+    #inspector-expo-mockup [data-character="crow"] .inspector-sprite-sheet,
+    #inspector-expo-mockup [data-motion="ranged"] .inspector-sprite-sheet {
+      background-size: 400% 100%;
+    }
+    #inspector-expo-mockup [data-character="crow"] .inspector-sprite-viewport,
+    #inspector-expo-mockup [data-character="raider"][data-motion="ranged"] .inspector-sprite-viewport {
+      aspect-ratio: 1;
+    }
+    #inspector-expo-mockup .inspector-sprite-viewport {
+      background: radial-gradient(ellipse at 50% 70%, #22292b 0%, #10141a 58%, #0b0d11 100%);
+    }
+    #inspector-expo-mockup .inspector-sprite-controls button {
+      min-height: 44px;
+    }
+    #inspector-expo-mockup .inspector-sprite-controls [data-sprite-play] {
+      border-color: var(--inspector-brass-soft);
+      color: var(--inspector-brass);
+    }
+    #inspector-expo-mockup .inspector-reaper .inspector-sprite-player {
+      padding: 14px;
+    }
+    #inspector-expo-mockup .inspector-reaper .inspector-sprite-viewport { margin: auto; }
+    #inspector-expo-mockup .inspector-gallery-controls {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    #inspector-expo-mockup.inspector-js .inspector-gallery-controls { display: flex; }
+    #inspector-expo-mockup .inspector-gallery-controls button { min-height: 44px; }
+    #inspector-expo-mockup [data-boss-panel][hidden] { display: none; }
+    #inspector-expo-mockup .inspector-event-art {
+      aspect-ratio: 3/2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0d11;
+    }
+    #inspector-expo-mockup .inspector-event-art img { height: 100%; object-fit: contain; }
+    #inspector-expo-mockup .inspector-event-figure figcaption { min-height: 3em; }
+    #inspector-expo-mockup [data-event-count] {
+      color: var(--inspector-brass);
+      font-family: var(--inspector-font-mono);
+      margin-right: auto;
+    }
+    #inspector-expo-mockup .inspector-reel {
+      display: block;
+      margin-top: 30px;
+      width: 100%;
+      aspect-ratio: 16/9;
+      height: auto;
+      border: 1px solid var(--inspector-hair);
+      background: #080b0d;
+    }
+    #inspector-expo-mockup .inspector-cards {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 44px);
+      margin: clamp(32px, 5vw, 64px) 0 0;
+    }
+    #inspector-expo-mockup .inspector-cards figure {
+      width: min(28%, 148px);
+      text-align: center;
+    }
+    #inspector-expo-mockup .inspector-cards figure:first-child { transform: translateY(9%) rotate(-6deg); }
+    #inspector-expo-mockup .inspector-cards figure:last-child { transform: translateY(9%) rotate(6deg); }
+    #inspector-expo-mockup .inspector-card-art { position: relative; }
+    #inspector-expo-mockup .inspector-card-art img:first-child { width: 100%; display: block; }
+    #inspector-expo-mockup .inspector-card-art img:last-child {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 66%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 4px 5px #0008);
+    }
+    #inspector-expo-mockup .inspector-cards figcaption { color: var(--inspector-text); font-size: 16px; }
+    @media (max-width: 540px) {
+      #inspector-expo-mockup .inspector-enemies { grid-template-columns: 1fr; }
+      #inspector-expo-mockup .inspector-hero-unit { bottom: 12%; }
+      #inspector-expo-mockup .inspector-gallery-controls { gap: 5px; }
+      #inspector-expo-mockup .inspector-gallery-controls button { padding: 6px 9px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #inspector-expo-mockup *,
       #inspector-expo-mockup *::before,
@@ -1481,7 +1568,7 @@
         </div>
         <figure class="inspector-hero-figure">
           <div class="inspector-hero-art inspector-frame" role="img" data-copy-aria="heroArtAlt" aria-label="調查隊與怪異在森林戰場對峙的開發中概念視覺">
-            <img class="inspector-hero-background" src="assets/forest-scene.webp" alt="">
+            <img class="inspector-hero-background" src="assets/moon-gate.webp" width="1672" height="941" fetchpriority="high" alt="">
             <div class="inspector-hero-shade" aria-hidden="true"></div>
             <img class="inspector-hero-unit inspector-unit-defender" src="assets/companion-defender.webp" alt="">
             <img class="inspector-hero-unit inspector-unit-caster" src="assets/companion-caster.webp" alt="">
@@ -1497,6 +1584,29 @@
           <p class="inspector-kicker" data-copy="flowKicker">01 · 出牌流程</p>
           <h2 data-copy="flowTitle" data-reveal>出牌之後，隊伍自行行動</h2>
           <p class="inspector-section-intro" data-copy="flowBody" data-reveal>攻擊、防禦與支援卡牌會形成共用職能堆疊，同伴依照堆疊與隊形採取行動。</p>
+          <div class="inspector-cards" data-reveal>
+            <figure>
+              <div class="inspector-card-art" aria-hidden="true">
+                <img src="assets/field/Card_Attack_Background_v1.webp" alt="" loading="lazy">
+                <img src="assets/field/Badge_Attack_Sword_v1.webp" alt="" loading="lazy">
+              </div>
+              <figcaption data-copy="cardAttack">攻擊</figcaption>
+            </figure>
+            <figure>
+              <div class="inspector-card-art" aria-hidden="true">
+                <img src="assets/field/Card_Defense_Background_v1.webp" alt="" loading="lazy">
+                <img src="assets/field/Badge_Defense_Shield_v1.webp" alt="" loading="lazy">
+              </div>
+              <figcaption data-copy="cardDefense">防禦</figcaption>
+            </figure>
+            <figure>
+              <div class="inspector-card-art" aria-hidden="true">
+                <img src="assets/field/Card_Support_Background_v1.webp" alt="" loading="lazy">
+                <img src="assets/field/Badge_Support_Heart_v1.webp" alt="" loading="lazy">
+              </div>
+              <figcaption data-copy="cardSupport">支援</figcaption>
+            </figure>
+          </div>
           <ol class="inspector-flow-rail" role="list" data-copy-aria="gameFlowAria" aria-label="遊戲流程">
             <li class="inspector-flow-step" data-reveal>
               <span class="inspector-flow-index" aria-hidden="true">01</span>
@@ -1555,7 +1665,7 @@
                 <div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel">
                   <button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="false">待機</button>
                   <button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="true">基本動作</button>
-                  <button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button>
+                  <button class="inspector-sprite-button" type="button" data-motion="ranged" data-copy="goblinRanged" aria-pressed="false">毒針</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button>
                 </div>
               </div>
               <h3 data-copy="goblinActionLabel">哥布林行動序列</h3>
@@ -1573,21 +1683,25 @@
           </div>
           <div class="inspector-roster" data-companion-slider data-reveal role="region" aria-labelledby="inspector-party-title" aria-roledescription="輪播" tabindex="0">
             <div class="inspector-roster-stage inspector-frame" id="inspector-companion-stage">
-            <figure class="inspector-agent" data-companion-slide role="group" aria-label="封鎖兵，第 1 位，共 4 位">
+            <figure class="inspector-agent" data-companion-slide role="group" aria-label="封鎖兵，第 1 位，共 5 位">
               <div class="inspector-sprite-player" data-sprite-player data-character="defender" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="defenderPlayerLabel" aria-label="封鎖兵動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/defender-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               <figcaption data-copy="defenderRole">封鎖兵</figcaption>
             </figure>
-            <figure class="inspector-agent" data-companion-slide role="group" aria-label="元素術士，第 2 位，共 4 位" hidden>
+            <figure class="inspector-agent" data-companion-slide role="group" aria-label="元素術士，第 2 位，共 5 位" hidden>
               <div class="inspector-sprite-player" data-sprite-player data-character="caster" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="casterPlayerLabel" aria-label="元素術士動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/caster-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               <figcaption data-copy="casterRole">元素術士</figcaption>
             </figure>
-            <figure class="inspector-agent" data-companion-slide role="group" aria-label="追獵者，第 3 位，共 4 位" hidden>
+            <figure class="inspector-agent" data-companion-slide role="group" aria-label="追獵者，第 3 位，共 5 位" hidden>
               <div class="inspector-sprite-player" data-sprite-player data-character="offender" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="offenderPlayerLabel" aria-label="追獵者動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/offender-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               <figcaption data-copy="offenderRole">追獵者</figcaption>
             </figure>
-            <figure class="inspector-agent" data-companion-slide role="group" aria-label="治療師，第 4 位，共 4 位" hidden>
+            <figure class="inspector-agent" data-companion-slide role="group" aria-label="治療師，第 4 位，共 5 位" hidden>
               <div class="inspector-sprite-player" data-sprite-player data-character="priest" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="priestPlayerLabel" aria-label="治療師動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/priest-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               <figcaption data-copy="priestRole">治療師</figcaption>
+            </figure>
+            <figure class="inspector-agent" data-companion-slide role="group" aria-label="突擊兵，第 5 位，共 5 位" hidden>
+              <div class="inspector-sprite-player" data-sprite-player data-character="attacker" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="attackerPlayerLabel" aria-label="突擊兵動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/attacker-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
+              <figcaption data-copy="attackerRole">突擊兵</figcaption>
             </figure>
             </div>
             <p class="inspector-sr-only" data-companion-status aria-live="polite" aria-atomic="true">目前顯示：封鎖兵</p>
@@ -1596,6 +1710,7 @@
               <button class="inspector-role-button" type="button" data-companion-select data-copy="casterRole" aria-controls="inspector-companion-stage" aria-pressed="false">元素術士</button>
               <button class="inspector-role-button" type="button" data-companion-select data-copy="offenderRole" aria-controls="inspector-companion-stage" aria-pressed="false">追獵者</button>
               <button class="inspector-role-button" type="button" data-companion-select data-copy="priestRole" aria-controls="inspector-companion-stage" aria-pressed="false">治療師</button>
+              <button class="inspector-role-button" type="button" data-companion-select data-copy="attackerRole" aria-controls="inspector-companion-stage" aria-pressed="false">突擊兵</button>
             </div>
             <div class="inspector-roster-controls">
               <button class="inspector-roster-button" type="button" data-companion-prev data-copy="previousCompanion" aria-controls="inspector-companion-stage">上一位</button>
@@ -1618,20 +1733,27 @@
           </div>
           <figure class="inspector-reaper" data-reveal>
             <div class="inspector-reaper-plate inspector-frame">
-              <img src="assets/reaper-scene.webp" loading="lazy" width="420" height="630" data-copy-alt="reaperAlt" alt="調查隊在木石祭壇前與收割者對峙">
+              <img data-boss-panel="scene" src="assets/reaper-scene.webp" loading="lazy" width="420" height="630" data-copy-alt="reaperAlt" alt="調查隊在木石祭壇前與收割者對峙">
+              <div class="inspector-sprite-player" data-boss-panel="reaper" hidden data-sprite-player data-character="reaper" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="reaperPlayerLabel" aria-label="收割者動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/reaper-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="swing" data-copy="swingMotion" aria-pressed="false">揮砍</button><button class="inspector-sprite-button" type="button" data-motion="summon" data-copy="summonMotion" aria-pressed="false">呼喚烏鴉</button><button class="inspector-sprite-button" type="button" data-motion="teleport" data-copy="teleportMotion" aria-pressed="false">瞬間移動</button><button class="inspector-sprite-button" type="button" data-motion="harvest" data-copy="harvestMotion" aria-pressed="false">收割</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
+              <div class="inspector-sprite-player" data-boss-panel="crow" hidden data-sprite-player data-character="crow" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="crowPlayerLabel" aria-label="烏鴉動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/crow-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
             </div>
-            <figcaption data-copy="reaperLabel">收割者</figcaption>
+            <div class="inspector-gallery-controls" role="group" data-copy-aria="bossControls">
+              <button type="button" class="inspector-role-button" data-boss-choice="scene" data-copy="bossScene" aria-pressed="true">場景</button>
+              <button type="button" class="inspector-role-button" data-boss-choice="reaper" data-copy="reaperLabel" aria-pressed="false">收割者</button>
+              <button type="button" class="inspector-role-button" data-boss-choice="crow" data-copy="crowLabel" aria-pressed="false">烏鴉</button>
+            </div>
+            <figcaption data-copy="reaperLabel" data-boss-caption aria-live="polite">收割者</figcaption>
           </figure>
           <div class="inspector-enemies">
             <figure class="inspector-enemy" data-reveal>
               <div class="inspector-enemy-plate">
-                <div class="inspector-sprite-player" data-sprite-player data-character="goblin" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="goblinPlayerLabel" aria-label="哥布林動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/goblin-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
+                <div class="inspector-sprite-player" data-sprite-player data-character="goblin" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="goblinPlayerLabel" aria-label="哥布林動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/goblin-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-motion="ranged" data-copy="goblinRanged" aria-pressed="false">毒針</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               </div>
               <figcaption data-copy="goblinLabel">哥布林</figcaption>
             </figure>
             <figure class="inspector-enemy" data-reveal>
               <div class="inspector-enemy-plate">
-                <div class="inspector-sprite-player" data-sprite-player data-character="raider" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="raiderPlayerLabel" aria-label="掠奪者動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/raider-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
+                <div class="inspector-sprite-player" data-sprite-player data-character="raider" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="raiderPlayerLabel" aria-label="掠奪者動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/raider-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-motion="ranged" data-copy="raiderRanged" aria-pressed="false">投斧</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               </div>
               <figcaption data-copy="raiderLabel">掠奪者</figcaption>
             </figure>
@@ -1650,7 +1772,12 @@
             <div class="inspector-event-art inspector-frame">
               <img src="assets/event-cold-camp.webp" width="1400" height="788" loading="lazy" decoding="async" data-copy-alt="eventArtAlt" alt="森林峽谷營地中的營火灰燼與遺留工具">
             </div>
-            <figcaption data-copy="eventArtCaption">事件插畫 · 冷清的營地</figcaption>
+            <figcaption data-copy="eventArtCaption" aria-live="polite">事件插畫 · 冷清的營地</figcaption>
+            <div class="inspector-gallery-controls">
+              <span data-event-count>01 / 09</span>
+              <button type="button" class="inspector-roster-button" data-event-step="-1" data-copy="prevPicture">上一張</button>
+              <button type="button" class="inspector-roster-button" data-event-step="1" data-copy="nextPicture">下一張</button>
+            </div>
           </figure>
         </div>
       </section>
@@ -1665,7 +1792,7 @@
           <dl class="inspector-investigation-list">
             <div data-reveal>
               <dt data-copy="routeTitle">十個樓層的岔路</dt>
-              <dd data-copy="routeBody">每一層都要選擇前進的路線。在途中遭遇戰鬥與事件，再前往下一層。</dd>
+              <dd data-copy="routeBody">在岔路口選擇前進的路線。在途中遭遇戰鬥與事件，再前往下一層。</dd>
             </div>
             <div data-reveal>
               <dt data-copy="notebookTitle">這次探索的紀錄</dt>
@@ -1682,12 +1809,12 @@
       <section class="inspector-section" id="inspector-video">
         <div class="inspector-shell">
           <p class="inspector-kicker" data-copy="videoKicker">05 · 核心玩法</p>
-          <h2 data-copy="videoTitle" data-reveal>遊戲實機影片</h2>
-          <p class="inspector-section-intro" data-copy="videoBody" data-reveal>我們正在準備影片，介紹如何用卡牌指揮同伴，以及探索岔路的過程。</p>
-          <div class="inspector-pending inspector-pending-band" data-reveal>
-            <span class="inspector-pending-mark" aria-hidden="true"></span>
-            <span class="inspector-pending-text" data-copy="videoPlaceholder">影片準備中</span>
-          </div>
+          <h2 data-copy="videoTitle" data-reveal>30 秒遊戲介紹</h2>
+          <p class="inspector-section-intro" data-copy="videoBody" data-reveal>從岔路到戰鬥，看看調查隊如何前進。影片由韓文開發版畫面與角色動畫剪輯而成，無聲。</p>
+          <video class="inspector-reel" controls playsinline preload="none" width="1280" height="720" poster="assets/field/battle-preview.webp" data-copy-aria="videoTitle">
+            <source src="assets/inspector-30s.mp4" type="video/mp4">
+            <a href="assets/inspector-30s.mp4" data-copy="videoTitle">30 秒遊戲介紹</a>
+          </video>
         </div>
       </section>
 
@@ -1791,7 +1918,7 @@
           clueTitle: "在多次探索中累積線索",
           notebookBody: "調查員筆記本會記下本次探索的路線、事件與結果，供你回顧。",
           notebookTitle: "這次探索的紀錄",
-          routeBody: "每一層都要選擇前進的路線。在途中遭遇戰鬥與事件，再前往下一層。",
+          routeBody: "在岔路口選擇前進的路線。在途中遭遇戰鬥與事件，再前往下一層。",
           routeTitle: "十個樓層的岔路",
           investigationBody: "在目前的開發版本中，你將選擇路線、記錄事件與發現，逐步深入裂隙。",
           investigationTitle: "探索結束，線索仍然留下",
@@ -1859,9 +1986,27 @@
           eventArtAlt: "森林峽谷營地中的營火灰燼與遺留工具",
           eventArtCaption: "事件插畫 · 冷清的營地",
           videoKicker: "05 · 核心玩法",
-          videoTitle: "遊戲實機影片",
-          videoBody: "我們正在準備影片，介紹如何用卡牌指揮同伴，以及探索岔路的過程。",
-          videoPlaceholder: "影片準備中",
+          attackerRole: "突擊兵",
+          crowLabel: "烏鴉",
+          attackerPlayerLabel: "突擊兵動作預覽",
+          crowPlayerLabel: "烏鴉動作預覽",
+          reaperPlayerLabel: "收割者動作預覽",
+          swingMotion: "揮砍",
+          harvestMotion: "收割",
+          summonMotion: "呼喚烏鴉",
+          teleportMotion: "瞬間移動",
+          goblinRanged: "毒針",
+          raiderRanged: "投斧",
+          bossScene: "場景",
+          bossControls: "選擇場景或角色",
+          cardAttack: "攻擊",
+          cardDefense: "防禦",
+          cardSupport: "支援",
+          prevPicture: "上一張",
+          nextPicture: "下一張",
+          videoTitle: "30 秒遊戲介紹",
+          videoBody: "從岔路到戰鬥，看看調查隊如何前進。影片由韓文開發版畫面與角色動畫剪輯而成，無聲。",
+          eventNames: ["注視的烏鴉", "封印的補給箱", "牆上的刻痕", "蓋有紅色火漆印的文件", "林間的小祠堂", "被遺忘的供奉祭壇", "裂隙中的手", "老舊的紀錄簿"],
           developmentNotice: "本頁使用開發中的概念視覺呈現遊戲氛圍與系統方向，並不代表最終遊戲畫面。",
           formatLabel: "形式",
           formatValue: "遊戲",
@@ -1897,7 +2042,7 @@
           clueTitle: "Clues collected across expeditions",
           notebookBody: "Revisit the routes, events, and outcomes of your current expedition in the investigator's notebook.",
           notebookTitle: "A record of this expedition",
-          routeBody: "Choose a path on each floor. Face battles and events along the way before moving to the next floor.",
+          routeBody: "Choose your route at each fork. Face battles and events along the way before moving to the next floor.",
           routeTitle: "Paths across ten floors",
           investigationBody: "In the current development build, choose your route and record events and discoveries as you venture deeper into the rift.",
           investigationTitle: "The expedition ends. The clues remain.",
@@ -1965,9 +2110,27 @@
           eventArtAlt: "Campfire ashes and tools left at a campsite in a forest gorge",
           eventArtCaption: "Event illustration · A Cold Campsite",
           videoKicker: "05 · Preview",
-          videoTitle: "Gameplay video",
-          videoBody: "A video showing how you command companions with cards and explore branching paths is in preparation.",
-          videoPlaceholder: "Video in preparation",
+          attackerRole: "Shock Trooper",
+          crowLabel: "Raven",
+          attackerPlayerLabel: "Shock Trooper animation",
+          crowPlayerLabel: "Raven animation",
+          reaperPlayerLabel: "Reaper animation",
+          swingMotion: "Swing",
+          harvestMotion: "Harvest",
+          summonMotion: "Call Ravens",
+          teleportMotion: "Teleport",
+          goblinRanged: "Poison dart",
+          raiderRanged: "Axe throw",
+          bossScene: "Scene",
+          bossControls: "Choose a scene or character",
+          cardAttack: "Attack",
+          cardDefense: "Defense",
+          cardSupport: "Support",
+          prevPicture: "Previous",
+          nextPicture: "Next",
+          videoTitle: "A 30-second look at INSPECTOR",
+          videoBody: "Follow the team from a fork in the road into battle. This silent preview combines Korean development screenshots with character animations.",
+          eventNames: ["The Watching Raven", "Sealed Supply Crate", "Marks on the Wall", "Documents with red wax seals", "A shrine among the trees", "Forgotten Offering Altar", "A Hand in the Rift", "A weathered logbook"],
           developmentNotice: "This page uses work-in-progress concept visuals to present the game's atmosphere and system direction, not final gameplay footage.",
           formatLabel: "Format",
           formatValue: "Game",
@@ -2003,7 +2166,7 @@
           clueTitle: "탐사를 거듭하며 모으는 단서",
           notebookBody: "조사관 수첩에서 이번 탐사의 경로와 사건, 그 결과를 다시 읽을 수 있습니다.",
           notebookTitle: "이번 탐사의 기록",
-          routeBody: "층마다 갈 길을 고릅니다. 선택한 경로에서 전투와 사건을 마주하고, 다음 층으로 향합니다.",
+          routeBody: "갈림길이 나오면 경로를 고릅니다. 선택한 경로에서 전투와 사건을 마주하고, 다음 층으로 향합니다.",
           routeTitle: "10개 층의 갈림길",
           investigationBody: "현재 개발 빌드에서는 탐사 경로를 고르고, 사건과 발견을 기록하며 균열 안쪽으로 나아갑니다.",
           investigationTitle: "탐사가 끝나도, 단서는 남는다",
@@ -2071,9 +2234,27 @@
           eventArtAlt: "숲속 협곡의 야영지에 남은 모닥불 재와 도구",
           eventArtCaption: "사건 삽화 · 식어 있는 야영지",
           videoKicker: "05 · 핵심 플레이",
-          videoTitle: "플레이 영상",
-          videoBody: "카드로 동료를 지휘하고 경로를 탐사하는 모습을 담은 영상을 준비하고 있습니다.",
-          videoPlaceholder: "영상 준비 중",
+          attackerRole: "돌격병",
+          crowLabel: "까마귀",
+          attackerPlayerLabel: "돌격병 동작 미리보기",
+          crowPlayerLabel: "까마귀 동작 미리보기",
+          reaperPlayerLabel: "거두는 자 동작 미리보기",
+          swingMotion: "낫 휘두르기",
+          harvestMotion: "수확",
+          summonMotion: "까마귀 부름",
+          teleportMotion: "순간이동",
+          goblinRanged: "독침",
+          raiderRanged: "도끼 투척",
+          bossScene: "대치 장면",
+          bossControls: "장면 또는 캐릭터 선택",
+          cardAttack: "공격",
+          cardDefense: "방어",
+          cardSupport: "지원",
+          prevPicture: "이전 그림",
+          nextPicture: "다음 그림",
+          videoTitle: "30초로 보는 괴이탐사국",
+          videoBody: "갈림길에서 전투까지 조사대를 따라가 보세요. 한국어 개발 버전의 화면과 캐릭터 애니메이션을 편집한 무음 영상입니다.",
+          eventNames: ["지켜보는 까마귀", "봉인된 보급 상자", "벽에 새겨진 눈금", "붉은 봉인이 찍힌 문서", "숲속의 작은 사당", "잊힌 봉납 제단", "갈라진 틈새의 손", "낡은 기록장"],
           developmentNotice: "이 페이지의 이미지는 게임의 분위기와 시스템 방향을 보여 주는 개발 중 콘셉트 비주얼이며, 최종 게임 화면이 아닙니다.",
           formatLabel: "형식",
           formatValue: "게임",
@@ -2110,7 +2291,28 @@
       const companionSelectors = Array.from(root.querySelectorAll("[data-companion-select]"));
       const spritePlayers = Array.from(root.querySelectorAll("[data-sprite-player]"));
       const motionSheetBase = "assets/animations";
-      const spriteDuration = { idle: 1600, attack: 900 };
+      const spriteDuration = { idle: 1600, attack: 900, swing: 1000, summon: 1350, teleport: 650, harvest: 1000 };
+      const frameCount = ({ dataset: d }) =>
+        d.character === "attacker" || d.character === "crow" || d.motion === "ranged" ? 4 : 8;
+      const durationOf = (player) => {
+        if (frameCount(player) === 4) {
+          return player.dataset.character === "attacker" && player.dataset.motion === "idle" ? 767 : 517;
+        }
+        return spriteDuration[player.dataset.motion] || spriteDuration.idle;
+      };
+      const poseAt = (player, elapsed) => {
+        const cycle = durationOf(player);
+        const time = ((elapsed % cycle) + cycle) % cycle;
+        if (player.dataset.motion === "ranged") {
+          return time < 142 ? 0 : time < 224 ? 1 : time < 306 ? 2 : 3;
+        }
+        return Math.floor(time * frameCount(player) / cycle);
+      };
+      const poseStart = (player) => {
+        const frame = Number(player.dataset.frame || 0);
+        if (player.dataset.motion === "ranged") return [0, 142, 224, 306][frame];
+        return frame * durationOf(player) / frameCount(player);
+      };
       let spriteFrameLoop = 0;
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       let activeCompanionIndex = 0;
@@ -2151,9 +2353,10 @@
           spritePlayers.forEach((player) => {
             if (player.dataset.playing !== "true" || player.dataset.visible === "false" || document.hidden) return;
             active = true;
-            const duration = spriteDuration[player.dataset.motion] || spriteDuration.idle;
             const elapsed = now - Number(player.dataset.startedAt || now);
-            player.dataset.frame = String(Math.floor((elapsed / duration) * 8) % 8);
+            const nextFrame = String(poseAt(player, elapsed));
+            if (nextFrame === player.dataset.frame) return;
+            player.dataset.frame = nextFrame;
             paintSpriteFrame(player);
           });
           if (active) spriteFrameLoop = window.requestAnimationFrame(loop);
@@ -2195,7 +2398,7 @@
         loadSpriteSheet(player, () => {
           if (player.dataset.visible === "false" || document.hidden) return;
           player.dataset.playing = "true";
-          player.dataset.startedAt = String(performance.now() - (Number(player.dataset.frame || 0) / 8) * (spriteDuration[player.dataset.motion] || spriteDuration.idle));
+          player.dataset.startedAt = String(performance.now() - poseStart(player));
           updateSpriteButton(player);
           startSpriteLoop();
         });
@@ -2265,6 +2468,37 @@
         updateCompanionSlider(copy[select.value] || copy.zh);
       };
 
+      const bossPanels = Array.from(root.querySelectorAll("[data-boss-panel]"));
+      const bossChoices = Array.from(root.querySelectorAll("[data-boss-choice]"));
+      const bossCaption = root.querySelector("[data-boss-caption]");
+      const eventNames = ["cold_camp", "crow_watcher", "supply_cache", "scratch_marks",
+        "deploy_order", "field_altar", "forgotten_altar", "hand_in_the_rift", "unfamiliar_log"];
+      const eventImage = root.querySelector(".inspector-event-art img");
+      const eventCaption = root.querySelector(".inspector-event-figure figcaption");
+      const eventCount = root.querySelector("[data-event-count]");
+      let eventIndex = 0;
+      let bossView = "scene";
+      const updateGallery = () => {
+        const t = selectedCopy();
+        bossCaption.textContent = bossView === "crow" ? t.crowLabel : t.reaperLabel;
+        eventCaption.textContent = eventIndex ? t.eventNames[eventIndex - 1] : t.eventArtCaption;
+        eventImage.alt = eventIndex ? t.eventNames[eventIndex - 1] : t.eventArtAlt;
+        eventCount.textContent = [eventIndex + 1, eventNames.length].map(n => String(n).padStart(2, "0")).join(" / ");
+      };
+      bossChoices.forEach((choice) => choice.addEventListener("click", () => {
+        bossView = choice.dataset.bossChoice;
+        bossPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.bossPanel !== bossView;
+          if (panel.hidden && panel.dataset.character) stopSprite(panel);
+        });
+        bossChoices.forEach((button) => button.setAttribute("aria-pressed", String(button === choice)));
+        updateGallery();
+      }));
+      root.querySelectorAll("[data-event-step]").forEach((button) => button.addEventListener("click", () => {
+        eventIndex = (eventIndex + Number(button.dataset.eventStep) + eventNames.length) % eventNames.length;
+        eventImage.src = eventIndex ? `assets/field/evt_${eventNames[eventIndex]}.webp` : "assets/event-cold-camp.webp";
+        updateGallery();
+      }));
       const updateCopy = (language) => {
         const selected = copy[language] || copy.zh;
         root.setAttribute("lang", selected.lang);
@@ -2283,6 +2517,7 @@
           if (selected[key] !== undefined) element.setAttribute("aria-label", selected[key]);
         });
         select.setAttribute("aria-label", selected.languageLabel);
+        updateGallery();
         spritePlayers.forEach((player) => updateSpriteButton(player));
         updateCompanionSlider(selected);
       };
