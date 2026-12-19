@@ -357,7 +357,19 @@
       font-size: 13px;
     }
 
+    #inspector-expo-mockup .inspector-film-link {
+      color: var(--inspector-brass);
+      padding-block: 10px;
+      text-underline-offset: 4px;
+      font-weight: 600;
+    }
+
     #inspector-expo-mockup .inspector-hero-figure figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      align-items: center;
+      justify-content: space-between;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--inspector-line-soft);
@@ -1420,11 +1432,13 @@
     }
 
 
+    #inspector-expo-mockup [data-motion="fireball"] .inspector-sprite-sheet,
     #inspector-expo-mockup [data-character="attacker"] .inspector-sprite-sheet,
     #inspector-expo-mockup [data-character="crow"] .inspector-sprite-sheet,
     #inspector-expo-mockup [data-motion="ranged"] .inspector-sprite-sheet {
       background-size: 400% 100%;
     }
+    #inspector-expo-mockup [data-motion="fireball"] .inspector-sprite-viewport,
     #inspector-expo-mockup [data-character="crow"] .inspector-sprite-viewport,
     #inspector-expo-mockup [data-character="raider"][data-motion="ranged"] .inspector-sprite-viewport {
       aspect-ratio: 1;
@@ -1575,7 +1589,10 @@
             <img class="inspector-hero-unit inspector-unit-goblin" src="assets/enemy-goblin.webp" alt="">
             <img class="inspector-hero-unit inspector-unit-raider" src="assets/enemy-raider.webp" alt="">
           </div>
-          <figcaption data-copy="conceptCaption">開發中概念視覺。並非最終遊戲畫面。</figcaption>
+          <figcaption>
+            <span data-copy="conceptCaption">開發中概念視覺。並非最終遊戲畫面。</span>
+            <a class="inspector-film-link" href="#inspector-video" data-copy="watchFilm">觀看 30 秒影片</a>
+          </figcaption>
         </figure>
       </section>
 
@@ -1651,7 +1668,7 @@
                 <div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel">
                   <button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="false">待機</button>
                   <button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="true">基本動作</button>
-                  <button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button>
+                  <button class="inspector-sprite-button" type="button" data-motion="fireball" data-copy="fireballMotion" aria-pressed="false">火球</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button>
                 </div>
               </div>
               <h3 data-copy="casterActionLabel">元素術士行動序列</h3>
@@ -1688,7 +1705,7 @@
               <figcaption data-copy="defenderRole">封鎖兵</figcaption>
             </figure>
             <figure class="inspector-agent" data-companion-slide role="group" aria-label="元素術士，第 2 位，共 5 位" hidden>
-              <div class="inspector-sprite-player" data-sprite-player data-character="caster" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="casterPlayerLabel" aria-label="元素術士動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/caster-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
+              <div class="inspector-sprite-player" data-sprite-player data-character="caster" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="casterPlayerLabel" aria-label="元素術士動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/caster-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-motion="fireball" data-copy="fireballMotion" aria-pressed="false">火球</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               <figcaption data-copy="casterRole">元素術士</figcaption>
             </figure>
             <figure class="inspector-agent" data-companion-slide role="group" aria-label="追獵者，第 3 位，共 5 位" hidden>
@@ -1700,7 +1717,7 @@
               <figcaption data-copy="priestRole">治療師</figcaption>
             </figure>
             <figure class="inspector-agent" data-companion-slide role="group" aria-label="突擊兵，第 5 位，共 5 位" hidden>
-              <div class="inspector-sprite-player" data-sprite-player data-character="attacker" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="attackerPlayerLabel" aria-label="突擊兵動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/attacker-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
+              <div class="inspector-sprite-player" data-sprite-player data-character="attacker" data-default-motion="idle" data-motion="idle" data-loaded="false"><div class="inspector-sprite-viewport" data-sprite-viewport role="img" data-copy-aria="attackerPlayerLabel" aria-label="突擊兵動作預覽"><img class="inspector-sprite-poster" loading="lazy" src="assets/animations/attacker-idle-poster.webp" aria-hidden="true" alt=""><span class="inspector-sprite-sheet" data-sprite-sheet aria-hidden="true"></span></div><div class="inspector-sprite-controls" role="group" data-copy-aria="motionControlsLabel"><button class="inspector-sprite-button" type="button" data-motion="idle" data-copy="idleMotion" aria-pressed="true">待機</button><button class="inspector-sprite-button" type="button" data-motion="attack" data-copy="attackMotion" aria-pressed="false">基本動作</button><button class="inspector-sprite-button" type="button" data-motion="brace" data-copy="braceMotion" aria-pressed="false">不屈</button><button class="inspector-sprite-button" type="button" data-sprite-play data-copy="playMotion">播放</button></div></div>
               <figcaption data-copy="attackerRole">突擊兵</figcaption>
             </figure>
             </div>
@@ -1986,6 +2003,9 @@
           eventArtAlt: "森林峽谷營地中的營火灰燼與遺留工具",
           eventArtCaption: "事件插畫 · 冷清的營地",
           videoKicker: "05 · 核心玩法",
+          fireballMotion: "火球",
+          braceMotion: "不屈",
+          watchFilm: "觀看 30 秒影片",
           attackerRole: "突擊兵",
           crowLabel: "烏鴉",
           attackerPlayerLabel: "突擊兵動作預覽",
@@ -2110,6 +2130,9 @@
           eventArtAlt: "Campfire ashes and tools left at a campsite in a forest gorge",
           eventArtCaption: "Event illustration · A Cold Campsite",
           videoKicker: "05 · Preview",
+          fireballMotion: "Fireball",
+          braceMotion: "Indomitable",
+          watchFilm: "Watch 30-second preview",
           attackerRole: "Shock Trooper",
           crowLabel: "Raven",
           attackerPlayerLabel: "Shock Trooper animation",
@@ -2234,6 +2257,9 @@
           eventArtAlt: "숲속 협곡의 야영지에 남은 모닥불 재와 도구",
           eventArtCaption: "사건 삽화 · 식어 있는 야영지",
           videoKicker: "05 · 핵심 플레이",
+          fireballMotion: "파이어볼",
+          braceMotion: "불굴",
+          watchFilm: "30초 영상 보기",
           attackerRole: "돌격병",
           crowLabel: "까마귀",
           attackerPlayerLabel: "돌격병 동작 미리보기",
@@ -2293,7 +2319,7 @@
       const motionSheetBase = "assets/animations";
       const spriteDuration = { idle: 1600, attack: 900, swing: 1000, summon: 1350, teleport: 650, harvest: 1000 };
       const frameCount = ({ dataset: d }) =>
-        d.character === "attacker" || d.character === "crow" || d.motion === "ranged" ? 4 : 8;
+        d.character === "attacker" || d.character === "crow" || d.motion === "fireball" || d.motion === "ranged" ? 4 : 8;
       const durationOf = (player) => {
         if (frameCount(player) === 4) {
           return player.dataset.character === "attacker" && player.dataset.motion === "idle" ? 767 : 517;

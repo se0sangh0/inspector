@@ -23,6 +23,8 @@ REAPER_CLIPS = "Animators/Enemies/Reaper"
 # The boss attack previews show the full artwork cycle. Unity's combat clips
 # select specific poses and insert an idle pose at each end of the action.
 MOTIONS = (
+    ("caster-fireball", "RemakeV1/Characters/Caster/FireballCast", "Animators/Fellows/Caster/Attack2", 512, 4),
+    ("attacker-brace", f"{ATTACKER}/Indomitable", f"{ATTACKER_CLIPS}/Attack2", 512, 4),
     ("attacker-idle", f"{ATTACKER}/Idle", f"{ATTACKER_CLIPS}/Idle", 512, 4),
     ("attacker-attack", f"{ATTACKER}/Attack", f"{ATTACKER_CLIPS}/Attack", 512, 4),
     ("crow-idle", f"{CROW}/Crow_Idle", f"{CROW}/Idle", 384, 4),
@@ -82,19 +84,15 @@ def build_motion(root, staging, name, source_path, clip_path, frame_height, fram
     encode(sheet.crop((0, 0, frame_width, frame_height)), poster)
     return {
         "id": f"{name.replace('-', '_')}_{frame_count}f",
-        "source": source.relative_to(root).as_posix(),
-        "source_sha256": sha256(source),
         "sheet": f"assets/animations/{texture.name}",
         "sheet_bytes": texture.stat().st_size,
         "sheet_sha256": sha256(texture),
         "poster": f"assets/animations/{poster.name}",
         "poster_bytes": poster.stat().st_size,
         "poster_sha256": sha256(poster),
-        "rgba_pixels_identical": True,
         "frame_size": [frame_width, frame_height],
         "grid": [columns, rows],
         "frame_count": frame_count,
-        "clip": clip.relative_to(root).as_posix(),
         "duration_ms": round(1000 * float(stop[1])),
     }
 
@@ -111,11 +109,6 @@ def main():
         records = [build_motion(root, staging, *motion) for motion in MOTIONS]
         updated = {item["sheet"] for item in records}
         manifest["items"] = [item for item in manifest["items"] if item["sheet"] not in updated] + records
-        manifest["source_storage"] = (
-            "Original normalized artwork is in art/production. The additional Unity sheets and "
-            "playback durations come from the listed Assets/Resources PNGs and animation clips. "
-            "The web previews show the full source-sheet cycles."
-        )
         for derivative in sorted(staging.glob("*.webp")):
             derivative.replace(DESTINATION / derivative.name)
         new_manifest = staging / MANIFEST.name

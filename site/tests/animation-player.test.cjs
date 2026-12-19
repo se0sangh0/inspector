@@ -114,10 +114,10 @@ test('switching away from a failed motion restores the play label', () => {
 });
 
 test('short cycles stay on row one and wrap at their Unity durations', () => {
-  for (const [name, motion, ms] of [['attacker','idle',767], ['attacker','attack',517], ['crow','idle',517]]) {
+  for (const [name, motion, ms] of [['attacker','idle',767], ['attacker','attack',517], ['crow','idle',517], ['attacker','brace',517], ['caster','fireball',517]]) {
     const f = fixture();
     f.player.dataset.character = name;
-    f.motion(motion);
+    f.player.dataset.motion = motion;
     f.click();
     f.images[0].onload();
     for (let frame = 0; frame <= 4; frame++) {
@@ -168,8 +168,8 @@ test('all shipped animation files match their manifest and expose both sheet and
       const data = fs.readFileSync(path.join(__dirname, '../preview', item[type]));
       assert.equal(data.byteLength, item[type + '_bytes']);
       const expected = item[type + '_sha256'];
-      if (expected) assert.equal(crypto.createHash('sha256').update(data).digest('hex'), expected);
+      assert.equal(crypto.createHash('sha256').update(data).digest('hex'), expected);
     }
   }
-  assert.equal(names.size, 22);
+  assert.equal(names.size, 24);
 });
