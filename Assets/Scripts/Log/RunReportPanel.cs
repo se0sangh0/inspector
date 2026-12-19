@@ -223,14 +223,17 @@ public class RunReportPanel : MonoBehaviour
         string zone = cleared ? Loc.Tr("성소") : (reached > 0 ? Loc.Tr("제 {0}구역", reached) : Loc.Tr("미상"));
 
         var sb = new StringBuilder();
-        sb.AppendLine(Loc.Tr("결과: {0}", cleared ? Loc.Tr("임무 완수") : Loc.Tr("임무 실패")));
+        sb.Append("<b><color=#E8CA90>").Append(Loc.Tr("결과: {0}", cleared ? Loc.Tr("임무 완수") : Loc.Tr("임무 실패"))).AppendLine("</color></b>");
         sb.AppendLine(Loc.Tr("탐사 구역: 야생림—협곡—경작지—성소"));
         sb.AppendLine(Loc.Tr("도달 구역: {0}", zone));
         sb.AppendLine(Loc.Tr("기록 요약: 전투 {0}건, 사건 {1}건, 정비/회복 {2}건, 현장 관찰 {3}건 확인.", battles, choices, recoveries, observations));
         if (recruits > 0) sb.AppendLine(Loc.Tr("          동료 편성 변동 {0}건.", recruits));
-        sb.AppendLine(Loc.Tr("획득 영혼석: {0}개", soul));
-        sb.AppendLine();
-        if (cleared) sb.Append(Loc.Tr("그들은 무엇을 지키고 있었나."));
+        sb.Append("<b>").Append(Loc.Tr("획득 영혼석: {0}개", soul)).Append("</b>");
+        if (cleared)
+        {
+            sb.AppendLine().AppendLine();
+            sb.Append("<color=#D7C5A6>").Append(Loc.Tr("그들은 무엇을 지키고 있었나.")).Append("</color>");
+        }
         return sb.ToString();
     }
 
@@ -259,21 +262,25 @@ public class RunReportPanel : MonoBehaviour
         _reportStage = NewUI("ReportStage", canvasGo.transform);
         Stretch((RectTransform)_reportStage.transform);
 
-        var paper = NewFolio(_reportStage.transform, .15f, .93f);
-        _reportTitle = NewText("ReportTitle", paper.transform, "", font, 46, BattleHudTheme.Text, FontStyles.Bold);
-        FieldGuideArt.Place(_reportTitle.rectTransform, .07f, .79f, .93f, .94f);
+        var paper = NewFolio(_reportStage.transform, .11f, .93f, .67f);
+        _reportTitle = NewText("ReportTitle", paper.transform, "", font, 50, BattleHudTheme.Text, FontStyles.Bold);
+        FieldGuideArt.Place(_reportTitle.rectTransform, .065f, .818f, .935f, .946f);
         _reportTitle.alignment = TextAlignmentOptions.MidlineLeft;
 
         var rule = NewImage("Rule", paper.transform);
-        FieldGuideArt.Place(rule.rectTransform, .07f, .77f, .93f, .774f);
+        FieldGuideArt.Place(rule.rectTransform, .065f, .805f, .935f, .808f);
         rule.color = BattleHudTheme.Bronze;
         rule.raycastTarget = false;
 
-        _reportText = NewText("Report", paper.transform, "", font, 29, Ink, FontStyles.Normal);
-        FieldGuideArt.Place(_reportText.rectTransform, .07f, .19f, .93f, .71f);
+        _reportText = NewText("Report", paper.transform, "", font, 34, Ink, FontStyles.Normal);
+        FieldGuideArt.Place(_reportText.rectTransform, .065f, .15f, .935f, .76f);
         _reportText.alignment = TextAlignmentOptions.TopLeft;
         _reportText.textWrappingMode = TextWrappingModes.Normal;
+        _reportText.enableAutoSizing = true;
+        _reportText.fontSizeMin = 26f;
+        _reportText.fontSizeMax = 34f;
         _reportText.lineSpacing = 8f;
+        _reportText.paragraphSpacing = 18f;
 
         var confirmBtn = NewButton("ConfirmButton", paper.transform, "확인", font, new Vector2(0, 34));
         confirmBtn.onClick.AddListener(OnConfirm);
@@ -324,10 +331,10 @@ public class RunReportPanel : MonoBehaviour
         go.transform.SetParent(parent, false);
         return go;
     }
-    private Image NewFolio(Transform parent, float bottom, float top)
+    private Image NewFolio(Transform parent, float bottom, float top, float right = .61f)
     {
         var folio = NewImage("Paper", parent);
-        FieldGuideArt.Place(folio.rectTransform, .055f, bottom, .61f, top);
+        FieldGuideArt.Place(folio.rectTransform, .055f, bottom, right, top);
         FieldGuideArt.Frame(folio);
         folio.raycastTarget = false;
         return folio;

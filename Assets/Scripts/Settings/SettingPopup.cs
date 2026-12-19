@@ -81,6 +81,7 @@ public class SettingPopup : PanelBase
     {
         if (AudioManager.Instance != null)
         {
+            AudioManager.Instance.PlaySfxById(SfxId.ButtonClick);
             if (bgmSlider != null) bgmSlider.SetValueWithoutNotify(AudioManager.Instance.BgmVolume);
             if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(AudioManager.Instance.SfxVolume);
         }
@@ -311,6 +312,12 @@ public class SettingPopup : PanelBase
     // ── 닫히기 직전 리스너 해제 ────────────────────────────────────
     protected override void OnClosed() => BindListeners(false);
 
+    private void CloseFromButton()
+    {
+        AudioManager.Instance?.PlaySfxById(SfxId.Cancel);
+        Close();
+    }
+
     private void BindListeners(bool subscribe)
     {
         if (bgmSlider != null)
@@ -350,8 +357,8 @@ public class SettingPopup : PanelBase
         }
         if (closeButton != null)
         {
-            closeButton.onClick.RemoveListener(Close);
-            if (subscribe) closeButton.onClick.AddListener(Close);
+            closeButton.onClick.RemoveListener(CloseFromButton);
+            if (subscribe) closeButton.onClick.AddListener(CloseFromButton);
         }
     }
 

@@ -490,25 +490,30 @@ public class BattleCardSprites : MonoBehaviour
         CacheOriginalColors();
         if (_teleportSeq != null && _teleportSeq.IsActive()) _teleportSeq.Kill();
 
-        Vector3 origin = transform.position;
+        Vector3 origin = transform.localPosition;
         _teleportSeq = DOTween.Sequence();
         if (preDelay > 0f) _teleportSeq.AppendInterval(preDelay);
 
         var outT = BuildFadeTween(0f, fadeDuration);
         if (outT != null) _teleportSeq.Append(outT);
 
-        _teleportSeq.AppendCallback(() => transform.position = ghostWorldPos);   // 아군 후방으로 이동
+        _teleportSeq.AppendCallback(() =>
+        {
+            var grounding = GetComponent<BattleActorGrounding>();
+            if (grounding != null) ghostWorldPos.x = grounding.ClampGhostX(ghostWorldPos.x);
+            transform.position = ghostWorldPos;
+        });
         var ghostIn = BuildFadeTween(0.45f, fadeDuration * 0.7f);
         if (ghostIn != null) _teleportSeq.Append(ghostIn);                        // 잔상으로 출현
         _teleportSeq.AppendInterval(ghostHold);
         var ghostOut = BuildFadeTween(0f, fadeDuration * 0.7f);
         if (ghostOut != null) _teleportSeq.Append(ghostOut);
 
-        _teleportSeq.AppendCallback(() => transform.position = origin);          // 원위치 복귀
+        _teleportSeq.AppendCallback(() => transform.localPosition = origin);          // 원위치 복귀
         var inT = BuildFadeTween(1f, fadeDuration);
         if (inT != null) _teleportSeq.Append(inT);
 
-        _teleportSeq.OnKill(() => { transform.position = origin; RestoreCardColor(); });
+        _teleportSeq.OnKill(() => { transform.localPosition = origin; RestoreCardColor(); });
     }
 
     private Transform ResolveFlipTarget()

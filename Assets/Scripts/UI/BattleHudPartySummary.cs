@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>전투 HUD에 살아 있는 파티 이름과 HP·실드를 읽기 전용으로 표시한다.</summary>
 public sealed class BattleHudPartySummary : MonoBehaviour
@@ -11,12 +12,16 @@ public sealed class BattleHudPartySummary : MonoBehaviour
     private TMP_Text[] _healthTexts = new TMP_Text[SlotCount];
     private readonly List<FellowData> _bound = new();
     private bool _initialized;
+    private Image[] _portraits, _badges, _bars;
 
     /// <summary>부모가 생성한 네 이름·네 HP 텍스트를 연결한다. 이미 활성화된 뒤 호출해도 즉시 갱신한다.</summary>
-    public void Initialize(TMP_Text[] names, TMP_Text[] health)
+    public void Initialize(TMP_Text[] names, TMP_Text[] health, Image[] portraits, Image[] badges, Image[] bars)
     {
         _nameTexts = CopySlots(names);
         _healthTexts = CopySlots(health);
+        _portraits = portraits;
+        _badges = badges;
+        _bars = bars;
         _initialized = true;
         Subscribe();
     }
@@ -99,18 +104,22 @@ public sealed class BattleHudPartySummary : MonoBehaviour
         for (int index = 0; index < SlotCount; index++)
         {
             var fellow = index < fellows.Count ? fellows[index] : null;
-            if (_nameTexts[index] != null)
-            {
-                string key = fellow == null ? string.Empty : (!string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.id);
-                if (string.IsNullOrEmpty(key)) _nameTexts[index].text = string.Empty;
-                else Loc.Set(_nameTexts[index], key);
-            }
-            if (_healthTexts[index] != null)
-            {
-                _healthTexts[index].text = fellow == null
-                    ? string.Empty
-                    : $"{fellow.CurrentHp}/{(fellow.maxHp > 0 ? fellow.maxHp : 100)}" + (fellow.shield > 0 ? $" (+{fellow.shield})" : string.Empty);
-            }
+            _nameTexts[index].transform.parent.gameObject.SetActive(fellow != null);
+            if (fellow == null) continue;
+            var face = _portraits[index];
+            face.sprite = fellow.portrait != null ? fellow.portrait : fellow.fellowSprite;
+            face.enabled = face.sprite != null;
+            var role = (StackType)fellow.role;
+            _badges[index].sprite = StackCardArt.Badge(role);
+            float life = Mathf.Clamp01(fellow.CurrentHp / (float)(fellow.maxHp > 0 ? fellow.maxHp : 100));
+            _bars[index].rectTransform.anchorMax = new Vector2(life, 1);
+            _bars[index].color = life < .3f ? new Color(1, .31f, .19f) : BattleHudTheme.Teal;
+            _healthTexts[index].color = fellow.shield > 0 ? BattleHudLayout.RoleColor(StackType.Tank) : BattleHudTheme.Text;
+            string key = !string.IsNullOrEmpty(fellow.displayName) ? fellow.displayName : fellow.id;
+            if (string.IsNullOrEmpty(key)) _nameTexts[index].text = string.Empty;
+            else Loc.Set(_nameTexts[index], key);
+            _healthTexts[index].text = $"{fellow.CurrentHp}/{(fellow.maxHp > 0 ? fellow.maxHp : 100)}" +
+                                       (fellow.shield > 0 ? $" (+{fellow.shield})" : string.Empty);
         }
     }
 

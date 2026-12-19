@@ -17,19 +17,19 @@ public sealed class RouteSelectionPanel : MonoBehaviour
     private IReadOnlyList<RouteMapStop> _history;
     private TMP_Text _region, _title, _position, _guidance, _mapLabel;
     private GameObject _cardRoot, _mapRoot;
-    private Image _notebookBackground;
+    private Image _notebookIndicator;
     private readonly List<CardView> _cards = new();
     private float _noticeUntil;
     private bool _guideSpoken;
     private int _lastSelectedColumn;
 
-    private static readonly Color Ink = new Color(0.89f, 0.87f, 0.80f);
-    private static readonly Color Muted = new Color(0.58f, 0.65f, 0.61f);
-    private static readonly Color Gold = new Color(0.77f, 0.66f, 0.43f);
-    private static readonly Color Panel = new Color(0.10f, 0.135f, 0.12f);
+    private static readonly Color Ink = BattleHudTheme.Text;
+    private static readonly Color Muted = BattleHudTheme.SecondaryText;
+    private static readonly Color Gold = BattleHudTheme.BronzeBright;
+    private static readonly Color Panel = new Color32(24, 41, 40, 255);
     private sealed class CardView
     {
-        public GameObject root, picture;
+        public GameObject root;
         public Image image;
         public RouteSketchGraphic sketch;
         public TMP_Text title, environment, omen;
@@ -73,11 +73,11 @@ public sealed class RouteSelectionPanel : MonoBehaviour
     {
         if (_recordNotice)
         {
-            _notebookBackground.color = Color.Lerp(Panel, Gold, 0.35f + Mathf.Sin(Time.unscaledTime * 9f) * 0.25f);
+            _notebookIndicator.color = Color.Lerp(Panel, Gold, 0.35f + Mathf.Sin(Time.unscaledTime * 9f) * 0.25f);
             if (Time.unscaledTime >= _noticeUntil)
             {
                 _recordNotice = false;
-                _notebookBackground.color = Panel;
+                _notebookIndicator.color = Panel;
                 RefreshTexts();
             }
         }
@@ -98,7 +98,12 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         var topLine = At("TopRule", transform, 38, 32, -76, 2, true);
         ImageOf(topLine.gameObject, Gold, false);
         _region = Label(At("Region", transform, 40, 49, 550, 30), 22, Muted);
-        _title = Label(At("Heading", transform, 38, 83, 720, 68), 48, Ink);
+        var heading = Rect("Heading", transform, new Vector2(0, 1), new Vector2(.56f, 1),
+            new Vector2(38, -149), new Vector2(-14, -80));
+        _title = Label(heading, 48, Ink);
+        _title.fontStyle = FontStyles.Bold;
+        _title.enableAutoSizing = true;
+        _title.fontSizeMin = 28; _title.fontSizeMax = 48;
         _position = Label(At("CurrentPosition", transform, -400, 52, 360, 32, right: true), 24, Muted);
         _position.alignment = TextAlignmentOptions.Right;
         var mapButton = MakeButton(At("MapToggle", transform, -580, 99, 240, 54, right: true), () =>
@@ -110,7 +115,7 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         });
         _mapLabel = mapButton.GetComponentInChildren<TMP_Text>();
         var notebook = MakeButton(At("Notebook", transform, -320, 99, 280, 54, right: true), InvestigatorNotebookController.Open);
-        _notebookBackground = notebook.GetComponent<Image>();
+        _notebookIndicator = ImageOf(BottomRule((RectTransform)notebook.transform, 3).gameObject, Panel, false);
         SystemIconArt.EnsureLeftIcon(notebook, "icon_notebook", 30f, 12f);
         Loc.Set(notebook.GetComponentInChildren<TMP_Text>(), "조사관 수첩");
         _guidance = Label(At("Guidance", transform, 40, 164, -80, 62, true), 24, Muted);
@@ -129,22 +134,22 @@ public sealed class RouteSelectionPanel : MonoBehaviour
 
     private void BuildCard(int column)
     {
-        // 1320×1080 오른쪽 영역을 기준으로 세 장을 같은 폭으로 배치한다.
+        // 헤더와 하단 기록을 남기고 세 카드를 동일한 폭으로 배치한다.
         var rt = Rect("RouteCard" + column, _cardRoot.transform,
             new Vector2(0.03f + column * 0.3233f, 0), new Vector2(0.3233f + column * 0.3233f, 1),
-            new Vector2(0, 138), new Vector2(0, -238));
+            new Vector2(0, 115), new Vector2(0, -233));
         var card = new CardView { root = rt.gameObject };
         var button = rt.gameObject.AddComponent<Button>();
         var cardSurface = ImageOf(rt.gameObject, Panel, true);
         FieldGuideArt.Frame(cardSurface);
-        button.targetGraphic = rt.GetComponent<Image>();
-        var colors = button.colors;
-        colors.normalColor = Color.white;
-        colors.highlightedColor = new Color(0.42f, 0.76f, 0.72f, 1f);
-        colors.pressedColor = new Color(0.78f, 0.62f, 0.34f, 1f);
-        colors.selectedColor = new Color(0.55f, 0.82f, 0.78f, 1f);
-        colors.fadeDuration = 0.08f;
-        button.colors = colors;
+        // Most of the extra height on 4:3 tablets goes to the illustration.
+        // The lower information area still grows enough for longer translations.
+        const float readingShare = .15f;
+        const float readingHeight = 180f;
+        var info = Rect("RouteDescription", rt, Vector2.zero, new Vector2(1, readingShare),
+            new Vector2(9, 9), new Vector2(-9, readingHeight));
+        button.targetGraphic = ImageOf(info.gameObject, Color.white, false);
+        SetButtonColors(button);
         card.button = button;
         card.narration = rt.gameObject.AddComponent<NarrationFocus>();
         int selected = column;
@@ -157,28 +162,35 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         var outline = rt.gameObject.AddComponent<Outline>();
         outline.effectColor = new Color(0.48f, 0.39f, 0.24f, 0.95f); outline.effectDistance = new Vector2(2f, 2f);
 
-        var imageFrame = Rect("Illustration", rt, new Vector2(0, 1), new Vector2(1, 1),
-            new Vector2(10, -405), new Vector2(-10, -10));
-        var imageChrome = ImageOf(imageFrame.gameObject, new Color(0.04f, 0.055f, 0.05f), false);
-        FieldGuideArt.Frame(imageChrome);
+        var imageFrame = Rect("Illustration", rt, new Vector2(0, readingShare), Vector2.one,
+            new Vector2(10, readingHeight + 4), new Vector2(-10, -10));
+        ImageOf(imageFrame.gameObject, new Color32(20, 29, 27, 255), false);
         imageFrame.gameObject.AddComponent<RectMask2D>();
-        card.picture = imageFrame.gameObject;
         var photo = Rect("Photo", imageFrame, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        card.image = photo.gameObject.AddComponent<Image>(); card.image.raycastTarget = false;
-        var ratio = photo.gameObject.AddComponent<AspectRatioFitter>();
-        ratio.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; ratio.aspectRatio = 2f / 3f;
+        card.image = photo.gameObject.AddComponent<Image>();
+        card.image.raycastTarget = false;
+        // The image itself contains route clues: retain the whole portrait in its mat.
+        card.image.preserveAspect = true;
         var sketch = Rect("RouteSketch", imageFrame, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         card.sketch = sketch.gameObject.AddComponent<RouteSketchGraphic>();
         card.sketch.raycastTarget = false; card.sketch.column = column;
 
-        card.title = Label(At("Title", rt, 24, 429, -48, 68, true), 32, BattleHudTheme.Text);
-        card.title.fontStyle = FontStyles.Bold; card.title.enableAutoSizing = true;
-        card.title.fontSizeMin = 25; card.title.fontSizeMax = 32;
-        card.environment = Label(At("Environment", rt, 20, 516, -40, 72, true), 24, BattleHudTheme.SecondaryText);
-        card.omen = Label(At("Omen", rt, 20, 607, -40, 92, true), 24, BattleHudTheme.Text);
-        card.environment.enableAutoSizing = card.omen.enableAutoSizing = true;
-        card.environment.fontSizeMin = card.omen.fontSizeMin = 20;
-        card.environment.fontSizeMax = card.omen.fontSizeMax = 24;
+        var tab = At("RouteNumber", imageFrame, 9, 9, 55, 43);
+        ImageOf(tab.gameObject, new Color32(17, 35, 34, 245), false);
+        var number = Label(Rect("Number", tab, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero), 23, Gold);
+        number.text = (column + 1).ToString("00");
+        number.fontStyle = FontStyles.Bold;
+        number.alignment = TextAlignmentOptions.Center;
+        ImageOf(BottomRule(tab, 2).gameObject, Gold, false);
+        ImageOf(BottomRule(imageFrame, 2).gameObject, BattleHudTheme.Bronze, false);
+
+        card.title = CardText("Title", info, .68f, .95f, 34, 23, Ink);
+        card.title.fontStyle = FontStyles.Bold;
+        var rule = Rect("TitleRule", info, new Vector2(0, .65f), new Vector2(1, .65f),
+            new Vector2(18, 0), new Vector2(-18, 1));
+        ImageOf(rule.gameObject, new Color32(96, 98, 78, 255), false);
+        card.environment = CardText("Environment", info, .36f, .63f, 25, 18, Muted);
+        card.omen = CardText("Omen", info, .035f, .35f, 25, 18, Ink);
         _cards.Add(card);
     }
 
@@ -337,11 +349,41 @@ public sealed class RouteSelectionPanel : MonoBehaviour
         image.color = color; image.raycastTarget = hit; return image;
     }
 
+    private static RectTransform BottomRule(RectTransform parent, float thickness) =>
+        Rect("BrassRule", parent, Vector2.zero, new Vector2(1, 0), Vector2.zero, new Vector2(0, thickness));
+
+    private static TMP_Text CardText(string name, RectTransform parent, float bottom, float top,
+        float size, float minimum, Color color)
+    {
+        var rect = Rect(name, parent, new Vector2(0, bottom), new Vector2(1, top),
+            new Vector2(18, 0), new Vector2(-18, 0));
+        var text = Label(rect, size, color);
+        text.enableAutoSizing = true;
+        text.fontSizeMin = minimum;
+        text.fontSizeMax = size;
+        text.alignment = TextAlignmentOptions.MidlineLeft;
+        return text;
+    }
+
+    private static void SetButtonColors(Button button)
+    {
+        button.transition = Selectable.Transition.ColorTint;
+        var colors = button.colors;
+        colors.normalColor = Panel;
+        colors.highlightedColor = new Color32(37, 74, 69, 255);
+        colors.selectedColor = new Color32(35, 69, 65, 255);
+        colors.pressedColor = new Color32(79, 62, 43, 255);
+        colors.disabledColor = new Color32(36, 41, 38, 255);
+        colors.fadeDuration = .09f;
+        button.colors = colors;
+    }
+
     private static Button MakeButton(RectTransform rt, Action callback)
     {
-        ImageOf(rt.gameObject, Panel, true);
+        ImageOf(rt.gameObject, Color.white, true);
         var border = rt.gameObject.AddComponent<Outline>(); border.effectColor = Gold; border.effectDistance = Vector2.one;
         var button = rt.gameObject.AddComponent<Button>(); button.targetGraphic = rt.GetComponent<Image>();
+        SetButtonColors(button);
         button.onClick.AddListener(() => callback());
         var label = Label(Rect("Label", rt, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero), 24, Ink);
         label.alignment = TextAlignmentOptions.Center;

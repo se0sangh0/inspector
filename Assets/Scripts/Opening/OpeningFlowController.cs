@@ -67,7 +67,7 @@ public class OpeningFlowController : MonoBehaviour
     private int _lastInputFrame = -1;
     private GameObject _selectionBeforeOpening;
 
-    private static readonly Color Ink = new Color(0.85f, 0.87f, 0.82f, 1f);
+    private static readonly Color Ink = new Color32(230, 229, 213, 255);
 
     public static void Show(OnboardingEntryMode mode, System.Action onComplete)
     {
@@ -258,23 +258,27 @@ public class OpeningFlowController : MonoBehaviour
         backdrop.color = backdrop.sprite != null ? Color.white : BattleHudTheme.Background;
         backdrop.raycastTarget = true;
         var advance = _root.AddComponent<Button>();
-        advance.transition = Selectable.Transition.None;
         advance.onClick.AddListener(OnInput);
+        var sceneShade = RecordShade.Add(_root.transform, new Color(.014f, .035f, .034f, .56f));
+        FieldGuideArt.Place(sceneShade.rectTransform, 0, 0, .7f, 1);
 
         var folio = new GameObject("Document", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         folio.transform.SetParent(_root.transform, false);
-        FieldGuideArt.Place(folio.rectTransform, .055f, .19f, .58f, .81f);
+        FieldGuideArt.Place(folio.rectTransform, .052f, .155f, .60f, .845f);
         FieldGuideArt.Frame(folio);
         folio.raycastTarget = false;
+        var paper = RecordShade.Add(folio.transform, new Color(.022f, .103f, .100f, .86f));
+        paper.rectTransform.offsetMin = new Vector2(6, 6);
+        paper.rectTransform.offsetMax = new Vector2(-6, -6);
 
         _titleText = NewText("Title", folio.transform, font, 52, BattleHudTheme.Text, FontStyles.Bold);
-        FieldGuideArt.Place(_titleText.rectTransform, .08f, .70f, .92f, .91f);
+        FieldGuideArt.Place(_titleText.rectTransform, .078f, .715f, .927f, .90f);
         _titleText.alignment = TextAlignmentOptions.MidlineLeft;
 
         var track = new GameObject("PageProgress", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         track.transform.SetParent(folio.transform, false);
-        FieldGuideArt.Place(track.rectTransform, .08f, .68f, .92f, .685f);
-        track.color = new Color(.29f, .29f, .23f);
+        FieldGuideArt.Place(track.rectTransform, .078f, .68f, .927f, .685f);
+        track.color = new Color32(87, 91, 78, 255);
         track.raycastTarget = false;
         var fill = new GameObject("CurrentPage", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         fill.transform.SetParent(track.transform, false);
@@ -284,13 +288,26 @@ public class OpeningFlowController : MonoBehaviour
         fill.raycastTarget = false;
 
         _bodyText = NewText("Body", folio.transform, font, 35, Ink, FontStyles.Normal);
-        FieldGuideArt.Place(_bodyText.rectTransform, .08f, .25f, .91f, .58f);
+        FieldGuideArt.Place(_bodyText.rectTransform, .078f, .246f, .927f, .60f);
         _bodyText.alignment = TextAlignmentOptions.TopLeft;
         _bodyText.textWrappingMode = TextWrappingModes.Normal;
         _bodyText.lineSpacing = 9f;
 
-        _hintText = NewText("Hint", folio.transform, font, 24, BattleHudTheme.SecondaryText, FontStyles.Normal);
-        FieldGuideArt.Place(_hintText.rectTransform, .08f, .07f, .92f, .20f);
+        var footer = new GameObject("AdvanceHint", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        footer.transform.SetParent(folio.transform, false);
+        FieldGuideArt.Place(footer.rectTransform, .078f, .085f, .927f, .205f);
+        footer.raycastTarget = false;
+        // The entire backdrop remains clickable. Only the instruction strip changes
+        // color on press so the illustration and report keep their contrast.
+        advance.targetGraphic = footer;
+        advance.transition = Selectable.Transition.ColorTint;
+        var colors = advance.colors;
+        colors.normalColor = colors.selectedColor = colors.highlightedColor = new Color32(31, 53, 52, 255);
+        colors.pressedColor = new Color32(77, 65, 44, 255);
+        colors.fadeDuration = .08f;
+        advance.colors = colors;
+        _hintText = NewText("Hint", footer.transform, font, 25, BattleHudTheme.Text, FontStyles.Normal);
+        FieldGuideArt.Place(_hintText.rectTransform, .036f, 0, .965f, 1);
         _hintText.alignment = TextAlignmentOptions.MidlineLeft;
 
         _root.SetActive(false);
@@ -303,6 +320,9 @@ public class OpeningFlowController : MonoBehaviour
         var t = go.AddComponent<TextMeshProUGUI>();
         if (font != null) t.font = font;
         t.fontSize = size; t.color = color; t.fontStyle = style;
+        t.enableAutoSizing = true;
+        t.fontSizeMax = size;
+        t.fontSizeMin = size * .65f;
         t.raycastTarget = false;
         return t;
     }

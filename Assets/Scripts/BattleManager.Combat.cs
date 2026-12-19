@@ -633,10 +633,16 @@ public partial class BattleManager
 
     private static SfxId SkillCustomImpactSfx(SkillData skill)
     {
-        string n = skill.displayName ?? "";
-        if (n.Contains("파이어볼")) return SfxId.SkillFireball;
-        if (n.Contains("무모한 강타") || n.Contains("매직 미사일")) return SfxId.SkillStrike;
-        return SfxId.None;
+        return skill.id switch
+        {
+            "skill_fireball" => SfxId.SkillFireball,
+            "skill_reckless" => SfxId.SkillStrike,
+            "skill_war_cry" => SfxId.AttackMelee,
+            "skill_magic_missile" or "skill_judgment" => SfxId.ArcImpact,
+            "skill_ice_storm" => SfxId.FrostImpact,
+            "skill_war_shield" or "skill_shield_bash" => SfxId.WardImpact,
+            _ => SfxId.None
+        };
     }
 
     // ── 스킬 이펙트 위치 헬퍼 (2026-06-10) — 유닛에 바인딩된 BattleCardView 의 월드 위치 ──
@@ -1069,6 +1075,7 @@ public partial class BattleManager
     /// <summary>실드 스킬 적용. targeting 에 따라 Self / SingleAlly / AllAllies 분기.</summary>
     private void ApplySkillShield(FellowData user, SkillData skill, int power)
     {
+        AudioManager.Instance?.PlaySfxById(SfxId.WardImpact);
         // ── 견고한 방벽 (디펜더 패시브, 기획 §16) — 부여 실드 +30% ──
         if (user.activePassiveId == MetaPassiveManager.DefenderBulwark)
         {

@@ -188,7 +188,7 @@ public class StackCardController : MonoBehaviour
             descText.text  = number > 0 ? Loc.Tr("스택 증가") : Loc.Tr("스택 감소");
             descText.color = CardDescColor;
             descText.enableAutoSizing = true;
-            descText.fontSizeMax = 20f;
+            descText.fontSizeMax = 22f;
             descText.fontSizeMin = 16f;
             descText.alignment = TextAlignmentOptions.Center;
             Loc.AutoFit(descText);             // 영어("Stack Down" 등)가 더 길어도 카드 안에 맞게 자동 축소
@@ -226,7 +226,7 @@ public class StackCardController : MonoBehaviour
             rect.anchorMin = new Vector2(0.5f, 0.5f);
             rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = new Vector2(0f, 8f);
+            rect.anchoredPosition = new Vector2(12f, 9f);
             rect.sizeDelta = new Vector2(208f, 88f);
         }
         if (roleText != null)
@@ -235,8 +235,8 @@ public class StackCardController : MonoBehaviour
             rect.anchorMin = new Vector2(0f, 1f);
             rect.anchorMax = new Vector2(0f, 1f);
             rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2(8f, -8f);
-            rect.sizeDelta = new Vector2(40f, 40f);
+            rect.anchoredPosition = new Vector2(12f, -12f);
+            rect.sizeDelta = new Vector2(50f, 50f);
             roleText.alignment = TextAlignmentOptions.Center;
             var roleIcon = EnsureRoleIcon(roleText);
             if (roleIcon != null)
@@ -254,7 +254,7 @@ public class StackCardController : MonoBehaviour
             rect.anchorMin = new Vector2(0.5f, 0f);
             rect.anchorMax = new Vector2(0.5f, 0f);
             rect.pivot = new Vector2(0.5f, 0f);
-            rect.anchoredPosition = new Vector2(0f, 8f);
+            rect.anchoredPosition = new Vector2(0f, 11f);
             rect.sizeDelta = new Vector2(208f, 32f);
         }
     }

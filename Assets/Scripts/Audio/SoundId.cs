@@ -64,4 +64,7 @@ public enum SfxId
 
     // 씬 전환 (2026-06-09 — 페이드 로딩 연출음)
     SceneTransition, // 씬 전환 페이드
+    WardImpact,
+    ArcImpact,
+    FrostImpact,
 }

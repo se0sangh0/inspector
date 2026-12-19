@@ -17,7 +17,7 @@ public sealed class CoreClueCollectionPanel : MonoBehaviour
     private static Button _sidebarButton;
     private static Button _archiveButton;
     private static RectTransform _sidebarFooter, _sidebarScroll;
-    private static float _footerHeight, _scrollHeight;
+    private static float _footerHeight, _scrollBottom;
     private Canvas _canvas;
     private CanvasGroup _group;
     private GameObject _window;
@@ -170,13 +170,15 @@ public sealed class CoreClueCollectionPanel : MonoBehaviour
             _footerHeight = footer.rect.height;
             _sidebarScroll = footer.parent.GetComponentsInChildren<ScrollRect>(true)
                 .FirstOrDefault(scroll => scroll.transform.parent == footer.parent)?.transform as RectTransform;
-            _scrollHeight = _sidebarScroll != null ? _sidebarScroll.rect.height : 0f;
+            _scrollBottom = _sidebarScroll != null ? _sidebarScroll.offsetMin.y : 0f;
         }
         int buttonCount = (_sidebarButton != null ? 1 : 0) + (_archiveButton != null ? 1 : 0);
         float extra = visible ? buttonCount * (50f + layout.spacing) : 0f;
         footer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _footerHeight + extra);
         if (_sidebarScroll != null)
-            _sidebarScroll.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(120f, _scrollHeight - extra));
+            // CanvasScaler may not yet have its final size in Awake. Preserve the
+            // anchored top edge across resolution changes and only move the bottom.
+            _sidebarScroll.offsetMin = new Vector2(_sidebarScroll.offsetMin.x, _scrollBottom + extra);
     }
 
     private static void BindButton(Button button)

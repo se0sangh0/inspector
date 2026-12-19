@@ -35,6 +35,7 @@ public class MoveScene : MonoBehaviour
     {
         // GameStartScene 의 시작 BGM (제목 화면)
         AudioManager.Instance?.PlayBgmById(BgmId.Title);
+        TitleMenuPresentation.Apply(tutorialAgainButton);
 
         // 이번 실행에서 오프닝을 완료한 뒤 [오프닝 다시보기] 노출 (16-A §1 재열람 경로)
         if (tutorialAgainButton != null)
@@ -62,6 +63,7 @@ public class MoveScene : MonoBehaviour
     /// </summary>
     public void InGameSceneLoaded()
     {
+        AudioManager.Instance?.PlaySfxById(SfxId.Confirm);
         if (RunSessionManager.IsOpeningCompleted())
         {
             StartMainRun();
@@ -83,6 +85,7 @@ public class MoveScene : MonoBehaviour
     /// </summary>
     public void StartTutorialAgain()
     {
+        AudioManager.Instance?.PlaySfxById(SfxId.ButtonClick);
         // Review — 완료 플래그를 쓰지 않고, 끝나면 타이틀(현재 씬)로 복귀 (오버레이만 닫힘).
         OpeningFlowController.Show(OnboardingEntryMode.Review, () =>
         {

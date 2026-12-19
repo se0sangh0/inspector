@@ -27,16 +27,36 @@ public static class BattleHudLayout
         var title = panel.Find("Text (TMP)") as RectTransform;
         Place(title, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(-36, 56));
         if (title != null) BattleHudTheme.SetTextStyle(title.GetComponent<TMP_Text>(), 30f);
+        if (title != null)
+        {
+            var heading = title.GetComponent<TMP_Text>();
+            heading.color = BattleHudTheme.BronzeBright;
+            heading.characterSpacing = 8;
+        }
+        var wash = Tile(panel, "Ink", new Color(.026f, .066f, .078f, .83f), 7, 7, 7, 7);
+        wash.transform.SetAsFirstSibling();
+        Rule(panel, -79);
         BuildPartySummary(panel);
 
         var scroll = panel.Find("Scroll View") as RectTransform;
-        Place(scroll, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(0, -35), new Vector2(-36, -570));
+        Place(scroll, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(0, -146), new Vector2(-36, -704));
         if (scroll != null)
         {
             var image = scroll.GetComponent<Image>();
             if (image != null) image.color = Color.clear;
             var viewport = scroll.Find("Viewport") as RectTransform;
-            if (viewport != null) { viewport.offsetMin = Vector2.zero; viewport.offsetMax = new Vector2(-12, 0); }
+            if (viewport != null)
+            {
+                Stretch(viewport);
+                var content = viewport.Find("Content") as RectTransform;
+                if (content != null)
+                {
+                    Place(content, Vector2.up, Vector2.one, new Vector2(.5f, 1), Vector2.zero, Vector2.zero);
+                    var stack = content.GetComponent<VerticalLayoutGroup>();
+                    if (stack != null) stack.padding = new RectOffset(3, 3, 4, 4);
+                }
+                scroll.GetComponent<ScrollRect>().scrollSensitivity = 28;
+            }
         }
 
         var footer = panel.Find("Image") as RectTransform;
@@ -93,7 +113,12 @@ public static class BattleHudLayout
             if (label != null) label.gameObject.SetActive(false);
             var turn = header.Find("show_turn") as RectTransform;
             Stretch(turn);
-            if (turn != null) BattleHudTheme.SetTextStyle(turn.GetComponent<TMP_Text>(), 23f, true);
+            if (turn != null)
+            {
+                var labelText = turn.GetComponent<TMP_Text>();
+                BattleHudTheme.SetTextStyle(labelText, 27f);
+                labelText.color = BattleHudTheme.BronzeBright;
+            }
         }
         var bar = my.Find("StackBar") as RectTransform;
         DisableLayout(bar);
@@ -114,11 +139,21 @@ public static class BattleHudLayout
                 BattleHudTheme.ApplyPanel(box.GetComponent<Image>(), false);
                 var outline = box.GetComponent<Outline>();
                 if (outline != null) outline.enabled = false;
+                var ink = Tile(box, "StackInk", new Color(.026f, .066f, .078f, .78f), 5, 5, 5, 5);
+                ink.transform.SetAsFirstSibling();
+                Color accent = RoleColor((StackType)i);
+                Tile(ink.rectTransform, "RoleLine", accent, 1, 4, 186, 4);
                 var job = box.Find("job") as RectTransform;
-                Place(job, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(42, 42));
+                Place(job, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(18, 0), new Vector2(46, 46));
                 var score = box.Find("job_score") as RectTransform;
                 Place(score, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(72, 0), new Vector2(112, 48));
-                if (score != null) BattleHudTheme.SetTextStyle(score.GetComponent<TMP_Text>(), 38f);
+                if (score != null)
+                {
+                    var value = score.GetComponent<TMP_Text>();
+                    BattleHudTheme.SetTextStyle(value, 36f);
+                    value.fontStyle |= FontStyles.Bold;
+                    value.color = Color.Lerp(accent, Color.white, .56f);
+                }
             }
             var end = row.Find("Turn_Button") as RectTransform;
             Place(end, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(180, 54));
@@ -127,9 +162,12 @@ public static class BattleHudLayout
                 var button = end.GetComponent<Button>();
                 BattleHudTheme.ApplyButton(button);
                 var colors = button.colors;
-                colors.normalColor = new Color(.82f, 1f, .92f);
-                colors.highlightedColor = Color.white;
-                colors.pressedColor = new Color(.85f, .72f, .48f);
+                var fill = Tile(end, "FinishInk", Color.white, 6, 6, 6, 6);
+                fill.transform.SetAsFirstSibling();
+                button.targetGraphic = fill;
+                colors.normalColor = new Color(.085f, .32f, .31f);
+                colors.highlightedColor = new Color(.13f, .42f, .38f);
+                colors.pressedColor = new Color(.40f, .28f, .15f);
                 colors.selectedColor = colors.highlightedColor;
                 button.colors = colors;
                 foreach (var text in end.GetComponentsInChildren<TMP_Text>()) BattleHudTheme.SetTextStyle(text, 23f);
@@ -150,9 +188,55 @@ public static class BattleHudLayout
         }
         var deck = main.Find("Deck") as RectTransform;
         Place(deck, new Vector2(1, 0), new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(-100, 114), new Vector2(144, 156));
-        if (deck != null)
-            foreach (var text in deck.GetComponentsInChildren<TMP_Text>(true)) BattleHudTheme.SetTextStyle(text, text.name == "CountText" ? 40 : 20);
+        if (deck == null) return;
+        foreach (string layer in new[] { "Back0", "Back1", "Back2" })
+        {
+            var back = deck.Find(layer)?.GetComponent<Image>();
+            if (back == null) continue;
+            FieldGuideArt.Frame(back);
+            Tile(back.rectTransform, "BookCloth", new Color(.045f, .15f, .16f), 7, 7, 7, 7);
+        }
+        Rule(deck, -94);
+        foreach (var text in deck.GetComponentsInChildren<TMP_Text>(true))
+        {
+            bool count = text.name == "CountText";
+            var center = Vector2.one * .5f;
+            Place(text.rectTransform, center, center, center, new Vector2(0, count ? 22 : -39), new Vector2(122, count ? 62 : 36));
+            text.alignment = TextAlignmentOptions.Center;
+            BattleHudTheme.SetTextStyle(text, count ? 46 : 23);
+            if (!count) text.color = BattleHudTheme.BronzeBright;
+        }
     }
+
+    private static Image Tile(RectTransform parent, string name, Color color, float left = 0, float bottom = 0, float right = 0, float top = 0)
+    {
+        var tile = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        tile.transform.SetParent(parent, false);
+        tile.raycastTarget = false;
+        tile.color = color;
+        Stretch(tile.rectTransform);
+        tile.rectTransform.offsetMin = new Vector2(left, bottom);
+        tile.rectTransform.offsetMax = new Vector2(-right, -top);
+        return tile;
+    }
+
+    private static void Rule(RectTransform parent, float y)
+    {
+        var rule = Tile(parent, "BrassRule", new Color(.69f, .52f, .30f, .66f));
+        var top = new Vector2(.5f, 1);
+        Place(rule.rectTransform, Vector2.up, Vector2.one, top, new Vector2(0, y), new Vector2(-54, 1.5f));
+        var tip = Tile(rule.rectTransform, "Diamond", BattleHudTheme.BronzeBright);
+        var center = Vector2.one * .5f;
+        Place(tip.rectTransform, center, center, center, Vector2.zero, Vector2.one * 8);
+        tip.transform.localRotation = Quaternion.Euler(0, 0, 45);
+    }
+
+    internal static Color RoleColor(StackType type) => type switch
+    {
+        StackType.Dealer => new Color(.87f, .44f, .32f),
+        StackType.Tank => new Color(.42f, .69f, .86f),
+        _ => new Color(.41f, .78f, .63f)
+    };
 
     private static void StyleDetails(RectTransform panel)
     {
@@ -165,7 +249,16 @@ public static class BattleHudLayout
         foreach (string path in new[] { "Scroll View/Viewport/Content/Money_Accordion/Image_Content/Item_SoulStone", "Scroll View/Viewport/Content/Money_Accordion/Image_Content/Magic_SoulStone", "Scroll View/Viewport/Content/Deck_Accordion/Image_Content/Row_1_Deck" })
         {
             var row = panel.Find(path);
-            if (row != null) BattleHudTheme.ApplyPanel(row.GetComponent<Image>(), false);
+            if (row == null) continue;
+            BattleHudTheme.ApplyPanel(row.GetComponent<Image>(), false);
+            var key = row.Find("NameText") as RectTransform;
+            var value = row.Find("ValueText") as RectTransform;
+            if (key == null || value == null) continue;
+            // Icon + label + value must fit the viewport even with the scrollbar visible.
+            key.sizeDelta = new Vector2(144, 48);
+            value.sizeDelta = new Vector2(86, 48);
+            value.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Right;
+            key.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
         }
         foreach (var slot in panel.GetComponentsInChildren<CardSlotView>(true))
         {
@@ -192,22 +285,39 @@ public static class BattleHudLayout
         if (panel.Find("PartySummary") != null) return;
         var root = new GameObject("PartySummary", typeof(RectTransform)).GetComponent<RectTransform>();
         root.SetParent(panel, false);
-        Place(root, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(-44, 200));
+        var top = new Vector2(.5f, 1);
+        Place(root, Vector2.up, Vector2.one, top, new Vector2(0, -99), new Vector2(-40, 376));
         TMP_Text template = panel.GetComponentInChildren<TMP_Text>(true);
         var names = new TMP_Text[4];
         var health = new TMP_Text[4];
+        var portraits = new Image[4];
+        var badges = new Image[4];
+        var bars = new Image[4];
         for (int i = 0; i < 4; i++)
         {
-            names[i] = CreateText(root, "Name" + i, template);
-            health[i] = CreateText(root, "Health" + i, template);
-            Place(names[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -16 - i * 42), new Vector2(164, 34));
-            Place(health[i].rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -16 - i * 42), new Vector2(142, 34));
+            var row = Tile(root, "Member" + i, new Color(.10f, .14f, .15f, .82f)).rectTransform;
+            Place(row, Vector2.up, Vector2.one, top, new Vector2(0, -i * 94), new Vector2(0, 84));
+            var portrait = Tile(row, "PortraitWindow", BattleHudTheme.Background, 4, 4, 240, 4);
+            portrait.gameObject.AddComponent<RectMask2D>();
+            portraits[i] = Tile(portrait.rectTransform, "Portrait", Color.white);
+            // Fit the upper body in a fixed window, retaining the source aspect ratio.
+            Place(portraits[i].rectTransform, top, top, top, new Vector2(0, -2), new Vector2(144, 144));
+            portraits[i].preserveAspect = true;
+            badges[i] = Tile(row, "Role", Color.white, 88, 39, 200, 13);
+            badges[i].preserveAspect = true;
+            names[i] = CreateText(row, "Name" + i, template);
+            health[i] = CreateText(row, "Health" + i, template);
+            Place(names[i].rectTransform, Vector2.up, Vector2.up, Vector2.up, new Vector2(126, -9), new Vector2(184, 36));
+            Place(health[i].rectTransform, Vector2.one, Vector2.one, Vector2.one, new Vector2(-12, -45), new Vector2(104, 31));
             names[i].alignment = TextAlignmentOptions.Left;
             health[i].alignment = TextAlignmentOptions.Right;
-            BattleHudTheme.SetTextStyle(names[i], 24);
-            BattleHudTheme.SetTextStyle(health[i], 21, true);
+            BattleHudTheme.SetTextStyle(names[i], 23);
+            BattleHudTheme.SetTextStyle(health[i], 20);
+            var track = Tile(row, "HealthTrack", BattleHudTheme.Background, 94, 19, 120, 56);
+            bars[i] = Tile(track.rectTransform, "Life", BattleHudTheme.Teal);
         }
-        root.gameObject.AddComponent<BattleHudPartySummary>().Initialize(names, health);
+        Rule(panel, -483);
+        root.gameObject.AddComponent<BattleHudPartySummary>().Initialize(names, health, portraits, badges, bars);
     }
 
     private static TMP_Text CreateText(Transform parent, string name, TMP_Text template)

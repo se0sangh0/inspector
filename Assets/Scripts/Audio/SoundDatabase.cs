@@ -21,6 +21,7 @@ public class SoundDatabase : ScriptableObject
     {
         public BgmId    id;
         public AudioClip clip;
+        public AudioClip ambience;
     }
 
     [Serializable]
@@ -33,18 +34,18 @@ public class SoundDatabase : ScriptableObject
     [SerializeField] private List<BgmEntry> bgmEntries = new();
     [SerializeField] private List<SfxEntry> sfxEntries = new();
 
-    private Dictionary<BgmId, AudioClip> _bgmMap;
+    private Dictionary<BgmId, BgmEntry> _bgmMap;
     private Dictionary<SfxId, AudioClip> _sfxMap;
 
     private void EnsureMaps()
     {
         if (_bgmMap == null)
         {
-            _bgmMap = new Dictionary<BgmId, AudioClip>(bgmEntries.Count);
+            _bgmMap = new Dictionary<BgmId, BgmEntry>(bgmEntries.Count);
             foreach (var e in bgmEntries)
             {
                 if (e == null || e.clip == null) continue;
-                _bgmMap[e.id] = e.clip;
+                _bgmMap[e.id] = e;
             }
         }
         if (_sfxMap == null)
@@ -61,7 +62,13 @@ public class SoundDatabase : ScriptableObject
     public AudioClip GetBgm(BgmId id)
     {
         EnsureMaps();
-        return _bgmMap.TryGetValue(id, out var clip) ? clip : null;
+        return _bgmMap.TryGetValue(id, out var entry) ? entry.clip : null;
+    }
+
+    public AudioClip GetAmbience(BgmId id)
+    {
+        EnsureMaps();
+        return _bgmMap.TryGetValue(id, out var entry) ? entry.ambience : null;
     }
 
     public AudioClip GetSfx(SfxId id)

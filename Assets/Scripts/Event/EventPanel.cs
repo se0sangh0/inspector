@@ -35,13 +35,13 @@ public class EventPanel : PanelBase
     private TMP_Text      _titleText;
     private TMP_Text      _bodyText;
     private Button        _confirmButton;
-    private TMP_Text      _confirmLabel;
     private TMP_FontAsset _font;
     private bool          _built;
 
     private RawImage      _blurImage;       // 전체 화면 블러 배경 (캡처 텍스처 표시)
     private RenderTexture _blurRt;          // 블러 결과 RT (열릴 때 생성, 닫힐 때 해제)
     private Coroutine     _openRoutine;
+    private int _captureFrame;
 
     private EventDefinition _current;
     private readonly List<GameObject> _choiceButtons = new();
@@ -59,8 +59,8 @@ public class EventPanel : PanelBase
     // ── 팔레트 ──────────────────────────────────────────────────
     private static readonly Color DimColor      = new Color(0f, 0f, 0f, 0.62f);        // 블러 실패 시 폴백(단색 딤)
     private static readonly Color BlurTint      = new Color(0.55f, 0.55f, 0.58f, 1f);  // 블러 텍스처 위 어둡게 곱하는 틴트
-    private static readonly Color TextColor     = new Color(0.94f, 0.92f, 0.86f, 1f);
-    private static readonly Color BodyColor     = new Color(0.86f, 0.84f, 0.80f, 1f);
+    private static readonly Color Ink = new Color32(18, 25, 27, 255);
+    private static readonly Color BodyColor = new Color32(225, 221, 209, 255);
 
     // ============================================================
     // 생성 — NodeSystem 이 캔버스 아래에 런타임 인스턴스화
@@ -104,10 +104,27 @@ public class EventPanel : PanelBase
 
         // 팝업이 아직 보이지 않는(alpha 0) 이 시점에 뒤 화면을 캡처→블러→표시한 뒤 페이드 인.
         if (canvasGroup != null) canvasGroup.alpha = 0f;
-        if (_openRoutine != null) StopCoroutine(_openRoutine);
+        CancelCapture();
+        _captureFrame = Time.frameCount;
         // 배치 모드에서는 렌더 프레임을 기다리는 코루틴이 재개되지 않는다.
         if (isActiveAndEnabled && !Application.isBatchMode) _openRoutine = StartCoroutine(CaptureBlurThenOpen());
         else Open();
+    }
+
+    // A hidden Game view can suspend WaitForEndOfFrame. The event must remain
+    // playable even when the decorative blur cannot be captured.
+    private void LateUpdate()
+    {
+        if (_openRoutine == null || Time.frameCount <= _captureFrame + 1) return;
+        CancelCapture();
+        Open();
+    }
+
+    private void CancelCapture()
+    {
+        if (_openRoutine == null) return;
+        StopCoroutine(_openRoutine);
+        _openRoutine = null;
     }
 
     /// <summary>이번 프레임 렌더 후(팝업 미표시 상태) 화면을 캡처·블러해 배경에 깔고 페이드 인.</summary>
@@ -143,7 +160,7 @@ public class EventPanel : PanelBase
         if (_titleText != null) Loc.Set(_titleText, evt.title);
         if (_bodyText  != null) Loc.Set(_bodyText, evt.bodyText);
         SetScene(evt.id);
-        FieldGuideArt.Place(_bodyText.rectTransform, .535f, .52f, .955f, .77f);
+        FieldGuideArt.Place(_bodyText.rectTransform, .525f, .535f, .955f, .775f);
         _narrationText = evt.title + "\n" + evt.bodyText;
 
         // 이전 선택지 정리
@@ -209,7 +226,7 @@ public class EventPanel : PanelBase
     /// <summary>확정 결과와 효과 요약을 현재 언어로 다시 그린다.</summary>
     private void BindResult(EventOutcome fallbackOutcome)
     {
-        FieldGuideArt.Place(_bodyText.rectTransform, .535f, .23f, .955f, .77f);
+        FieldGuideArt.Place(_bodyText.rectTransform, .525f, .235f, .955f, .775f);
         _narrationText = fallbackOutcome != null && !string.IsNullOrEmpty(fallbackOutcome.resultText)
             ? fallbackOutcome.resultText : "변화 없음.";
         Loc.Bind(_bodyText, () =>
@@ -275,36 +292,54 @@ public class EventPanel : PanelBase
         FieldGuideArt.Place(frame.rt, .055f, .085f, .945f, .915f);
         FieldGuideArt.Frame(frame.go.AddComponent<Image>());
 
-        _titleText = NewText("Title", frame.go.transform, 52, FontStyles.Bold,
+        var paper = NewUI("Ink", frame.rt);
+        Stretch(paper.rt, Vector2.zero, Vector2.one);
+        paper.rt.offsetMin = new Vector2(6f, 6f);
+        paper.rt.offsetMax = -paper.rt.offsetMin;
+        var surface = paper.go.AddComponent<Image>();
+        surface.color = Ink;
+        surface.raycastTarget = false;
+
+        _titleText = NewText("Title", frame.rt, 48, FontStyles.Bold,
             BattleHudTheme.Text, TextAlignmentOptions.MidlineLeft);
-        FieldGuideArt.Place(_titleText.rectTransform, .045f, .80f, .955f, .94f);
-        BattleHudTheme.SetTextStyle(_titleText, 52f);
-        var rule = NewUI("Rule", frame.go.transform);
-        FieldGuideArt.Place(rule.rt, .045f, .793f, .955f, .797f);
+        FieldGuideArt.Place(_titleText.rectTransform, .045f, .82f, .955f, .955f);
+        _titleText.enableAutoSizing = true;
+        _titleText.fontSizeMin = 28;
+        _titleText.fontSizeMax = 48;
+        var rule = NewUI("Rule", frame.rt);
+        FieldGuideArt.Place(rule.rt, .045f, .806f, .955f, .806f);
+        rule.rt.sizeDelta = new Vector2(0f, 2f);
         var ruleInk = rule.go.AddComponent<Image>();
         ruleInk.color = BattleHudTheme.Bronze;
         ruleInk.raycastTarget = false;
 
-        var plate = NewUI("SceneFrame", frame.go.transform);
-        FieldGuideArt.Place(plate.rt, .042f, .155f, .50f, .752f);
+        var plate = NewUI("SceneFrame", frame.rt);
+        FieldGuideArt.Place(plate.rt, .045f, .085f, .49f, .775f);
         var edge = plate.go.AddComponent<Image>();
-        FieldGuideArt.Frame(edge);
+        edge.color = BattleHudTheme.Bronze;
         edge.raycastTarget = false;
-        _sceneImage = NewUI("Scene", plate.go.transform).go.AddComponent<Image>();
-        FieldGuideArt.Place(_sceneImage.rectTransform, .018f, .026f, .982f, .974f);
+        var mat = NewUI("Mat", plate.rt);
+        Stretch(mat.rt, Vector2.zero, Vector2.one);
+        mat.rt.offsetMin = new Vector2(2f, 2f);
+        mat.rt.offsetMax = -mat.rt.offsetMin;
+        var matImage = mat.go.AddComponent<Image>();
+        matImage.color = BattleHudTheme.Background;
+        matImage.raycastTarget = false;
+        _sceneImage = NewUI("Scene", mat.rt).go.AddComponent<Image>();
+        Stretch(_sceneImage.rectTransform, Vector2.zero, Vector2.one);
         _sceneImage.preserveAspect = true;
         _sceneImage.raycastTarget = false;
 
-        _bodyText = NewText("Body", frame.go.transform, 34, FontStyles.Normal,
+        _bodyText = NewText("Body", frame.rt, 32, FontStyles.Normal,
             BodyColor, TextAlignmentOptions.TopLeft);
         _bodyText.enableAutoSizing = true;
         _bodyText.fontSizeMin = 20;
-        _bodyText.fontSizeMax = 34;
-        _bodyText.lineSpacing = 7;
+        _bodyText.fontSizeMax = 32;
+        _bodyText.lineSpacing = 9;
 
         var row = NewUI("ChoiceRow", frame.go.transform);
         _choiceRow = row.rt;
-        FieldGuideArt.Place(_choiceRow, .535f, .09f, .955f, .48f);
+        FieldGuideArt.Place(_choiceRow, .525f, .085f, .955f, .497f);
         var choices = row.go.AddComponent<VerticalLayoutGroup>();
         choices.spacing = 12;
         choices.childAlignment = TextAnchor.UpperLeft;
@@ -312,8 +347,8 @@ public class EventPanel : PanelBase
         choices.childForceExpandWidth = true;
         choices.childForceExpandHeight = false;
 
-        _confirmButton = BuildConfirmButton(frame.go.transform, out _confirmLabel);
-        FieldGuideArt.Place(_confirmButton.GetComponent<RectTransform>(), .535f, .09f, .955f, .19f);
+        _confirmButton = BuildConfirmButton(frame.rt);
+        FieldGuideArt.Place(_confirmButton.GetComponent<RectTransform>(), .525f, .085f, .955f, .19f);
         _confirmButton.gameObject.SetActive(false);
     }
 
@@ -323,16 +358,13 @@ public class EventPanel : PanelBase
         bool affordable = EventService.CanAfford(choice);
 
         var btn = NewUI("ChoiceButton", _choiceRow.transform);
-        var bg = btn.go.AddComponent<Image>();
-        var button = btn.go.AddComponent<Button>();
-        button.targetGraphic = bg;
-        BattleHudTheme.ApplyButton(button);
+        var button = AddEventButton(btn.go);
         button.interactable = affordable;
         var size = btn.go.AddComponent<LayoutElement>();
         size.minHeight = 62;
         size.preferredHeight = 91;
 
-        var label = NewText("Label", btn.go.transform, 32, FontStyles.Normal, TextColor, TextAlignmentOptions.MidlineLeft);
+        var label = NewText("Label", btn.go.transform, 32, FontStyles.Normal, BattleHudTheme.Text, TextAlignmentOptions.MidlineLeft);
         FieldGuideArt.Place(label.rectTransform, .045f, .055f, .96f, .945f);
         label.enableAutoSizing = true;
         label.fontSizeMin = 21;
@@ -359,17 +391,36 @@ public class EventPanel : PanelBase
         _sceneImage.gameObject.SetActive(_sceneImage.sprite != null);
     }
 
-    private Button BuildConfirmButton(Transform parent, out TMP_Text label)
+    private static Button AddEventButton(GameObject host)
+    {
+        var border = host.AddComponent<Image>();
+        border.color = BattleHudTheme.Bronze;
+        var face = NewUI("Face", host.transform);
+        Stretch(face.rt, Vector2.zero, Vector2.one);
+        face.rt.offsetMin = new Vector2(2f, 2f);
+        face.rt.offsetMax = -face.rt.offsetMin;
+        var fill = face.go.AddComponent<Image>();
+        fill.raycastTarget = false;
+        var button = host.AddComponent<Button>();
+        button.targetGraphic = fill;
+        var colors = button.colors;
+        colors.normalColor = new Color32(26, 45, 47, 255);
+        colors.highlightedColor = new Color32(42, 72, 74, 255);
+        colors.selectedColor = new Color32(48, 86, 87, 255);
+        colors.pressedColor = new Color32(88, 64, 38, 255);
+        colors.disabledColor = new Color32(37, 38, 39, 255);
+        colors.fadeDuration = .07f;
+        button.colors = colors;
+        return button;
+    }
+
+    private Button BuildConfirmButton(Transform parent)
     {
         var go = NewUI("ConfirmButton", parent);
-        var bg = go.go.AddComponent<Image>();
-        var button = go.go.AddComponent<Button>();
-        button.targetGraphic = bg;
-        BattleHudTheme.ApplyButton(button);
-
-        label = NewText("Label", go.go.transform, 32, FontStyles.Bold, TextColor, TextAlignmentOptions.Center);
-        label.text = "다음 층으로";
+        var button = AddEventButton(go.go);
+        var label = NewText("Label", go.go.transform, 32, FontStyles.Bold, BattleHudTheme.Text, TextAlignmentOptions.Center);
         Stretch(label.rectTransform, Vector2.zero, Vector2.one);
+        Loc.Set(label, "다음 층으로");
 
         button.onClick.AddListener(OnConfirm);
         return button;
@@ -464,6 +515,7 @@ public class EventPanel : PanelBase
 
     public override void Close()
     {
+        CancelCapture();
         StopNarration();
         base.Close();
     }
@@ -485,7 +537,7 @@ public class EventPanel : PanelBase
 
     private void OnDestroy()
     {
-        if (_openRoutine != null) { StopCoroutine(_openRoutine); _openRoutine = null; }
+        CancelCapture();
         ReleaseBlur();
     }
 }

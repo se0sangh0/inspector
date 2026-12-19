@@ -456,7 +456,8 @@ public class BattleCardView : MonoBehaviour
             Vector3 barBottom = sliderRt.TransformPoint(new Vector3(sliderRt.rect.center.x, sliderRt.rect.yMin, 0f));
             hpScoreText.color = IvoryTextColor;
             hpScoreText.enableAutoSizing = false;
-            hpScoreText.fontSize = 24f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y));
+            hpScoreText.fontStyle |= FontStyles.Bold;
+            hpScoreText.fontSize = 26f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y));
             hpScoreText.alignment = TextAlignmentOptions.Top;
             hpScoreText.ForceMeshUpdate();
             var glyphs = hpScoreText.textBounds;
@@ -474,7 +475,8 @@ public class BattleCardView : MonoBehaviour
         var nameRt = nameText.rectTransform;
         nameText.color = IvoryTextColor;
         nameText.enableAutoSizing = false;
-        nameText.fontSize = 27f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y));
+        nameText.fontStyle |= FontStyles.Bold;
+        nameText.fontSize = 30f / Mathf.Max(0.1f, Mathf.Abs(transform.localScale.y));
         nameText.ForceMeshUpdate();
         var nameGlyphs = nameText.textBounds;
         Vector3 actorTopCenter = new Vector3(actorRenderer.bounds.center.x, actorRenderer.bounds.max.y, actorRenderer.bounds.center.z);

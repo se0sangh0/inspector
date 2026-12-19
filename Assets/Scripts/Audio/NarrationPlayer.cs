@@ -16,6 +16,7 @@ public sealed class NarrationPlayer : MonoBehaviour
 
     public static float Volume => Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 1f));
     public static bool IsPlaying => _instance != null && _instance._source != null && _instance._source.isPlaying;
+    public static bool IsAudible => IsPlaying && !_instance._source.mute && _instance._source.volume > 0f;
     public static string CurrentId => IsPlaying ? _instance._currentId : null;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

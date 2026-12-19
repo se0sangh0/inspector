@@ -75,12 +75,14 @@ public class DefaultSetting : MonoBehaviour
     [Tooltip("Y 축 오프셋 — 이름/HP 텍스트와 캐릭터 겹침 방지용 (음수면 카드 아래로)")]
     public float spawnOffsetY = 0f;
 
-    [Tooltip("보스 진형을 왼쪽으로 옮길 거리 (보스가 살아 있을 때만 적용)")]
-    [SerializeField] private float bossFormationInsetX = 0.75f;
-
     [Tooltip("적 스프라이트 밝기 배수(>1 이면 밝아짐). 어두운 적(고블린 등)이 배경에 묻히는 문제 보정. 1=원본. (2026-06-08)")]
     [Range(1f, 2.5f)]
     public float enemyBrightness = 1.6f;
+
+    // Full formation span in world units before fitting to a narrow battle area.
+    private const float BaseStageWidth = 15.6f;
+    private float _stageWidth = BaseStageWidth;
+    private Camera _battleCamera;
 
     // 사망 → 재정렬 이벤트 구독 추적 — 카드 정리 시 안전하게 해제
     private readonly List<System.Action> _diedUnsubscribers = new();
@@ -105,6 +107,8 @@ public class DefaultSetting : MonoBehaviour
             return;
         }
 
+        _battleCamera = Camera.main;
+        FitStage();
         ClearSpawnedObjects();
         SpawnObject();
 
@@ -131,8 +135,8 @@ public class DefaultSetting : MonoBehaviour
         var enemies = BattleManager.Instance.enemies;
         int idx = enemies.IndexOf(spawned);
         if (idx < 0) return;
-        SpawnOneCard(idx);
-        RelayoutCards(); // 소환 후 보스 후열 보장 + 센터 압축
+        var arrival = SpawnOneCard(idx);
+        RelayoutCards(arrival: arrival); // 소환 후 보스 후열 보장 + 센터 압축
     }
 
     /// <summary>
@@ -185,7 +189,7 @@ public class DefaultSetting : MonoBehaviour
     }
 
     // 카드 1장 생성 — SpawnObject 의 for 본문 + 이벤트 기반 신규 소환 양쪽에서 공용.
-    void SpawnOneCard(int i)
+    BattleCardView SpawnOneCard(int i)
     {
         var allies  = BattleManager.Instance.allies;
         var enemies = BattleManager.Instance.enemies;
@@ -195,8 +199,8 @@ public class DefaultSetting : MonoBehaviour
         float currentX = startX + (factionType == FactionType.Ally ? -1 : 1) * (spacingX * i);
         Vector3 newPos = transform.position + new Vector3(currentX, spawnOffsetY, 0f);
 
-        GameObject newObj = Instantiate(ObjectPrefab, newPos, Quaternion.identity);
-        newObj.transform.parent = this.transform;
+        GameObject newObj = Instantiate(ObjectPrefab, transform, false);
+        newObj.transform.position = newPos;
         newObj.name = ObjectPrefab.name + "_" + i;
 
         // 카드 sprite 적용 — root SpriteRenderer 에 정적 초기 sprite 할당.
@@ -204,11 +208,11 @@ public class DefaultSetting : MonoBehaviour
         var rootSr = newObj.GetComponent<SpriteRenderer>();
         if (rootSr != null) ApplyObjectSprite(i, rootSr, newObj.name);
 
-        // 적 스프라이트가 어두워 배경에 묻히는 문제 — 밝기 배수(>1)로 보정. 텍스처×색이 셰이더에서 밝아짐.
-        if (rootSr != null && factionType == FactionType.Enemy && enemyBrightness > 1f)
+        if (rootSr != null)
         {
-            float b = enemyBrightness;
-            rootSr.color = new Color(b, b, b, rootSr.color.a);
+            Color light = BattleBackground.ActorLight();
+            float lift = factionType == FactionType.Enemy ? Mathf.Lerp(1f, Mathf.Max(1f, enemyBrightness), 0.15f) : 1f;
+            rootSr.color = new Color(light.r * lift, light.g * lift, light.b * lift, rootSr.color.a);
         }
 
         if (factionType == FactionType.Ally && i < allies.Count)
@@ -294,13 +298,20 @@ public class DefaultSetting : MonoBehaviour
                 if (animator != null)
                 {
                     animator.runtimeAnimatorController = ctrl;
+                    animator.Update(0f); // 중립 프레임의 실제 pivot과 크기를 읽는다.
                     if (sprites != null) sprites.AttachAnimator(animator, attackNames);
                 }
                 else Debug.LogWarning($"[DefaultSetting] {newObj.name}: Animator 컴포넌트 없음 — prefab 에 추가 필요");
             }
             else Debug.LogWarning($"[DefaultSetting] AnimatorController 로드 실패: {animatorPath}");
         }
+        if (rootSr != null)
+        {
+            string id = factionType == FactionType.Ally ? allies[i].id : enemies[i].id;
+            newObj.AddComponent<BattleActorGrounding>().Bind(rootSr, id);
+        }
         StartCoroutine(RefreshActorUiAfterSpawn(newObj));
+        return newObj.GetComponent<BattleCardView>();
     }
 
     private IEnumerator RefreshActorUiAfterSpawn(GameObject actor)
@@ -344,7 +355,7 @@ public class DefaultSetting : MonoBehaviour
     ///   - 적군: 비-보스 먼저 (앞열) → 보스(EnemyTier.Boss) 가장 뒤(오른쪽).
     /// instant=true 면 트윈 없이 즉시 스냅 (전투 시작 시).
     /// </summary>
-    private void RelayoutCards(bool instant = false)
+    private void RelayoutCards(bool instant = false, BattleCardView arrival = null)
     {
         if (BattleManager.Instance == null) return;
 
@@ -389,22 +400,43 @@ public class DefaultSetting : MonoBehaviour
         //   alive 는 이미 정렬됨 (아군: sortKey=battleSlotIndex 오름차순 / 적군: 비-보스 먼저).
         //   사망 자리는 뒤에서 앞으로 압축 → 빈 자리는 항상 뒷쪽(3 → 2 → 1).
         //   EnemySkillExecutor FrontFirst(alive[0]) / BackLast(alive.Last) 일관성 유지.
-        int newStart = total - alive.Count;
-        float formationOffsetX = factionType == FactionType.Enemy && alive.Any(item => item.card.Enemy != null && item.card.Enemy.tier == EnemyTier.Boss)
-            ? -bossFormationInsetX
-            : 0f;
+        // Keep the ordering and compress empty places toward the outer edge. Pack the
+        // visible silhouettes, including the boss's off-centre scythe and the HP strips.
+        float edge = 0.55f + Mathf.Max(0, total - alive.Count) * 0.55f;
         for (int k = 0; k < alive.Count; k++)
-            PlaceCardAt(alive[k].card, newStart + k, dir, instant, instant ? 0f : RelayoutStagger * k, formationOffsetX);
+        {
+            var card = alive[k].card;
+            var ground = card.GetComponent<BattleActorGrounding>();
+            float width = ground != null ? Mathf.Max(1.45f, ground.SilhouetteWidth) : 1.5f;
+            float centerX = dir * (edge + width * 0.5f);
+            float depth = k % 2 == 1 ? 0.10f : 0f;
+            var target = new Vector3(centerX - (ground != null ? ground.SilhouetteCenter : 0f),
+                spawnOffsetY + depth + (ground != null ? ground.OriginHeight : 1f), 0f);
+            var actor = card.transform;
+            actor.DOKill();
+            if (instant || card == arrival) actor.localPosition = target;
+            else actor.DOLocalMove(target, RelayoutDuration).SetEase(Ease.OutQuad).SetDelay(RelayoutStagger * k);
+            var renderer = card.GetComponent<SpriteRenderer>();
+            if (renderer != null) renderer.sortingOrder = depth > 0f ? -1 : 0;
+            edge += width + 0.16f;
+        }
+        _stageWidth = Mathf.Max(BaseStageWidth, 2f * (edge + 0.12f));
+        FitStage();
     }
 
-    private void PlaceCardAt(BattleCardView card, int newIndex, int dir, bool instant, float delay = 0f, float formationOffsetX = 0f)
+    private void LateUpdate() => FitStage();
+
+    private void FitStage()
     {
-        float currentX  = startX + dir * (spacingX * newIndex);
-        Vector3 targetPos = transform.position + new Vector3(currentX + formationOffsetX, spawnOffsetY, 0f);
-        var go = card.gameObject;
-        go.transform.DOKill();
-        if (instant) go.transform.position = targetPos;
-        else         go.transform.DOMove(targetPos, RelayoutDuration).SetEase(Ease.OutQuad).SetDelay(delay);
+        if (!BattleBackground.TryGetStage(_battleCamera, out var center, out float width)) return;
+        // The sidebar also moves the shared parent; use an absolute stage origin so this
+        // never counts its offset twice. Local movement/dashes keep their own coordinates.
+        var origin = transform.position;
+        if (!Mathf.Approximately(origin.x, center.x) || !Mathf.Approximately(origin.y, center.y))
+            transform.position = new Vector3(center.x, center.y, origin.z);
+        float scale = Mathf.Min(1f, width / _stageWidth);
+        if (!Mathf.Approximately(transform.localScale.x, scale))
+            transform.localScale = new Vector3(scale, scale, 1f);
     }
 
     // ----------------------------------------------------------
